@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#111a33"/>
+      <stop offset="100%" stop-color="#0b1526"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d2ff"/>
+      <stop offset="50%" stop-color="#3a7bd5"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="glowCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#182442" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="420" rx="24" fill="url(#bg)"/>
+  <!-- subtle grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="70" x2="1280" y2="70"/><line x1="0" y1="140" x2="1280" y2="140"/>
+    <line x1="0" y1="210" x2="1280" y2="210"/><line x1="0" y1="280" x2="1280" y2="280"/>
+    <line x1="0" y1="350" x2="1280" y2="350"/>
+    <line x1="160" y1="0" x2="160" y2="420"/><line x1="320" y1="0" x2="320" y2="420"/>
+    <line x1="480" y1="0" x2="480" y2="420"/><line x1="640" y1="0" x2="640" y2="420"/>
+    <line x1="800" y1="0" x2="800" y2="420"/><line x1="960" y1="0" x2="960" y2="420"/>
+    <line x1="1120" y1="0" x2="1120" y2="420"/>
+  </g>
+
+  <!-- top pill -->
+  <rect x="64" y="42" width="430" height="34" rx="17" fill="#132240" stroke="#00d2ff" stroke-width="1.2"/>
+  <circle cx="84" cy="59" r="5" fill="#10b981"/>
+  <text x="100" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#cbd5e1" letter-spacing="1.2">BFCAI ROBOTICS • TEAM #5 • DUAL ARCHITECTURE</text>
+
+  <!-- Main Title -->
+  <text x="64" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="800" fill="#ffffff">Arduino: Gesture Control Robot</text>
+  <rect x="64" y="156" width="520" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="64" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="500" fill="#94a3b8">Wireless Hand-Tilt Navigation &amp; Transforming Robot Car Architecture</text>
+
+  <!-- 3 Flow Cards at bottom -->
+  <!-- Card 1: Transmitter -->
+  <rect x="64" y="238" width="350" height="132" rx="16" fill="#131f3b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="88" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#38bdf8" letter-spacing="1">01 · TRANSMITTER (HAND GLOVE)</text>
+  <text x="88" y="302" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Arduino Nano + MPU6050</text>
+  <text x="88" y="330" font-family="Consolas, monospace" font-size="14" fill="#cbd5e1">X/Y Tilt (LIMIT=5000) + BTN1/BTN2</text>
+  <text x="88" y="352" font-family="Consolas, monospace" font-size="13" fill="#94a3b8">Packet: "F10\n" @ 100ms (9600 bps)</text>
+
+  <!-- Arrow 1 -->
+  <path d="M 426 304 L 464 304" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6,4"/>
+  <polygon points="462,296 478,304 462,312" fill="#38bdf8"/>
+
+  <!-- Card 2: Bluetooth Link -->
+  <rect x="488" y="238" width="290" height="132" rx="16" fill="#131f3b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="512" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#a5b4fc" letter-spacing="1">02 · WIRELESS LINK</text>
+  <text x="512" y="302" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Bluetooth SPP (HC-05)</text>
+  <text x="512" y="330" font-family="Consolas, monospace" font-size="14" fill="#cbd5e1">Master-Slave Serial Bridge</text>
+  <text x="512" y="352" font-family="Consolas, monospace" font-size="13" fill="#94a3b8">500ms Safety Fail-Safe Watchdog</text>
+
+  <!-- Arrow 2 -->
+  <path d="M 790 304 L 828 304" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6,4"/>
+  <polygon points="826,296 842,304 826,312" fill="#f59e0b"/>
+
+  <!-- Card 3: Receiver -->
+  <rect x="852" y="238" width="364" height="132" rx="16" fill="#131f3b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="876" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#fbbf24" letter-spacing="1">03 · RECEIVER (ROBOT CAR)</text>
+  <text x="876" y="302" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">UNO 4WD  |  ESP32 Transformer</text>
+  <text x="876" y="330" font-family="Consolas, monospace" font-size="14" fill="#cbd5e1">L298N Motors + 3x Servos + LEDs</text>
+  <text x="876" y="352" font-family="Consolas, monospace" font-size="13" fill="#94a3b8">2x / 3x 3.7V LiPo + Laser-Cut DXF</text>
+
+  <!-- Decorative Robot Icon Right Top -->
+  <g transform="translate(1060, 42)">
+    <rect x="0" y="0" width="156" height="156" rx="28" fill="#131f3b" stroke="#334155" stroke-width="1.5"/>
+    <!-- Robot Head -->
+    <rect x="40" y="34" width="76" height="54" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+    <circle cx="62" cy="60" r="7" fill="#38bdf8"/>
+    <circle cx="94" cy="60" r="7" fill="#38bdf8"/>
+    <line x1="78" y1="34" x2="78" y2="20" stroke="#f59e0b" stroke-width="3"/>
+    <circle cx="78" cy="17" r="5" fill="#f59e0b"/>
+    <!-- Body / Wheels -->
+    <rect x="34" y="96" width="88" height="34" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+    <circle cx="52" cy="134" r="10" fill="#38bdf8"/>
+    <circle cx="104" cy="134" r="10" fill="#38bdf8"/>
+    <!-- Signal arcs -->
+    <path d="M 18 46 A 24 24 0 0 1 18 74" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 138 46 A 24 24 0 0 0 138 74" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  </g>
+</svg>

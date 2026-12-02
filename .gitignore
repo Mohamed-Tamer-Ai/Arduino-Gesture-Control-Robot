@@ -1,0 +1,21 @@
+# Compiled binaries & build artifacts
+*.bin
+*.elf
+*.hex
+*.o
+*.d
+build/
+
+# Fritzing temp / backup files
+*.bak
+*.fzz~
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
+.idea/
+__pycache__/
+*.pyc

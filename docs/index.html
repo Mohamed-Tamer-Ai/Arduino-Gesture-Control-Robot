@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arduino: Gesture Control Robot — Interactive Architecture & Simulator</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #11192e;
+      --card: #16213e;
+      --border: #26355d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "IBM Plex Sans Arabic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #132245 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .brand .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .pill-btn:hover { border-color: var(--cyan); }
+    .pill-btn.active {
+      background: var(--cyan);
+      color: #091020;
+      border-color: var(--cyan);
+    }
+    .pill-btn.amber.active {
+      background: var(--amber);
+      color: #091020;
+      border-color: var(--amber);
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      background: linear-gradient(90deg, #fff, var(--cyan), var(--amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bilingual-sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    @media (max-width: 820px) { .bilingual-sub { grid-template-columns: 1fr; } }
+    .lang-box {
+      background: rgba(11, 16, 32, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+    .lang-box[dir="rtl"] { text-align: right; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .panel h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin: 0 0 14px;
+    }
+    .tilt-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+    #tiltPad {
+      width: 240px;
+      height: 240px;
+      border-radius: 18px;
+      background: radial-gradient(circle, #18274c 0%, #0d152a 75%);
+      border: 2px solid var(--border);
+      position: relative;
+      cursor: crosshair;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    .deadzone {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 74px;
+      height: 74px;
+      transform: translate(-50%, -50%);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .axis-x, .axis-y {
+      position: absolute;
+      background: rgba(148, 163, 184, 0.2);
+      pointer-events: none;
+    }
+    .axis-x { left: 0; right: 0; top: 50%; height: 1px; }
+    .axis-y { top: 0; bottom: 0; left: 50%; width: 1px; }
+    .pad-lbl {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .pad-lbl.n { top: 6px; left: 50%; transform: translateX(-50%); color: var(--cyan); }
+    .pad-lbl.s { bottom: 6px; left: 50%; transform: translateX(-50%); color: var(--amber); }
+    .pad-lbl.w { left: 8px; top: 50%; transform: translateY(-50%); }
+    .pad-lbl.e { right: 8px; top: 50%; transform: translateY(-50%); }
+    #knob {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 3px solid #fff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.8);
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .telemetry-col {
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .metric label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .metric span {
+      font-family: var(--mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .packet-box {
+      background: #070b16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+    }
+    .packet-val {
+      color: var(--emerald);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .ctrl-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: 0.18s;
+    }
+    .ctrl-btn:hover { border-color: var(--cyan); }
+    .ctrl-btn.on { background: var(--emerald); color: #05130e; border-color: var(--emerald); }
+    .ctrl-btn.danger { border-color: var(--rose); color: #fda4af; }
+    .ctrl-btn.danger.on { background: var(--rose); color: #fff; }
+    canvas#arena {
+      width: 100%;
+      height: 310px;
+      background: #090e1c;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: block;
+    }
+    .servo-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .sbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+    .sbar b { display: block; color: var(--amber); font-family: var(--mono); }
+    .watchdog {
+      margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+    .wbar-bg {
+      height: 7px;
+      background: #0a0f1d;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .wbar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--emerald);
+      transition: width 0.08s linear, background 0.2s;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: var(--card); color: var(--cyan); font-size: 0.8rem; text-transform: uppercase; }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+    }
+    .tag.Servo { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+    .tag.LED { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
+    .tag.Buzzer { background: rgba(129, 140, 248, 0.18); color: #c7d2fe; }
+    .cad-box {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: auto;
+      padding: 12px;
+      max-height: 430px;
+      text-align: center;
+    }
+    .cad-box img {
+      max-width: 100%;
+      transition: transform 0.25s ease;
+      transform-origin: center center;
+    }
+    .warn-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .warn-card {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Arduino: Gesture Control Robot · BFCAI Team #5</span>
+    </div>
+    <div class="nav-controls">
+      <button class="pill-btn active" id="trackBtnB" onclick="setTrack('esp32')">Track B: ESP32 Transformer</button>
+      <button class="pill-btn amber" id="trackBtnA" onclick="setTrack('uno')">Track A: Arduino UNO 4WD</button>
+      <a class="pill-btn" href="../README.md" style="text-decoration:none">📄 README Docs</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <h1>🤖 Arduino: Gesture Control Robot — Interactive Lab & Simulator</h1>
+      <div id="trackDesc" class="bilingual-sub"></div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Left: Hand Gesture Simulator -->
+      <section class="panel">
+        <h2>
+          <span>🧤 1. Hand Gesture Controller (MPU6050)</span>
+          <span class="tag">LIMIT = 5000</span>
+        </h2>
+        <p class="sub">Drag on the pad (or use <b>WASD / Arrow keys</b>) to tilt the hand and generate Bluetooth packets.<br/>اسحب المؤشر على اللوحة أو استخدم الأسهم لمحاكاة ميل اليد وإرسال أوامر البلوتوث.</p>
+
+        <div class="tilt-wrap">
+          <div id="tiltPad" title="Drag to tilt MPU6050 X/Y axes">
+            <div class="axis-x"></div>
+            <div class="axis-y"></div>
+            <div class="deadzone"></div>
+            <span class="pad-lbl n">F (+ax)</span>
+            <span class="pad-lbl s">B (-ax)</span>
+            <span class="pad-lbl w">L (-ay)</span>
+            <span class="pad-lbl e">R (+ay)</span>
+            <div id="knob"></div>
+          </div>
+
+          <div class="telemetry-col">
+            <div class="metric-grid">
+              <div class="metric"><label>MPU ax (Forward/Back)</label><span id="valAx">0</span></div>
+              <div class="metric"><label>MPU ay (Right/Left)</label><span id="valAy">0</span></div>
+              <div class="metric"><label>Command Char</label><span id="valCmd">'S' (STOP)</span></div>
+              <div class="metric"><label>Baud / Interval</label><span id="valBaud">9600 / 100ms</span></div>
+            </div>
+
+            <div class="packet-box">
+              <div>TX Frame: <span class="packet-val" id="txFrame">"S00\n"</span></div>
+              <div style="color:var(--muted);font-size:0.78rem;margin-top:4px" id="btState">Bluetooth SPP: CONNECTED (HC-05)</div>
+            </div>
+
+            <div class="btn-row">
+              <button class="ctrl-btn" id="btn1" onclick="toggleBtn(1)">BTN1 (Servo 1+2): OFF</button>
+              <button class="ctrl-btn" id="btn2" onclick="toggleBtn(2)">BTN2 (Servo 3): OFF</button>
+              <button class="ctrl-btn" id="btnT" onclick="toggleTransform()">🤖 Transform ('T'): CAR</button>
+              <button class="ctrl-btn danger" id="btnDrop" onclick="toggleSignalDrop()">📡 Cut Signal (Test 500ms Stop)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px">
+          <button class="ctrl-btn" onclick="presetTilt(9500,0)">⬆️ Forward (F)</button>
+          <button class="ctrl-btn" onclick="presetTilt(-9500,0)">⬇️ Backward (B)</button>
+          <button class="ctrl-btn" onclick="presetTilt(0,-9500)">⬅️ Left (L)</button>
+          <button class="ctrl-btn" onclick="presetTilt(0,9500)">➡️ Right (R)</button>
+          <button class="ctrl-btn" onclick="presetTilt(0,0)">⏹️ Stop (S)</button>
+        </div>
+      </section>
+
+      <!-- Right: Live Robot Car Arena -->
+      <section class="panel">
+        <h2>
+          <span>🚗 2. Robot Car & Transformer Visualizer</span>
+          <span class="tag Servo" id="modeBadge">MODE: CAR</span>
+        </h2>
+        <p class="sub">Real-time differential drive physics + 3-Servo Car/Robot transformation &amp; 500ms safety timeout.<br/>محاكاة حية لحركة السيارة والتحول الميكانيكي ونظام الأمان عند انقطاع الإشارة.</p>
+
+        <canvas id="arena" width="640" height="310"></canvas>
+
+        <div class="servo-bars">
+          <div class="sbar">Left Arm (GPIO 18) <b id="sLeftAng">0°</b></div>
+          <div class="sbar">Right Arm (GPIO 19) <b id="sRightAng">180°</b></div>
+          <div class="sbar">Center Body (GPIO 23) <b id="sCenterAng">0°</b></div>
+        </div>
+
+        <div class="watchdog">
+          <div style="display:flex;justify-content:space-between">
+            <span>🛡️ Safety Watchdog (<code>millis() - lastRx &lt; 500ms</code>)</span>
+            <b id="watchdogTxt" style="color:var(--emerald)">ACTIVE — OK</b>
+          </div>
+          <div class="wbar-bg"><div class="wbar-fill" id="watchdogBar"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Pin Mapping & Warnings -->
+    <section class="panel" style="margin-bottom:24px">
+      <h2>
+        <span>🔌 3. Hardware Pin Mapping & Power Warnings (خريطة التوصيلات والتحذيرات)</span>
+        <span class="tag" id="pinCountTag">17 connections</span>
+      </h2>
+      <div class="btn-row">
+        <button class="pill-btn active" onclick="filterPins('All', this)">All</button>
+        <button class="pill-btn" onclick="filterPins('Motor', this)">Motor (L298N)</button>
+        <button class="pill-btn" onclick="filterPins('Servo', this)">Servos (3x)</button>
+        <button class="pill-btn" onclick="filterPins('LED', this)">LEDs</button>
+        <button class="pill-btn" onclick="filterPins('Buzzer', this)">Buzzer</button>
+        <button class="pill-btn" onclick="filterPins('Transmitter', this)">Transmitter (Nano)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th>Component</th>
+              <th>Component Pin</th>
+              <th>MCU Pin</th>
+              <th>Notes (EN / AR)</th>
+            </tr>
+          </thead>
+          <tbody id="pinTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="warn-list">
+        <div class="warn-card"><b>⚠️ 1. Servo Current Draw:</b> 3 servos moving simultaneously can brownout-reset the ESP32. Use a separate 5V buck converter from the 7.4V LiPo pack.</div>
+        <div class="warn-card"><b>⚠️ 2. Common Ground (GND):</b> Battery (-), L298N GND, ESP32/UNO GND, and Servo GND must share one ground reference.</div>
+        <div class="warn-card"><b>⚠️ 3. ESP32 Restricted GPIOs:</b> Avoid GPIO <code>0, 2, 6–11, 34–39</code> as outputs (boot-strapping, flash, or input-only).</div>
+        <div class="warn-card"><b>⚠️ 4. ENA / ENB Jumpers:</b> Remove ENA/ENB jumpers on L298N when controlling speed via PWM (<code>DRIVE_SPEED=120</code>).</div>
+      </div>
+    </section>
+
+    <!-- CAD Viewer -->
+    <section class="panel" style="margin-bottom:24px">
+      <h2>
+        <span>📐 4. Laser-Cut Transforming Chassis Blueprint (تصميم القص بالليزر)</span>
+        <div class="nav-controls">
+          <button class="ctrl-btn" onclick="zoomCad(1)">1x</button>
+          <button class="ctrl-btn" onclick="zoomCad(1.5)">1.5x</button>
+          <button class="ctrl-btn" onclick="zoomCad(2)">2x</button>
+        </div>
+      </h2>
+      <p class="sub">Vector blueprint exported from <code>04-Mechanical-CAD/drawing_after_effect.flatcad</code> (302 primitives, Layer: <code>Cut</code>, 131.21 × 39.44 cm).</p>
+      <div class="cad-box">
+        <img id="cadImg" src="../assets/chassis_cad_preview.svg" alt="Laser-Cut CAD Blueprint" />
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="panel">
+      <h2><span>👥 5. Project Team — Team #5 & Academic Supervision (BFCAI 2026)</span></h2>
+      <p class="sub">
+        <b>Supervision:</b> 👨‍🏫 <b>Dr. Mahmoud Abdelaal (د. محمود عبد العال)</b> &nbsp;|&nbsp; 👨‍💻 <b>Eng. Micheal Medhat (م. مايكل مدحت)</b> — Faculty of Computers &amp; AI, Benha University (Third Year, AI Dept.)
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Arabic Name</th><th>English Name</th><th>Section</th><th>BN</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>محمد اكرم عبد المجيد محمد عبد الحميد</td><td>Mohamed Akram Abd El-Mageed</td><td>سكشن 3</td><td>5</td></tr>
+            <tr><td>2</td><td>محمد تامر محمد على الشيخ</td><td>Mohamed Tamer Mohamed Elsheikh</td><td>سكشن 3</td><td>6</td></tr>
+            <tr><td>3</td><td>محمد صبحى ابراهيم على عيد</td><td>Mohamed Sobhy Ibrahim Ali</td><td>سكشن 3</td><td>10</td></tr>
+            <tr><td>4</td><td>محمود محمد محمود محمد ابراهيم</td><td>Mahmoud Mohamed Mahmoud</td><td>سكشن 3</td><td>14</td></tr>
+            <tr><td>5</td><td>مريم محمد محمد لطفى صالح</td><td>Mariam Mohamed Mohamed Lotfy</td><td>سكشن 3</td><td>16</td></tr>
+            <tr><td>6</td><td>معاذ ابراهيم عطيه عبد السلام</td><td>Mooaz Ebrahiem Attia</td><td>سكشن 3</td><td>17</td></tr>
+            <tr><td>7</td><td>هبه الله محمد على فارس</td><td>Heba Allah Mohamed Ali Fares</td><td>سكشن 4</td><td>5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Arduino: Gesture Control Robot · BFCAI Robotics Project (2026) · Built for interactive GitHub Pages inspection
+    </footer>
+  </div>
+
+  <script>
+    const trackInfo = {
+      esp32: {
+        en: "<b>Track B — Upgraded ESP32 Transforming Robot Car (Workspace Files):</b> Arduino Nano + MPU6050 + HC-05 + 2 Buttons transmit <code>\"F10\\n\"</code> every 100ms to an ESP32 Bluetooth Master driving L298N motors, 3 transforming servos, 2 LEDs, and a buzzer.",
+        ar: "<b>المسار الثاني — الروبوت المتحول بالـ ESP32 (ملفات المشروع الفعلية):</b> يقرأ الـ Arduino Nano ميل اليد والزرارين ويرسل حزمة <code>\"F10\\n\"</code> للـ ESP32 للتحكم في المواتير والـ 3 سيرفوهات للتحول بين العربية والروبوت.",
+        baud: "9600 / 100ms"
+      },
+      uno: {
+        en: "<b>Track A — Baseline 4WD Gesture Robot (Arduino Nano + UNO):</b> Arduino Nano + MPU6050 + HC-05 (Master, 2×3.7V LiPo) transmits <code>'F','B','L','R','S'</code> to an Arduino UNO + HC-05 (Slave @ 115200 baud, 3×3.7V LiPo) driving 4 DC motors via L298.",
+        ar: "<b>المسار الأول — النسخة الأساسية 4WD (Arduino Nano + UNO):</b> يرسل الـ Arduino Nano أوامر الاتجاه لاسلكياً عبر البلوتوث إلى Arduino UNO وموتور درايفر L298 لتحريك 4 مواتير للعجل.",
+        baud: "115200 / 100ms"
+      }
+    };
+
+    const pinData = [
+      { g: "Motor", c: "L298N Driver", cp: "IN1", esp: "GPIO 26 (25 in car_code)", uno: "D6", note: "Left motor direction / اتجاه الموتور الشمال" },
+      { g: "Motor", c: "L298N Driver", cp: "IN2", esp: "GPIO 27 (26 in car_code)", uno: "D7", note: "Left motor direction / اتجاه الموتور الشمال" },
+      { g: "Motor", c: "L298N Driver", cp: "IN3", esp: "GPIO 14 (27 in car_code)", uno: "D8", note: "Right motor direction / اتجاه الموتور اليمين" },
+      { g: "Motor", c: "L298N Driver", cp: "IN4", esp: "GPIO 12 (33 in car_code)", uno: "D9", note: "Right motor direction / اتجاه الموتور اليمين" },
+      { g: "Motor", c: "L298N Driver", cp: "ENA", esp: "GPIO 25 (PWM)", uno: "D5 (PWM)", note: "Left speed PWM; remove jumper / سرعة شمال" },
+      { g: "Motor", c: "L298N Driver", cp: "ENB", esp: "GPIO 33 (PWM)", uno: "D3 (PWM)", note: "Right speed PWM; remove jumper / سرعة يمين" },
+      { g: "Servo", c: "Small Servo (Left)", cp: "Signal", esp: "GPIO 18", uno: "N/A (Track B)", note: "Car 0° ↔ Robot 120° (or 90°)" },
+      { g: "Servo", c: "Small Servo (Right)", cp: "Signal", esp: "GPIO 19", uno: "N/A (Track B)", note: "Car 180° ↔ Robot 60° (or 90°)" },
+      { g: "Servo", c: "Large Servo (Center)", cp: "Signal", esp: "GPIO 23", uno: "N/A (Track B)", note: "Car 0° ↔ Robot 95° (or 90°)" },
+      { g: "Servo", c: "All 3 Servos", cp: "VCC / GND", esp: "Ext 5V / Common GND", uno: "N/A", note: "Separate 5V buck converter recommended" },
+      { g: "Buzzer", c: "Piezo Buzzer", cp: "(+) / (-)", esp: "GPIO 5 / GND", uno: "N/A", note: "Active: digitalWrite | Passive: tone()" },
+      { g: "LED", c: "LED Left", cp: "Anode (+)", esp: "GPIO 4 (220Ω)", uno: "N/A", note: "Transform feedback indicator" },
+      { g: "LED", c: "LED Right", cp: "Anode (+)", esp: "GPIO 15 (220Ω)", uno: "N/A", note: "Transform feedback indicator" },
+      { g: "Transmitter", c: "MPU6050 IMU", cp: "SDA / SCL", esp: "Nano A4 / A5", uno: "Nano A4 / A5", note: "I2C 0x68, LIMIT = 5000" },
+      { g: "Transmitter", c: "HC-05 Bluetooth", cp: "TXD / RXD", esp: "Nano A0 / A1", uno: "Nano A0 / A1", note: "SoftwareSerial @ 9600" },
+      { g: "Transmitter", c: "BTN1 & BTN2", cp: "Signal", esp: "Nano A2 & A3", uno: "Optional", note: "Toggle Servo 1+2 and Servo 3" }
+    ];
+
+    let currentTrack = "esp32";
+    let currentFilter = "All";
+    let ax = 0, ay = 0;
+    let b1 = false, b2 = false, robotMode = false, signalDropped = false;
+    let lastRx = performance.now();
+
+    function setTrack(t) {
+      currentTrack = t;
+      document.getElementById("trackBtnB").classList.toggle("active", t === "esp32");
+      document.getElementById("trackBtnA").classList.toggle("active", t === "uno");
+      const info = trackInfo[t];
+      document.getElementById("trackDesc").innerHTML =
+        `<div class="lang-box">${info.en}</div><div class="lang-box" dir="rtl">${info.ar}</div>`;
+      document.getElementById("valBaud").textContent = info.baud;
+      renderPins();
+      updateUI();
+    }
+
+    function filterPins(grp, btn) {
+      currentFilter = grp;
+      document.querySelectorAll(".panel .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPins();
+    }
+
+    function renderPins() {
+      const rows = pinData.filter(r => currentFilter === "All" || r.g === currentFilter);
+      document.getElementById("pinCountTag").textContent = `${rows.length} connections`;
+      document.getElementById("pinTableBody").innerHTML = rows.map(r => `
+        <tr>
+          <td><span class="tag ${r.g}">${r.g}</span></td>
+          <td><b>${r.c}</b></td>
+          <td><code>${r.cp}</code></td>
+          <td><code>${currentTrack === "esp32" ? r.esp : r.uno}</code></td>
+          <td style="color:var(--muted)">${r.note}</td>
+        </tr>
+      `).join("");
+    }
+
+    function readMotor(x, y) {
+      const LIMIT = 5000;
+      if (Math.abs(x) > Math.abs(y)) {
+        if (x > LIMIT) return "F";
+        if (x < -LIMIT) return "B";
+      } else {
+        if (y > LIMIT) return "R";
+        if (y < -LIMIT) return "L";
+      }
+      return "S";
+    }
+
+    const cmdLabels = { F: "FORWARD", B: "BACKWARD", L: "LEFT", R: "RIGHT", S: "STOP" };
+
+    function updateUI() {
+      const cmd = readMotor(ax, ay);
+      document.getElementById("valAx").textContent = Math.round(ax);
+      document.getElementById("valAy").textContent = Math.round(ay);
+      document.getElementById("valCmd").textContent = `'${cmd}' (${cmdLabels[cmd]})`;
+
+      const frame = currentTrack === "esp32"
+        ? `"${cmd}${b1 ? 1 : 0}${b2 ? 1 : 0}\\n"`
+        : `'${cmd}'`;
+      document.getElementById("txFrame").textContent = signalDropped ? "--- (NO SIGNAL)" : frame;
+      document.getElementById("btState").textContent = signalDropped
+        ? "Bluetooth SPP: LINK LOST!"
+        : `Bluetooth SPP: CONNECTED (${currentTrack === "esp32" ? "ESP32_Master ↔ HC-05" : "HC-05 Master ↔ Slave"})`;
+
+      // Update knob position
+      const pad = document.getElementById("tiltPad");
+      const knob = document.getElementById("knob");
+      const px = 50 + (ay / 16000) * 44;
+      const py = 50 - (ax / 16000) * 44;
+      knob.style.left = `${Math.max(8, Math.min(92, px))}%`;
+      knob.style.top  = `${Math.max(8, Math.min(92, py))}%`;
+    }
+
+    function presetTilt(newAx, newAy) {
+      ax = newAx; ay = newAy;
+      if (!signalDropped) lastRx = performance.now();
+      updateUI();
+    }
+
+    function toggleBtn(n) {
+      if (n === 1) {
+        b1 = !b1;
+        const el = document.getElementById("btn1");
+        el.textContent = `BTN1 (Servo 1+2): ${b1 ? "ON" : "OFF"}`;
+        el.classList.toggle("on", b1);
+      } else {
+        b2 = !b2;
+        const el = document.getElementById("btn2");
+        el.textContent = `BTN2 (Servo 3): ${b2 ? "ON" : "OFF"}`;
+        el.classList.toggle("on", b2);
+      }
+      updateUI();
+    }
+
+    function toggleTransform() {
+      robotMode = !robotMode;
+      const el = document.getElementById("btnT");
+      el.textContent = `🤖 Transform ('T'): ${robotMode ? "ROBOT" : "CAR"}`;
+      el.classList.toggle("on", robotMode);
+      document.getElementById("modeBadge").textContent = `MODE: ${robotMode ? "ROBOT (WHEELS LOCKED)" : "CAR"}`;
+    }
+
+    function toggleSignalDrop() {
+      signalDropped = !signalDropped;
+      const el = document.getElementById("btnDrop");
+      el.classList.toggle("on", signalDropped);
+      el.textContent = signalDropped ? "📡 Restore Signal" : "📡 Cut Signal (Test 500ms Stop)";
+      if (!signalDropped) lastRx = performance.now();
+      updateUI();
+    }
+
+    // Pad pointer drag
+    const pad = document.getElementById("tiltPad");
+    let dragging = false;
+    function handlePad(e) {
+      const rect = pad.getBoundingClientRect();
+      const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      const cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+      const nx = ((cx / rect.width) - 0.5) * 2;
+      const ny = (0.5 - (cy / rect.height)) * 2;
+      ay = Math.max(-15000, Math.min(15000, nx * 15000));
+      ax = Math.max(-15000, Math.min(15000, ny * 15000));
+      if (!signalDropped) lastRx = performance.now();
+      updateUI();
+    }
+    pad.addEventListener("pointerdown", e => { dragging = true; handlePad(e); });
+    window.addEventListener("pointermove", e => { if (dragging) handlePad(e); });
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    // Keyboard WASD / Arrows
+    window.addEventListener("keydown", e => {
+      const k = e.key.toLowerCase();
+      if (k === "w" || e.key === "ArrowUp") presetTilt(10000, 0);
+      if (k === "s" || e.key === "ArrowDown") presetTilt(-10000, 0);
+      if (k === "a" || e.key === "ArrowLeft") presetTilt(0, -10000);
+      if (k === "d" || e.key === "ArrowRight") presetTilt(0, 10000);
+      if (k === " ") { e.preventDefault(); presetTilt(0, 0); }
+      if (k === "t") toggleTransform();
+    });
+
+    function zoomCad(scale) {
+      const img = document.getElementById("cadImg");
+      img.style.width = `${scale * 100}%`;
+    }
+
+    // Arena Simulation Loop
+    const canvas = document.getElementById("arena");
+    const ctx = canvas.getContext("2d");
+    let car = { x: 320, y: 155, ang: -Math.PI / 2, trail: [] };
+    let sLeft = 0, sRight = 180, sCenter = 0;
+
+    function tick(now) {
+      if (!signalDropped) lastRx = now;
+      const elapsed = now - lastRx;
+      const safeStop = elapsed > 500;
+
+      // Update watchdog UI
+      const pct = Math.max(0, 100 - (elapsed / 500) * 100);
+      const wBar = document.getElementById("watchdogBar");
+      const wTxt = document.getElementById("watchdogTxt");
+      wBar.style.width = `${pct}%`;
+      wBar.style.background = safeStop ? "#f43f5e" : "#10b981";
+      wTxt.style.color = safeStop ? "#f43f5e" : "#10b981";
+      wTxt.textContent = safeStop ? "TIMEOUT > 500ms -> SAFETY STOP!" : "ACTIVE — OK";
+
+      // Smooth servo targets
+      const tLeft = robotMode ? 120 : (b1 ? 90 : 0);
+      const tRight = robotMode ? 60 : (b1 ? 90 : 180);
+      const tCenter = robotMode ? 95 : (b2 ? 90 : 0);
+      sLeft += (tLeft - sLeft) * 0.12;
+      sRight += (tRight - sRight) * 0.12;
+      sCenter += (tCenter - sCenter) * 0.12;
+      document.getElementById("sLeftAng").textContent = `${Math.round(sLeft)}°`;
+      document.getElementById("sRightAng").textContent = `${Math.round(sRight)}°`;
+      document.getElementById("sCenterAng").textContent = `${Math.round(sCenter)}°`;
+
+      // Motion physics
+      const rawCmd = readMotor(ax, ay);
+      const activeCmd = (safeStop || robotMode) ? "S" : rawCmd;
+      const spd = currentTrack === "esp32" ? 2.1 : 2.6;
+      const rot = 0.045;
+      if (activeCmd === "F") { car.x += Math.cos(car.ang) * spd; car.y += Math.sin(car.ang) * spd; }
+      if (activeCmd === "B") { car.x -= Math.cos(car.ang) * spd; car.y -= Math.sin(car.ang) * spd; }
+      if (activeCmd === "L") { car.ang -= rot; }
+      if (activeCmd === "R") { car.ang += rot; }
+
+      // Wrap bounds
+      if (car.x < 25) car.x = canvas.width - 25;
+      if (car.x > canvas.width - 25) car.x = 25;
+      if (car.y < 25) car.y = canvas.height - 25;
+      if (car.y > canvas.height - 25) car.y = 25;
+
+      // Draw Arena
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "#17223f";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < canvas.width; gx += 32) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
+      }
+      for (let gy = 0; gy < canvas.height; gy += 32) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
+      }
+
+      // Draw Robot
+      ctx.save();
+      ctx.translate(car.x, car.y);
+      ctx.rotate(car.ang + Math.PI / 2);
+
+      // Wheels (4 wheels for UNO, 2 + caster feel for ESP32)
+      ctx.fillStyle = activeCmd !== "S" ? "#38bdf8" : "#475569";
+      ctx.fillRect(-26, -18, 7, 14);
+      ctx.fillRect(19, -18, 7, 14);
+      ctx.fillRect(-26, 6, 7, 14);
+      ctx.fillRect(19, 6, 7, 14);
+
+      // Servo Arms (sweep outward in Robot Mode)
+      const armExtend = (sCenter / 95) * 16;
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(-28 - armExtend, -8, 12 + armExtend, 10);
+      ctx.fillRect(16, -8, 12 + armExtend, 10);
+
+      // Chassis body
+      ctx.fillStyle = robotMode ? "#1e1b4b" : "#132245";
+      ctx.strokeStyle = safeStop ? "#f43f5e" : (robotMode ? "#f59e0b" : "#38bdf8");
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(-19, -24, 38, 48, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Headlights / LEDs (GPIO 4 & 15)
+      const ledOn = robotMode || (Math.floor(now / 350) % 2 === 0 && activeCmd !== "S");
+      ctx.fillStyle = ledOn ? "#f43f5e" : "#475569";
+      ctx.beginPath(); ctx.arc(-9, -20, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(9, -20, 3.5, 0, Math.PI * 2); ctx.fill();
+
+      // Center body servo indicator
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.arc(0, 0, 5 + (sCenter / 95) * 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+      requestAnimationFrame(tick);
+    }
+
+    setTrack("esp32");
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
