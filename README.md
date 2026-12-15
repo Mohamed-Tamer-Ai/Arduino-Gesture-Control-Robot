@@ -25,10 +25,10 @@
 - ✅ **Track B — Finalized Physical Build (ESP32 Transforming Robot):** `Arduino Nano` (`MPU6050` + `HC-05` + Palm `BTN` on `A2`, `"F1\n"` @ `100ms`) $\xleftarrow{\text{BT Master}}$ `ESP32` (`L298N` + `2x TT Motors` + `Caster` + `3x Servos` on `32, 13, 14` with `1000ms` sequential staging) — *Production firmware in [`Arduino_Nano.ino`](./01-Transmitter-Glove/Arduino_Nano/Arduino_Nano.ino) & [`ESP_32_car_code.ino`](./02-Receiver-Robot-Car/ESP_32_car_code/ESP_32_car_code.ino)*.
 - ⚙️ **Track B2 — Experimental PWM / LED / Buzzer Draft:** Extended sketch with `ENA/ENB` PWM speed control, smooth $1^\circ$ servo sweeps, and LED/Buzzer pins (`GPIO 4, 15, 5`) preserved in [`ESP32_Transformer_Full.ino`](./02-Receiver-Robot-Car/ESP32_Transformer_Full/ESP32_Transformer_Full.ino).
 - ✅ **Hardware Schematics, CAD & Build Photos:** `20` documented build photos ([`assets/images/`](./assets/images/)), Fritzing designs ([`03-Hardware-and-Schematics/`](./03-Hardware-and-Schematics/)), and Laser-Cut CAD ([`04-Mechanical-CAD/`](./04-Mechanical-CAD/)).
-- ✅ **Interactive Web Simulator:** Built-in interactive dashboard at [`docs/index.html`](./docs/index.html) (simulates `MPU6050` tilt, live `"F1\n"` packet stream, `1000ms` staged servo transformation, `1000ms` safety watchdog, Pinout Explorer, CAD zoom, and Photo Gallery).
+- ✅ **Interactive Web Simulator:** Built-in interactive dashboard at [`index.html`](./index.html) (simulates `MPU6050` tilt, live `"F1\n"` packet stream, `1000ms` staged servo transformation, `1000ms` safety watchdog, Pinout Explorer, CAD zoom, and Photo Gallery).
 
 🔗 **Quick Project Links (روابط المشروع السريعة):**
-- 🎮 **Live Interactive Web Simulator (المحاكي التفاعلي أونلاين):** [Open Live GitHub Pages Simulator](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/) | [Local Source (`docs/index.html`)](./docs/index.html)
+- 🎮 **Live Interactive Web Simulator (المحاكي التفاعلي أونلاين):** [Open Live GitHub Pages Simulator](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/) | [Local Source (`index.html`)](./index.html)
 - 🧤 **Final Transmitter Code (كود القفاز النهائي):** [`Arduino_Nano.ino`](./01-Transmitter-Glove/Arduino_Nano/Arduino_Nano.ino)
 - 🚗 **Final Receiver Code (كود العربية النهائي):** [`ESP_32_car_code.ino`](./02-Receiver-Robot-Car/ESP_32_car_code/ESP_32_car_code.ino)
 - 📋 **Hardware BOM & Pinout Sheet (جدول التوصيلات والباور):** [`كشف بمكونات مشروع الروبوتيكس.xlsx`](./03-Hardware-and-Schematics/كشف%20بمكونات%20مشروع%20الروبوتيكس.xlsx)
@@ -341,8 +341,8 @@ The enclosure and transforming body panels were designed in CAD for laser cuttin
 
 ## 🧪 6. Interactive Simulator, Testing & Troubleshooting (المحاكي التفاعلي والاختبار وحل الأعطال)
 
-### 6.1 Interactive Web Simulator (`docs/index.html`)
-Explore our standalone bilingual (**EN / AR**) interactive simulator at [Live GitHub Pages Demo](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/) ([`docs/index.html`](./docs/index.html)):
+### 6.1 Interactive Web Simulator (`index.html`)
+Explore our standalone bilingual (**EN / AR**) interactive simulator at [Live GitHub Pages Demo](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/) ([`index.html`](./index.html)):
 - **🖐️ Virtual MPU6050 Tilt Pad:** Drag/tilt or press **WASD / Arrow keys** to test `ax` and `ay` vs `LIMIT = 5000`, click the **Palm `BTN (A2)`**, and watch live `"F1\n"` packets stream every `100 ms`.
 - **🤖 Sequential Servo & Arena Visualizer:** Watch the robot drive on a 2D canvas, see the **$1000\text{ ms}$ staged servo transformation** (`Servos 1+2` $\rightarrow$ `1000ms` $\rightarrow$ `Servo 3`, reversed on OFF), and test the **$1000\text{ ms}$ Safety Stop** by cutting the signal.
 - **📸 Interactive Photo Gallery, Pinout Filter & CAD Zoom:** Browse all `20` project photos with category filters & lightbox zoom, switch between all 3 architecture tracks, and inspect the laser-cut CAD.
@@ -380,8 +380,10 @@ Arduino-Gesture-Control-Robot/
 ├── README.md                                          # Bilingual EN/AR Architecture, Schematics & Photo Documentation
 ├── LICENSE                                            # MIT License
 ├── .gitignore                                         # Arduino/ESP32 build & IDE exclusions
+├── index.html                                         # Interactive GitHub Pages Simulator, CAD Viewer & Photo Gallery
+├── .nojekyll                                          # Direct static asset serving on GitHub Pages
 ├── docs/
-│   └── index.html                                     # Interactive GitHub Pages Simulator, CAD Viewer & Photo Gallery
+│   └── index.html                                     # Redirects legacy /docs/ URL to root index.html
 ├── assets/
 │   ├── hero_banner.png                                # Architecture Overview Hero Banner
 │   ├── servo_choreography.png                         # Sequential 1000ms Servo Transformation Diagram

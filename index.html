@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arduino: Gesture Control Robot — Interactive Simulator & Hardware Gallery</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #11192e;
+      --card: #16213e;
+      --border: #26355d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "IBM Plex Sans Arabic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #132245 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+    .brand .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .pill-btn:hover { border-color: var(--cyan); }
+    .pill-btn.active {
+      background: var(--cyan);
+      color: #091020;
+      border-color: var(--cyan);
+    }
+    .pill-btn.amber.active {
+      background: var(--amber);
+      color: #091020;
+      border-color: var(--amber);
+    }
+    .pill-btn.indigo.active {
+      background: var(--indigo);
+      color: #091020;
+      border-color: var(--indigo);
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      background: linear-gradient(90deg, #fff, var(--cyan), var(--amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bilingual-sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    @media (max-width: 820px) { .bilingual-sub { grid-template-columns: 1fr; } }
+    .lang-box {
+      background: rgba(11, 16, 32, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.91rem;
+      color: #cbd5e1;
+    }
+    .lang-box[dir="rtl"] { text-align: right; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .grid-2 .panel { margin-bottom: 0; }
+    .panel h2 {
+      margin: 0 0 6px;
+      font-size: 1.14rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 0 0 14px;
+    }
+    .tilt-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+    #tiltPad {
+      width: 240px;
+      height: 240px;
+      border-radius: 18px;
+      background: radial-gradient(circle, #18274c 0%, #0d152a 75%);
+      border: 2px solid var(--border);
+      position: relative;
+      cursor: crosshair;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    .deadzone {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 74px;
+      height: 74px;
+      transform: translate(-50%, -50%);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .axis-x, .axis-y {
+      position: absolute;
+      background: rgba(148, 163, 184, 0.2);
+      pointer-events: none;
+    }
+    .axis-x { left: 0; right: 0; top: 50%; height: 1px; }
+    .axis-y { top: 0; bottom: 0; left: 50%; width: 1px; }
+    .pad-lbl {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .pad-lbl.n { top: 6px; left: 50%; transform: translateX(-50%); color: var(--cyan); }
+    .pad-lbl.s { bottom: 6px; left: 50%; transform: translateX(-50%); color: var(--amber); }
+    .pad-lbl.w { left: 8px; top: 50%; transform: translateY(-50%); }
+    .pad-lbl.e { right: 8px; top: 50%; transform: translateY(-50%); }
+    #knob {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 3px solid #fff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.8);
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .telemetry-col {
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .metric label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .metric span {
+      font-family: var(--mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .packet-box {
+      background: #070b16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+    }
+    .packet-val {
+      color: var(--emerald);
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .ctrl-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.81rem;
+      font-weight: 700;
+      transition: 0.18s;
+    }
+    .ctrl-btn:hover { border-color: var(--cyan); }
+    .ctrl-btn.on { background: var(--emerald); color: #05130e; border-color: var(--emerald); }
+    .ctrl-btn.danger { border-color: var(--rose); color: #fda4af; }
+    .ctrl-btn.danger.on { background: var(--rose); color: #fff; }
+    canvas#arena {
+      width: 100%;
+      height: 295px;
+      background: #090e1c;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: block;
+    }
+    .servo-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .sbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+    }
+    .sbar b { display: block; color: var(--amber); font-family: var(--mono); font-size: 0.95rem; }
+    .seq-status {
+      margin-top: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #bae6fd;
+    }
+    .watchdog {
+      margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+    .wbar-bg {
+      height: 7px;
+      background: #0a0f1d;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .wbar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--emerald);
+      transition: width 0.08s linear, background 0.2s;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .photo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+      background: #090e1c;
+    }
+    .photo-cap {
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+    .photo-cap b { display: block; color: var(--text); margin-bottom: 2px; }
+    .photo-cap span { color: var(--muted); font-size: 0.75rem; }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 18, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(92vw, 1000px);
+      max-height: 78vh;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      text-align: center;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: var(--card); color: var(--cyan); font-size: 0.8rem; text-transform: uppercase; }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+    }
+    .tag.Servo { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+    .tag.LED { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
+    .tag.Buzzer { background: rgba(129, 140, 248, 0.18); color: #c7d2fe; }
+    .tag.Power { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .cad-box {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: auto;
+      padding: 12px;
+      max-height: 430px;
+      text-align: center;
+    }
+    .cad-box img {
+      max-width: 100%;
+      transition: width 0.25s ease;
+    }
+    .warn-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .warn-card {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Arduino: Gesture Control Robot · BFCAI Team #5 ("Transformers")</span>
+    </div>
+    <div class="nav-controls">
+      <button class="pill-btn active" id="trackBtnFinal" onclick="setTrack('final')">Track B: Final Physical ESP32</button>
+      <button class="pill-btn indigo" id="trackBtnDev" onclick="setTrack('dev')">Track B2: Dev PWM/LED Draft</button>
+      <button class="pill-btn amber" id="trackBtnUno" onclick="setTrack('uno')">Track A: UNO 4WD Baseline</button>
+      <a class="pill-btn" href="https://github.com/Mohamed-Tamer-Ai/Arduino-Gesture-Control-Robot#readme" style="text-decoration:none">📄 README Docs</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <h1>🤖 Arduino: Gesture Control Robot — Interactive Lab &amp; Build Showcase</h1>
+      <div id="trackDesc" class="bilingual-sub"></div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Left: Hand Gesture Simulator -->
+      <section class="panel">
+        <h2>
+          <span>🧤 1. Hand Gesture Glove (MPU6050 + Palm BTN)</span>
+          <span class="tag">LIMIT = 5000</span>
+        </h2>
+        <p class="sub">Drag on the pad (or use <b>WASD / Arrow keys</b>) to tilt the glove and press the Palm Button (<b>B</b>) to trigger sequential transformation.</p>
+
+        <div class="tilt-wrap">
+          <div id="tiltPad" title="Drag to tilt MPU6050 X/Y axes">
+            <div class="axis-x"></div>
+            <div class="axis-y"></div>
+            <div class="deadzone"></div>
+            <span class="pad-lbl n">F (+ax)</span>
+            <span class="pad-lbl s">B (-ax)</span>
+            <span class="pad-lbl w">L (-ay)</span>
+            <span class="pad-lbl e">R (+ay)</span>
+            <div id="knob"></div>
+          </div>
+
+          <div class="telemetry-col">
+            <div class="metric-grid">
+              <div class="metric"><label>MPU ax (Forward/Back)</label><span id="valAx">0</span></div>
+              <div class="metric"><label>MPU ay (Right/Left)</label><span id="valAy">0</span></div>
+              <div class="metric"><label>Command Char</label><span id="valCmd">'S' (STOP)</span></div>
+              <div class="metric"><label>Baud / Interval</label><span id="valBaud">9600 / 100ms</span></div>
+            </div>
+
+            <div class="packet-box">
+              <div>TX Frame: <span class="packet-val" id="txFrame">"S0\n"</span></div>
+              <div style="color:var(--muted);font-size:0.77rem;margin-top:4px" id="btState">Bluetooth SPP: CONNECTED</div>
+            </div>
+
+            <div class="btn-row">
+              <button class="ctrl-btn" id="btnPalm" onclick="toggleTransform()">🖐️ Palm BTN (A2): CAR ('0')</button>
+              <button class="ctrl-btn danger" id="btnDrop" onclick="toggleSignalDrop()">📡 Cut Signal (Test Watchdog)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px">
+          <button class="ctrl-btn" onclick="presetTilt(9500,0)">⬆️ Forward (F)</button>
+          <button class="ctrl-btn" onclick="presetTilt(-9500,0)">⬇️ Backward (B)</button>
+          <button class="ctrl-btn" onclick="presetTilt(0,-9500)">⬅️ Left (L)</button>
+          <button class="ctrl-btn" onclick="presetTilt(0,9500)">➡️ Right (R)</button>
+          <button class="ctrl-btn" onclick="presetTilt(0,0)">⏹️ Stop (S)</button>
+        </div>
+      </section>
+
+      <!-- Right: Live Robot Car Arena -->
+      <section class="panel">
+        <h2>
+          <span>🚗 2. Robot Car &amp; Staged Servo Visualizer</span>
+          <span class="tag Servo" id="modeBadge">MODE: CAR (10°)</span>
+        </h2>
+        <p class="sub">Real-time differential drive physics + <b>1000ms non-blocking staged servo sequence</b> (<code>REVERSE_ON_OFF = true</code>) &amp; Watchdog.</p>
+
+        <canvas id="arena" width="640" height="295"></canvas>
+
+        <div class="servo-bars">
+          <div class="sbar" id="lblS1">Left Arm (GPIO 32) <b id="sLeftAng">10°</b></div>
+          <div class="sbar" id="lblS2">Right Arm (GPIO 13) <b id="sRightAng">10°</b></div>
+          <div class="sbar" id="lblS3">Center Body (GPIO 14) <b id="sCenterAng">10°</b></div>
+        </div>
+
+        <div class="seq-status" id="seqStatus">
+          Servo Sequence: IDLE — Car Mode (10°) | SERVO_DELAY_MS = 1000 ms
+        </div>
+
+        <div class="watchdog">
+          <div style="display:flex;justify-content:space-between">
+            <span>🛡️ Safety Watchdog (<code id="watchdogExpr">millis() - lastRx &lt; 1000ms</code>)</span>
+            <b id="watchdogTxt" style="color:var(--emerald)">ACTIVE — OK</b>
+          </div>
+          <div class="wbar-bg"><div class="wbar-fill" id="watchdogBar"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Hardware Build Photo Gallery -->
+    <section class="panel">
+      <h2>
+        <span>📸 3. Real Hardware Build &amp; Prototyping Gallery (20 Photos)</span>
+        <span class="tag Power" id="galleryCount">20 photos</span>
+      </h2>
+      <p class="sub">Click any photo to inspect full resolution. Covers the final transformed robot, wearable glove, Fritzing schematics, cardboard-to-PVC fabrication, caliper alignment, and bench testing.</p>
+      <div class="btn-row">
+        <button class="pill-btn active" onclick="filterGallery('All', this)">All (20)</button>
+        <button class="pill-btn" onclick="filterGallery('Final', this)">Final Robot &amp; Glove (6)</button>
+        <button class="pill-btn" onclick="filterGallery('Proto', this)">Fabrication &amp; Assembly (9)</button>
+        <button class="pill-btn" onclick="filterGallery('Schematics', this)">Schematics &amp; Tools (5)</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Pin Mapping & Warnings -->
+    <section class="panel">
+      <h2>
+        <span>🔌 4. Hardware Pin Mapping &amp; Power Warnings (خريطة التوصيلات والتحذيرات)</span>
+        <span class="tag" id="pinCountTag">15 connections</span>
+      </h2>
+      <div class="btn-row" id="pinFilterRow">
+        <button class="pill-btn active" onclick="filterPins('All', this)">All</button>
+        <button class="pill-btn" onclick="filterPins('Motor', this)">Motor (L298N)</button>
+        <button class="pill-btn" onclick="filterPins('Servo', this)">Servos (3x)</button>
+        <button class="pill-btn" onclick="filterPins('Power', this)">Power &amp; Buck</button>
+        <button class="pill-btn" onclick="filterPins('LED', this)">LEDs / Buzzer</button>
+        <button class="pill-btn" onclick="filterPins('Transmitter', this)">Transmitter (Nano)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th>Component</th>
+              <th>Component Pin</th>
+              <th>MCU Pin</th>
+              <th>Notes (EN / AR)</th>
+            </tr>
+          </thead>
+          <tbody id="pinTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="warn-list">
+        <div class="warn-card"><b>⚠️ 1. Dedicated Buck Converter:</b> 3 servos moving together can reset the ESP32. Our build powers servos via an <code>LM2596</code> 5V buck converter fed by <code>3×18650</code> cells.</div>
+        <div class="warn-card"><b>⚠️ 2. Common Ground (GND):</b> Battery (-), Buck GND, L298N GND, ESP32/UNO GND, and Servo GND must share one ground reference.</div>
+        <div class="warn-card"><b>⚠️ 3. Safe ESP32 Servo GPIOs:</b> Avoid boot/flash pins (<code>0, 2, 6–11, 34–39</code>). Final build uses safe pins <code>GPIO 32, 13, 14</code>.</div>
+        <div class="warn-card"><b>⚠️ 4. Staged Servo Choreography:</b> <code>SERVO_DELAY_MS = 1000</code> and <code>REVERSE_ON_OFF = true</code> prevent arm/body collisions and split current spikes.</div>
+      </div>
+    </section>
+
+    <!-- CAD Viewer -->
+    <section class="panel">
+      <h2>
+        <span>📐 5. Laser-Cut Transforming Chassis Blueprint (تصميم القص بالليزر)</span>
+        <div class="nav-controls">
+          <button class="ctrl-btn" onclick="zoomCad(1)">1x</button>
+          <button class="ctrl-btn" onclick="zoomCad(1.5)">1.5x</button>
+          <button class="ctrl-btn" onclick="zoomCad(2)">2x</button>
+        </div>
+      </h2>
+      <p class="sub">Vector blueprint exported from <code>04-Mechanical-CAD/drawing_after_effect.flatcad</code> (302 primitives, Layer: <code>Cut</code>, 131.21 × 39.44 cm).</p>
+      <div class="cad-box">
+        <img id="cadImg" src="./assets/chassis_cad_preview.svg" alt="Laser-Cut CAD Blueprint" />
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="panel">
+      <h2><span>👥 6. Project Team — Team #5 "Transformers" &amp; Supervision (BFCAI 2026)</span></h2>
+      <p class="sub">
+        <b>Supervision:</b> 👨‍🏫 <b>Dr. Mahmoud Abdelaal (د. محمود عبد العال)</b> &nbsp;|&nbsp; 👨‍💻 <b>Eng. Micheal Medhat (م. مايكل مدحت)</b> — Faculty of Computers &amp; AI, Benha University (Third Year, AI Dept.)
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Arabic Name</th><th>English Name</th><th>Section</th><th>BN</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>محمد اكرم عبد المجيد محمد عبد الحميد</td><td>Mohamed Akram Abd El-Mageed</td><td>سكشن 3</td><td>5</td></tr>
+            <tr><td>2</td><td>محمد تامر محمد على الشيخ</td><td>Mohamed Tamer Mohamed Elsheikh</td><td>سكشن 3</td><td>6</td></tr>
+            <tr><td>3</td><td>محمد صبحى ابراهيم على عيد</td><td>Mohamed Sobhy Ibrahim Ali</td><td>سكشن 3</td><td>10</td></tr>
+            <tr><td>4</td><td>محمود محمد محمود محمد ابراهيم</td><td>Mahmoud Mohamed Mahmoud</td><td>سكشن 3</td><td>14</td></tr>
+            <tr><td>5</td><td>مريم محمد محمد لطفى صالح</td><td>Mariam Mohamed Mohamed Lotfy</td><td>سكشن 3</td><td>16</td></tr>
+            <tr><td>6</td><td>معاذ ابراهيم عطيه عبد السلام</td><td>Mooaz Ebrahiem Attia</td><td>سكشن 3</td><td>17</td></tr>
+            <tr><td>7</td><td>هبه الله محمد على فارس</td><td>Heba Allah Mohamed Ali Fares</td><td>سكشن 4</td><td>5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Arduino: Gesture Control Robot · BFCAI Robotics Team #5 ("Transformers", 2026) · Interactive GitHub Pages Simulator
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lbImg" src="" alt="Preview" onclick="event.stopPropagation()" />
+    <div class="lightbox-caption" id="lbCap"></div>
+  </div>
+
+  <script>
+    const trackInfo = {
+      final: {
+        en: "<b>Track B — Final Physical ESP32 Transforming Robot (Built &amp; Tested):</b> Arduino Nano (<code>RX=A1, TX=A0</code>) + MPU6050 + Palm <code>BTN (A2)</code> send <code>\"F1\\n\"</code> every 100ms to <code>ESP32_Master</code> driving L298N motors, 3 servos (<code>GPIO 32, 13, 14</code>) with <b>1000ms sequential choreography</b>, 3×18650 cells, and LM2596 buck converter.",
+        ar: "<b>المسار الثاني — النسخة النهائية المنفذة فعلياً (ESP32 Transforming Robot):</b> يقرأ الـ Arduino Nano ميل اليد وزرار الكف (<code>A2</code>) ويرسل حزمة <code>\"F1\\n\"</code> للـ ESP32 للتحكم في المواتير وتحريك الـ 3 سيرفوهات (<code>32, 13, 14</code>) بتتابع زمني <code>1000ms</code> مع نظام أمان <code>1000ms</code>.",
+        baud: "9600 / 100ms",
+        watchdogMs: 1000
+      },
+      dev: {
+        en: "<b>Track B2 — Experimental PWM / LED / Buzzer Draft (<code>ESP32_Transformer_Full.ino</code>):</b> Extended sketch moving L298N to <code>26, 27, 14, 12</code> + <code>ENA/ENB</code> PWM (<code>25, 33</code>), servos to <code>18, 19, 23</code> with smooth 1° sweeps, LEDs on <code>4, 15</code>, and Buzzer on <code>5</code>.",
+        ar: "<b>المسار التجريبي (B2 — مسودة PWM والليدات والبازر):</b> نسخة تطويرية لإضافة تحكم سرعة PWM وحركة السيرفو التدريجية درجة بدرجة مع لمبات LED وبازر.",
+        baud: "9600 / Single-Char",
+        watchdogMs: 1000
+      },
+      uno: {
+        en: "<b>Track A — Baseline 4WD Gesture Robot (Arduino Nano + UNO):</b> Arduino Nano + MPU6050 + HC-05 (Master, 2×3.7V LiPo) transmits <code>'F','B','L','R','S'</code> to Arduino UNO + HC-05 (Slave @ 115200 baud, 3×3.7V LiPo) driving 4 DC motors via L298.",
+        ar: "<b>المسار الأول — النسخة الأساسية 4WD (Arduino Nano + UNO):</b> يرسل الـ Arduino Nano أوامر الاتجاه لاسلكياً عبر البلوتوث إلى Arduino UNO وموتور درايفر L298 لتحريك 4 مواتير للعجل.",
+        baud: "115200 / 100ms",
+        watchdogMs: 500
+      }
+    };
+
+    const pinData = [
+      { g: "Motor", c: "L298N Driver", cp: "IN1", final: "GPIO 25", dev: "GPIO 26", uno: "D6", note: "Left motor direction / اتجاه الموتور الشمال" },
+      { g: "Motor", c: "L298N Driver", cp: "IN2", final: "GPIO 26", dev: "GPIO 27", uno: "D7", note: "Left motor direction / اتجاه الموتور الشمال" },
+      { g: "Motor", c: "L298N Driver", cp: "IN3", final: "GPIO 27", dev: "GPIO 14", uno: "D8", note: "Right motor direction / اتجاه الموتور اليمين" },
+      { g: "Motor", c: "L298N Driver", cp: "IN4", final: "GPIO 33", dev: "GPIO 12", uno: "D9", note: "Right motor direction / اتجاه الموتور اليمين" },
+      { g: "Motor", c: "L298N Driver", cp: "ENA / ENB", final: "Jumpers ON (Full Speed)", dev: "GPIO 25 / 33 (PWM)", uno: "D5 / D3 (PWM)", note: "Remove jumpers for PWM / انزع الـ Jumpers للسرعة" },
+      { g: "Servo", c: "Servo 1 (Left Arm)", cp: "Signal", final: "GPIO 32", dev: "GPIO 18", uno: "N/A (Track B)", note: "Final: 10°↔90° (moved first on ON)" },
+      { g: "Servo", c: "Servo 2 (Right Arm)", cp: "Signal", final: "GPIO 13", dev: "GPIO 19", uno: "N/A (Track B)", note: "Final: 10°↔90° (paired with Servo 1)" },
+      { g: "Servo", c: "Servo 3 (Center Body)", cp: "Signal", final: "GPIO 14", dev: "GPIO 23", uno: "N/A (Track B)", note: "Final: 10°↔90° (1000ms delayed / first on OFF)" },
+      { g: "Power", c: "Battery + Buck", cp: "3×18650 + LM2596", final: "5V Servo Rail + VIN", dev: "5V Ext / Common GND", uno: "3×3.7V LiPo", note: "Prevents ESP32 brownout reset; share Common GND" },
+      { g: "LED", c: "Piezo Buzzer", cp: "(+) / (-)", final: "Optional", dev: "GPIO 5 / GND", uno: "N/A", note: "Active: digitalWrite | Passive: tone()" },
+      { g: "LED", c: "LED Left / Right", cp: "Anode (+)", final: "Optional", dev: "GPIO 4 & 15 (220Ω)", uno: "N/A", note: "Transform feedback indicators" },
+      { g: "Transmitter", c: "MPU6050 IMU", cp: "SDA / SCL", final: "Nano A4 / A5", dev: "Nano A4 / A5", uno: "Nano A4 / A5", note: "I2C 0x68, LIMIT = 5000" },
+      { g: "Transmitter", c: "HC-05 Bluetooth", cp: "TXD / RXD", final: "Nano A1(RX) / A0(TX)", dev: "Nano A0 / A1", uno: "Nano A0 / A1", note: "SoftwareSerial @ 9600" },
+      { g: "Transmitter", c: "Palm Button (BTN)", cp: "Signal", final: "Nano A2 (Pull-down)", dev: "Nano A2 & A3", uno: "Optional", note: "Mounted on palm; toggles Car ↔ Robot" }
+    ];
+
+    const galleryData = [
+      { cat: "Final", file: "01-final-robot-transformed-front.jpg", title: "Final Transformed Robot Mode", desc: "Standing upright with 3×18650 cells & buck converter" },
+      { cat: "Final", file: "02-final-car-side-transition.jpg", title: "Car / Transition Side Profile", desc: "TT gear drive wheels, caster & rear power switch" },
+      { cat: "Final", file: "03-final-car-top-angled.jpg", title: "Assembled Outer Transforming Shell", desc: "Top-angled white chassis with hinged body panels" },
+      { cat: "Final", file: "04-gesture-glove-transmitter.jpg", title: "Wearable Gesture Glove", desc: "Arduino Nano + MPU6050 + HC-05 on breadboard" },
+      { cat: "Final", file: "05-gesture-glove-palm-button.jpg", title: "Palm Push Button (A2)", desc: "Pull-down trigger glued to palm for 1-hand transform" },
+      { cat: "Final", file: "bfcai-faculty-building.jpg", title: "BFCAI Campus Building", desc: "Faculty of Computers & AI — Benha University" },
+      { cat: "Proto", file: "proto-01-cardboard-body.jpg", title: "Stage 1: Cardboard Prototype", desc: "Early folding geometry validation before final cut" },
+      { cat: "Proto", file: "proto-02-dc-motors-wheels.jpg", title: "BO TT Gear Motors & Wheels", desc: "Dual yellow TT motors & rubber tires" },
+      { cat: "Proto", file: "proto-03-chassis-underside-l298n.jpg", title: "Drive Base & L298N Mount", desc: "Underside view with L298N, 2 TT motors & ball caster" },
+      { cat: "Proto", file: "proto-04-white-shell-wheel-fit.jpg", title: "Wheel Clearance Fit Test", desc: "White transforming shell wheel cutout check" },
+      { cat: "Proto", file: "proto-05-esp32-pin-wiring.jpg", title: "ESP32 GPIO Wiring Close-Up", desc: "Testing GPIO 32, 13, 14, 25, 26, 27, 33 connections" },
+      { cat: "Proto", file: "proto-06-bench-breadboard-test.jpg", title: "Full Breadboard Integration", desc: "Bench test of ESP32, L298N, and jumper harness" },
+      { cat: "Proto", file: "proto-07-internal-servos-electronics.jpg", title: "Internal Servo & Power Bay", desc: "2 shoulder 9g servos + center servo + 3×18650 + Buck" },
+      { cat: "Proto", file: "proto-08-caliper-assembly-side.jpg", title: "Vernier Caliper Alignment", desc: "Measuring mechanical clearances during build" },
+      { cat: "Proto", file: "proto-09-caliper-servos-top.jpg", title: "Servo Linkage Calibration", desc: "Top view of hinge arms & servo alignment" },
+      { cat: "Schematics", file: "schematic-transmitter-fritzing.jpg", title: "Fritzing Transmitter Schematic", desc: "Arduino Nano + MPU6050 + HC-05 + 2× LiPo" },
+      { cat: "Schematics", file: "schematic-receiver-fritzing.jpg", title: "Fritzing Receiver Schematic", desc: "ESP32 + L298N + Motors + 3x Servos + LEDs/Buzzer" },
+      { cat: "Schematics", file: "workshop-01-assembly-tools.jpg", title: "Fabrication Workshop Tools", desc: "Hot glue gun, wire strippers, cutters & drivers" },
+      { cat: "Schematics", file: "workshop-02-usb-hub-flashing.jpg", title: "4-Port USB Hub Flashing", desc: "Dual-board firmware upload & Serial Monitor setup" },
+      { cat: "Schematics", file: "workshop-03-atx-bench-psu.jpg", title: "ATX Bench Power Supply", desc: "High-current bench rail for servo load verification" }
+    ];
+
+    let currentTrack = "final";
+    let currentFilter = "All";
+    let currentGalFilter = "All";
+    let ax = 0, ay = 0;
+    let robotMode = false, signalDropped = false;
+    let lastRx = performance.now();
+
+    // Sequential servo state machine (mirrors ESP_32_car_code.ino)
+    let sPairTarget = 10, sSingleTarget = 10;
+    let sPairAngle = 10, sSingleAngle = 10;
+    let seqActive = false, seqTargetOn = false, seqStart = 0;
+
+    function setTrack(t) {
+      currentTrack = t;
+      document.getElementById("trackBtnFinal").classList.toggle("active", t === "final");
+      document.getElementById("trackBtnDev").classList.toggle("active", t === "dev");
+      document.getElementById("trackBtnUno").classList.toggle("active", t === "uno");
+      const info = trackInfo[t];
+      document.getElementById("trackDesc").innerHTML =
+        `<div class="lang-box">${info.en}</div><div class="lang-box" dir="rtl">${info.ar}</div>`;
+      document.getElementById("valBaud").textContent = info.baud;
+      document.getElementById("watchdogExpr").textContent = `millis() - lastRx < ${info.watchdogMs}ms`;
+
+      if (t === "dev") {
+        document.getElementById("lblS1").childNodes[0].textContent = "Left Arm (GPIO 18) ";
+        document.getElementById("lblS2").childNodes[0].textContent = "Right Arm (GPIO 19) ";
+        document.getElementById("lblS3").childNodes[0].textContent = "Center Body (GPIO 23) ";
+      } else {
+        document.getElementById("lblS1").childNodes[0].textContent = "Left Arm (GPIO 32) ";
+        document.getElementById("lblS2").childNodes[0].textContent = "Right Arm (GPIO 13) ";
+        document.getElementById("lblS3").childNodes[0].textContent = "Center Body (GPIO 14) ";
+      }
+      renderPins();
+      updateUI();
+    }
+
+    function filterPins(grp, btn) {
+      currentFilter = grp;
+      document.querySelectorAll("#pinFilterRow .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPins();
+    }
+
+    function renderPins() {
+      const rows = pinData.filter(r => currentFilter === "All" || r.g === currentFilter);
+      document.getElementById("pinCountTag").textContent = `${rows.length} connections`;
+      document.getElementById("pinTableBody").innerHTML = rows.map(r => `
+        <tr>
+          <td><span class="tag ${r.g}">${r.g}</span></td>
+          <td><b>${r.c}</b></td>
+          <td><code>${r.cp}</code></td>
+          <td><code>${r[currentTrack]}</code></td>
+          <td style="color:var(--muted)">${r.note}</td>
+        </tr>
+      `).join("");
+    }
+
+    function filterGallery(cat, btn) {
+      currentGalFilter = cat;
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const items = galleryData.filter(p => currentGalFilter === "All" || p.cat === currentGalFilter);
+      document.getElementById("galleryCount").textContent = `${items.length} photos`;
+      document.getElementById("galleryGrid").innerHTML = items.map(p => `
+        <div class="photo-card" onclick="openLightbox('./assets/images/${p.file}', '${p.title.replace(/'/g, "\\'")}', '${p.desc.replace(/'/g, "\\'")}')">
+          <img src="./assets/images/${p.file}" alt="${p.title}" loading="lazy"/>
+          <div class="photo-cap">
+            <b>${p.title}</b>
+            <span>${p.desc}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openLightbox(src, title, desc) {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lbCap").innerHTML = `<b>${title}</b> — ${desc} <div style="font-size:0.8rem;color:#94a3b8;margin-top:4px">(Click anywhere or press ESC to close)</div>`;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function readMotor(x, y) {
+      const LIMIT = 5000;
+      if (Math.abs(x) > Math.abs(y)) {
+        if (x > LIMIT) return "F";
+        if (x < -LIMIT) return "B";
+      } else {
+        if (y > LIMIT) return "R";
+        if (y < -LIMIT) return "L";
+      }
+      return "S";
+    }
+
+    const cmdLabels = { F: "FORWARD", B: "BACKWARD", L: "LEFT", R: "RIGHT", S: "STOP" };
+
+    function updateUI() {
+      const cmd = readMotor(ax, ay);
+      document.getElementById("valAx").textContent = Math.round(ax);
+      document.getElementById("valAy").textContent = Math.round(ay);
+      document.getElementById("valCmd").textContent = `'${cmd}' (${cmdLabels[cmd]})`;
+
+      const frame = currentTrack === "final"
+        ? `"${cmd}${robotMode ? 1 : 0}\\n"`
+        : (currentTrack === "dev" && robotMode ? "'T'" : `'${cmd}'`);
+      document.getElementById("txFrame").textContent = signalDropped ? "--- (NO SIGNAL)" : frame;
+      document.getElementById("btState").textContent = signalDropped
+        ? "Bluetooth SPP: LINK LOST!"
+        : `Bluetooth SPP: CONNECTED (${currentTrack === "uno" ? "HC-05 Master ↔ Slave" : "ESP32_Master ↔ HC-05"})`;
+
+      const knob = document.getElementById("knob");
+      const px = 50 + (ay / 16000) * 44;
+      const py = 50 - (ax / 16000) * 44;
+      knob.style.left = `${Math.max(8, Math.min(92, px))}%`;
+      knob.style.top  = `${Math.max(8, Math.min(92, py))}%`;
+    }
+
+    function presetTilt(newAx, newAy) {
+      ax = newAx; ay = newAy;
+      if (!signalDropped) lastRx = performance.now();
+      updateUI();
+    }
+
+    function toggleTransform() {
+      robotMode = !robotMode;
+      const el = document.getElementById("btnPalm");
+      el.textContent = `🖐️ Palm BTN (A2): ${robotMode ? "ROBOT ('1')" : "CAR ('0')"}`;
+      el.classList.toggle("on", robotMode);
+      document.getElementById("modeBadge").textContent = robotMode ? "MODE: ROBOT (90°)" : "MODE: CAR (10°)";
+
+      // Non-blocking staged sequence matching ESP_32_car_code.ino (REVERSE_ON_OFF = true)
+      seqTargetOn = robotMode;
+      seqStart = performance.now();
+      seqActive = true;
+      if (seqTargetOn) {
+        // ON: Servos 1+2 first -> 1000ms -> Servo 3
+        sPairTarget = 90;
+        document.getElementById("seqStatus").textContent = "Step 1/2: Servos 1+2 (32,13) ➔ 90° | Waiting 1000 ms before Servo 3...";
+      } else {
+        // OFF (Reversed): Servo 3 first -> 1000ms -> Servos 1+2
+        sSingleTarget = 10;
+        document.getElementById("seqStatus").textContent = "Step 1/2 (Reversed): Servo 3 (14) ➔ 10° | Waiting 1000 ms before Servos 1+2...";
+      }
+      updateUI();
+    }
+
+    function toggleSignalDrop() {
+      signalDropped = !signalDropped;
+      const el = document.getElementById("btnDrop");
+      el.classList.toggle("on", signalDropped);
+      el.textContent = signalDropped ? "📡 Restore Signal" : "📡 Cut Signal (Test Watchdog)";
+      if (!signalDropped) lastRx = performance.now();
+      updateUI();
+    }
+
+    const pad = document.getElementById("tiltPad");
+    let dragging = false;
+    function handlePad(e) {
+      const rect = pad.getBoundingClientRect();
+      const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      const cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+      const nx = ((cx / rect.width) - 0.5) * 2;
+      const ny = (0.5 - (cy / rect.height)) * 2;
+      ay = Math.max(-15000, Math.min(15000, nx * 15000));
+      ax = Math.max(-15000, Math.min(15000, ny * 15000));
+      if (!signalDropped) lastRx = performance.now();
+      updateUI();
+    }
+    pad.addEventListener("pointerdown", e => { dragging = true; handlePad(e); });
+    window.addEventListener("pointermove", e => { if (dragging) handlePad(e); });
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeLightbox();
+      const k = e.key.toLowerCase();
+      if (k === "w" || e.key === "ArrowUp") presetTilt(10000, 0);
+      if (k === "s" || e.key === "ArrowDown") presetTilt(-10000, 0);
+      if (k === "a" || e.key === "ArrowLeft") presetTilt(0, -10000);
+      if (k === "d" || e.key === "ArrowRight") presetTilt(0, 10000);
+      if (k === " ") { e.preventDefault(); presetTilt(0, 0); }
+      if (k === "b" || k === "t") toggleTransform();
+    });
+
+    function zoomCad(scale) {
+      document.getElementById("cadImg").style.width = `${scale * 100}%`;
+    }
+
+    const canvas = document.getElementById("arena");
+    const ctx = canvas.getContext("2d");
+    let car = { x: 320, y: 147, ang: -Math.PI / 2 };
+
+    function tick(now) {
+      if (!signalDropped) lastRx = now;
+      const timeoutMs = trackInfo[currentTrack].watchdogMs;
+      const elapsed = now - lastRx;
+      const safeStop = elapsed > timeoutMs;
+
+      // Update watchdog UI
+      const pct = Math.max(0, 100 - (elapsed / timeoutMs) * 100);
+      const wBar = document.getElementById("watchdogBar");
+      const wTxt = document.getElementById("watchdogTxt");
+      wBar.style.width = `${pct}%`;
+      wBar.style.background = safeStop ? "#f43f5e" : "#10b981";
+      wTxt.style.color = safeStop ? "#f43f5e" : "#10b981";
+      wTxt.textContent = safeStop ? `TIMEOUT > ${timeoutMs}ms -> SAFETY STOP!` : "ACTIVE — OK";
+
+      // Check staged servo step 2
+      if (seqActive && now - seqStart >= 1000) {
+        if (seqTargetOn) {
+          sSingleTarget = 90;
+          document.getElementById("seqStatus").textContent = "Step 2/2 Done: Servo 3 (14) ➔ 90° | Transformed to ROBOT Mode!";
+        } else {
+          sPairTarget = 10;
+          document.getElementById("seqStatus").textContent = "Step 2/2 Done: Servos 1+2 (32,13) ➔ 10° | Returned to CAR Mode!";
+        }
+        seqActive = false;
+      }
+
+      // Smooth visual servo sweep
+      sPairAngle += (sPairTarget - sPairAngle) * 0.16;
+      sSingleAngle += (sSingleTarget - sSingleAngle) * 0.16;
+      document.getElementById("sLeftAng").textContent = `${Math.round(sPairAngle)}°`;
+      document.getElementById("sRightAng").textContent = `${Math.round(sPairAngle)}°`;
+      document.getElementById("sCenterAng").textContent = `${Math.round(sSingleAngle)}°`;
+
+      // Motion physics (Track B2 locks wheels in Robot Mode; Track B Final keeps drive responsive)
+      const rawCmd = readMotor(ax, ay);
+      const lockInRobot = currentTrack === "dev" && robotMode;
+      const activeCmd = (safeStop || lockInRobot) ? "S" : rawCmd;
+      const spd = currentTrack === "uno" ? 2.5 : 2.1;
+      const rot = 0.045;
+      if (activeCmd === "F") { car.x += Math.cos(car.ang) * spd; car.y += Math.sin(car.ang) * spd; }
+      if (activeCmd === "B") { car.x -= Math.cos(car.ang) * spd; car.y -= Math.sin(car.ang) * spd; }
+      if (activeCmd === "L") { car.ang -= rot; }
+      if (activeCmd === "R") { car.ang += rot; }
+
+      if (car.x < 25) car.x = canvas.width - 25;
+      if (car.x > canvas.width - 25) car.x = 25;
+      if (car.y < 25) car.y = canvas.height - 25;
+      if (car.y > canvas.height - 25) car.y = 25;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "#17223f";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < canvas.width; gx += 32) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
+      }
+      for (let gy = 0; gy < canvas.height; gy += 32) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
+      }
+
+      ctx.save();
+      ctx.translate(car.x, car.y);
+      ctx.rotate(car.ang + Math.PI / 2);
+
+      // Drive wheels
+      ctx.fillStyle = activeCmd !== "S" ? "#38bdf8" : "#475569";
+      ctx.fillRect(-25, 4, 7, 16);
+      ctx.fillRect(18, 4, 7, 16);
+      if (currentTrack === "uno") {
+        ctx.fillRect(-25, -18, 7, 16);
+        ctx.fillRect(18, -18, 7, 16);
+      } else {
+        // Front steel ball caster
+        ctx.fillStyle = "#cbd5e1";
+        ctx.beginPath(); ctx.arc(0, -18, 4, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Arms (Servos 1+2)
+      const armExtend = ((sPairAngle - 10) / 80) * 16;
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(-26 - armExtend, -8, 10 + armExtend, 10);
+      ctx.fillRect(16, -8, 10 + armExtend, 10);
+
+      // White Laser-Cut Chassis Body
+      ctx.fillStyle = robotMode ? "#1e1b4b" : "#132245";
+      ctx.strokeStyle = safeStop ? "#f43f5e" : (robotMode ? "#f59e0b" : "#38bdf8");
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(-18, -24, 36, 48, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Center body servo (Servo 3)
+      ctx.fillStyle = "#10b981";
+      ctx.beginPath();
+      ctx.arc(0, 0, 4 + ((sSingleAngle - 10) / 80) * 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+      requestAnimationFrame(tick);
+    }
+
+    setTrack("final");
+    renderGallery();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
