@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360">
+  <rect width="1200" height="360" rx="18" fill="#0b1020"/>
+  <text x="48" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#f8fafc">Sequential Non-Blocking Transformation Choreography (ESP_32_car_code.ino)</text>
+  <text x="48" y="74" font-family="Consolas, monospace" font-size="14" fill="#94a3b8">SERVO_DELAY_MS = 1000 ms  |  REVERSE_ON_OFF = true  |  POS_OFF = 10°  |  POS_ON = 90°  |  Motor Drive Remains Responsive</text>
+
+  <!-- Row 1: Car -> Robot -->
+  <rect x="48" y="102" width="1104" height="106" rx="14" fill="#131f3b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="72" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#38bdf8">CAR ➔ ROBOT MODE (Palm BTN = '1')</text>
+
+  <rect x="72" y="148" width="270" height="44" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="90" y="175" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#e2e8f0">t = 0 ms: Servos 1+2 ➔ 90°</text>
+
+  <line x1="352" y1="170" x2="430" y2="170" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <polygon points="428,163 442,170 428,177" fill="#38bdf8"/>
+
+  <rect x="448" y="148" width="290" height="44" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="466" y="175" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#c7d2fe">Non-blocking Wait (1000 ms)</text>
+
+  <line x1="748" y1="170" x2="826" y2="170" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <polygon points="824,163 838,170 824,177" fill="#10b981"/>
+
+  <rect x="844" y="148" width="284" height="44" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="862" y="175" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#6ee7b7">t = 1000 ms: Servo 3 ➔ 90°</text>
+
+  <!-- Row 2: Robot -> Car -->
+  <rect x="48" y="226" width="1104" height="106" rx="14" fill="#131f3b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="72" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#fbbf24">ROBOT ➔ CAR MODE (Palm BTN = '0' | Reversed Sequence)</text>
+
+  <rect x="72" y="272" width="270" height="44" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="90" y="299" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#fef3c7">t = 0 ms: Servo 3 ➔ 10°</text>
+
+  <line x1="352" y1="294" x2="430" y2="294" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <polygon points="428,287 442,294 428,301" fill="#f59e0b"/>
+
+  <rect x="448" y="272" width="290" height="44" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="466" y="299" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#c7d2fe">Non-blocking Wait (1000 ms)</text>
+
+  <line x1="748" y1="294" x2="826" y2="294" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <polygon points="824,287 838,294 824,301" fill="#10b981"/>
+
+  <rect x="844" y="272" width="284" height="44" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="862" y="299" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#6ee7b7">t = 1000 ms: Servos 1+2 ➔ 10°</text>
+</svg>

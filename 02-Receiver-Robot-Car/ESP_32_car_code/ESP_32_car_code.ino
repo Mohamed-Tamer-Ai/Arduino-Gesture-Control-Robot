@@ -2,21 +2,34 @@
 #include <ESP32Servo.h>
 
 BluetoothSerial SerialBT;
+
+// عنوان HC-05 بتاعك
 uint8_t hc05[6] = {0x00, 0x00, 0x13, 0x01, 0x53, 0x86};
 
 // موتور درايفر
 const int IN1 = 25, IN2 = 26, IN3 = 27, IN4 = 33;
 
 // سيرفو
+const int SERVO1_PIN = 32, SERVO2_PIN = 13, SERVO3_PIN = 14;
 Servo s1, s2, s3;
-const int POS_OFF = 0;
+const int POS_OFF = 10;
 const int POS_ON  = 90;
 
-unsigned long lastRx = 0;
-int lastPair = -1, lastSingle = -1;
+// ----- إعدادات التتابع -----
+const unsigned long SERVO_DELAY_MS = 1000;  // المهلة بين السيرفو 1+2 والسيرفو 3
+const bool REVERSE_ON_OFF = true;           // true = في الإيقاف يبدأ بسيرفو 3
+
+unsigned long lastRx = 0, lastStatus = 0;
+unsigned long msgCount = 0;
 char lastCmd = '?';
-String prevLine = "";
+int  lastServoState = -1;
 bool timeoutPrinted = false;
+bool wasConnected = false;
+
+// حالة التتابع
+bool seqActive = false;
+bool seqTarget = false;
+unsigned long seqStart = 0;
 
 const char* motorName(char c) {
   switch (c) {
@@ -44,89 +57,166 @@ void drive(char cmd) {
     default:  motor(0, 0, 0, 0);
   }
   if (cmd != lastCmd) {
-    Serial.print("Motor -> ");
+    Serial.print(">> Motor -> ");
     Serial.println(motorName(cmd));
     lastCmd = cmd;
   }
 }
 
-void setServos(int pair, int single) {
-  if (pair != lastPair) {
-    s1.write(pair ? POS_ON : POS_OFF);
-    s2.write(pair ? POS_ON : POS_OFF);
-    Serial.print("Servo 1+2 -> ");
-    Serial.print(pair ? "ON  (" : "OFF (");
-    Serial.print(pair ? POS_ON : POS_OFF);
-    Serial.println(" deg)");
-    lastPair = pair;
+void movePair(bool on) {
+  s1.write(on ? POS_ON : POS_OFF);
+  s2.write(on ? POS_ON : POS_OFF);
+  Serial.print(">> Servo 1+2 -> ");
+  Serial.println(on ? "ON (90 deg)" : "OFF (10 deg)");
+}
+
+void moveSingle(bool on) {
+  s3.write(on ? POS_ON : POS_OFF);
+  Serial.print(">> Servo 3   -> ");
+  Serial.println(on ? "ON (90 deg)" : "OFF (10 deg)");
+}
+
+// هل المجموعة الأولى هي سيرفو 1+2؟
+bool pairFirst(bool target) {
+  if (target) return true;        // ON: 1+2 الأول
+  return !REVERSE_ON_OFF;         // OFF: حسب الإعداد
+}
+
+void firstStep(bool target) {
+  if (pairFirst(target)) movePair(target);
+  else                   moveSingle(target);
+}
+
+void secondStep(bool target) {
+  if (pairFirst(target)) moveSingle(target);
+  else                   movePair(target);
+}
+
+void handleServoState(int state) {
+  if (state == lastServoState) return;
+
+  if (lastServoState == -1) {
+    // أول رسالة: حط السيرفوهات في وضعها فوراً من غير تتابع
+    movePair(state);
+    moveSingle(state);
+  } else {
+    Serial.println(">> Servo sequence started");
+    firstStep(state);
+    seqTarget = state;
+    seqStart = millis();
+    seqActive = true;
   }
-  if (single != lastSingle) {
-    s3.write(single ? POS_ON : POS_OFF);
-    Serial.print("Servo 3   -> ");
-    Serial.print(single ? "ON  (" : "OFF (");
-    Serial.print(single ? POS_ON : POS_OFF);
-    Serial.println(" deg)");
-    lastSingle = single;
+  lastServoState = state;
+}
+
+void updateSequence() {
+  if (seqActive && millis() - seqStart >= SERVO_DELAY_MS) {
+    secondStep(seqTarget);
+    seqActive = false;
+    Serial.println(">> Servo sequence done");
   }
 }
 
 void setup() {
   Serial.begin(115200);
+  delay(500);
+  Serial.println();
   Serial.println("=== ESP32 Started ===");
 
   pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);
   pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
   drive('S');
 
-  s1.attach(18);
-  s2.attach(19);
-  s3.attach(23);
-  Serial.println("Servos attached (18, 19, 23)");
+  s1.setPeriodHertz(50);
+  s2.setPeriodHertz(50);
+  s3.setPeriodHertz(50);
+  s1.attach(SERVO1_PIN, 600, 2300);
+  s2.attach(SERVO2_PIN, 600, 2300);
+  s3.attach(SERVO3_PIN, 600, 2300);
+  s1.write(POS_OFF);
+  s2.write(POS_OFF);
+  s3.write(POS_OFF);
+  Serial.println("Servos attached (32, 13, 14)");
 
   SerialBT.setPin("1234", 4);
   SerialBT.begin("ESP32_Master", true);
   SerialBT.setTimeout(50);
+
+  Serial.print("Target HC-05 MAC: ");
+  for (int i = 0; i < 6; i++) {
+    if (hc05[i] < 0x10) Serial.print("0");
+    Serial.print(hc05[i], HEX);
+    if (i < 5) Serial.print(":");
+  }
+  Serial.println();
 }
 
 void loop() {
+  // ---------- حالة الاتصال ----------
   if (!SerialBT.connected()) {
+    if (wasConnected) {
+      Serial.println("!!! DISCONNECTED from HC-05 !!!");
+      wasConnected = false;
+    }
     drive('S');
     Serial.println("Connecting to HC-05...");
-    if (!SerialBT.connect(hc05)) {
+    if (!SerialBT.connect(hc05, 1)) {
       Serial.println("Connection failed, retrying in 2s...");
       delay(2000);
       return;
     }
-    Serial.println("Connected to HC-05!");
+    wasConnected = true;
     lastRx = millis();
     timeoutPrinted = false;
+    msgCount = 0;
+    lastServoState = -1;     // أول رسالة بعد الاتصال تتطبق فوراً
+    Serial.println("====================================");
+    Serial.println("   CONNECTED to HC-05 successfully  ");
+    Serial.println("====================================");
   }
 
+  // ---------- استقبال البيانات (حرفين: حركة + سيرفو) ----------
   if (SerialBT.available()) {
     String line = SerialBT.readStringUntil('\n');
     line.trim();
 
-    if (line.length() == 3) {
+    if (line.length() == 2) {
       lastRx = millis();
       timeoutPrinted = false;
+      msgCount++;
 
-      if (line != prevLine) {
-        Serial.println("Received: " + line);
-        prevLine = line;
-      }
+      Serial.print("[#");
+      Serial.print(msgCount);
+      Serial.print("] Received: ");
+      Serial.println(line);
 
       drive(line[0]);
-      setServos(line[1] == '1', line[2] == '1');
+      handleServoState(line[1] == '1');
     } else if (line.length() > 0) {
       Serial.println("Bad data: [" + line + "]");
     }
   }
 
-  // أمان: لو مفيش بيانات لمدة نص ثانية، وقّف الموتور
-  if (millis() - lastRx > 500) {
+  // ---------- تتابع السيرفو ----------
+  updateSequence();
+
+  // ---------- حالة كل ثانيتين ----------
+  if (millis() - lastStatus >= 2000) {
+    lastStatus = millis();
+    Serial.print("Status: ");
+    Serial.print(SerialBT.connected() ? "CONNECTED" : "NOT CONNECTED");
+    Serial.print(" | messages: ");
+    Serial.print(msgCount);
+    Serial.print(" | last data ");
+    Serial.print(millis() - lastRx);
+    Serial.println(" ms ago");
+  }
+
+  // ---------- أمان ----------
+  if (millis() - lastRx > 1000) {
     drive('S');
     if (!timeoutPrinted) {
-      Serial.println("No data for 500ms -> safety STOP");
+      Serial.println("No data for 1s -> safety STOP");
       timeoutPrinted = true;
     }
   }

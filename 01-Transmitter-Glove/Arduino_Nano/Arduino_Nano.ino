@@ -1,15 +1,13 @@
 #include <Wire.h>
 #include <SoftwareSerial.h>
 
-SoftwareSerial bt(A0, A1);      // RX, TX
-const int BTN1 = A2;            // سيرفو 1+2
-const int BTN2 = A3;            // سيرفو 3
+SoftwareSerial bt(A1, A0);      // RX = A1, TX = A0
+const int BTN = A2;             // الزرار الوحيد
 const int MPU = 0x68;
 const int LIMIT = 5000;         // حساسية الميل
 
-bool servoPair = false;
-bool servoSingle = false;
-bool last1 = false, last2 = false;
+bool servoState = false;
+bool lastBtn = false;
 unsigned long lastSend = 0, lastDebug = 0;
 
 int16_t ax = 0, ay = 0;
@@ -48,8 +46,7 @@ char readMotor() {
 
 void setup() {
   Serial.begin(9600);
-  pinMode(BTN1, INPUT);
-  pinMode(BTN2, INPUT);
+  pinMode(BTN, INPUT);          // زرار pull-down خارجي
   bt.begin(9600);
 
   Wire.begin();
@@ -64,21 +61,14 @@ void setup() {
 }
 
 void loop() {
-  bool p1 = (digitalRead(BTN1) == HIGH);
-  bool p2 = (digitalRead(BTN2) == HIGH);
+  bool pressed = (digitalRead(BTN) == HIGH);
 
-  if (p1 && !last1) {
-    servoPair = !servoPair;
-    Serial.print("Button 1 pressed -> Servo 1+2 = ");
-    Serial.println(servoPair ? "ON" : "OFF");
+  if (pressed && !lastBtn) {
+    servoState = !servoState;
+    Serial.print("Button pressed -> Servos = ");
+    Serial.println(servoState ? "ON" : "OFF");
   }
-  if (p2 && !last2) {
-    servoSingle = !servoSingle;
-    Serial.print("Button 2 pressed -> Servo 3 = ");
-    Serial.println(servoSingle ? "ON" : "OFF");
-  }
-  last1 = p1;
-  last2 = p2;
+  lastBtn = pressed;
 
   if (millis() - lastSend >= 100) {
     lastSend = millis();
@@ -86,13 +76,11 @@ void loop() {
     char m = readMotor();
     String msg = "";
     msg += m;
-    msg += servoPair ? '1' : '0';
-    msg += servoSingle ? '1' : '0';
+    msg += servoState ? '1' : '0';
 
     bt.print(msg);
     bt.print('\n');
 
-    // اطبع بس لما الرسالة تتغير
     if (msg != lastMsg) {
       Serial.print("Sent: ");
       Serial.print(msg);
@@ -103,7 +91,6 @@ void loop() {
     }
   }
 
-  // قراءات الـ MPU كل نص ثانية
   if (millis() - lastDebug >= 500) {
     lastDebug = millis();
     Serial.print("MPU raw -> ax=");
@@ -112,5 +99,5 @@ void loop() {
     Serial.println(ay);
   }
 
-  delay(20);
+  delay(20);   // debounce
 }
