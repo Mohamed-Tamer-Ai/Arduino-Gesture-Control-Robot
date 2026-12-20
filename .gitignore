@@ -15,7 +15,16 @@ build/
 Thumbs.db
 desktop.ini
 *.lnk
+*.url
 .vscode/
 .idea/
 __pycache__/
 *.pyc
+
+# Local raw working drop-folder (all organized versions live in 01..05/)
+Project Collected Files/
+
+# Local media-rename audit logs & rollback script
+Project Documentation Images And Videos/rename-plan.csv
+Project Documentation Images And Videos/rename-log.csv
+Project Documentation Images And Videos/undo-rename.ps1

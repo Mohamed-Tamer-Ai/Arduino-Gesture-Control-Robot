@@ -12,9 +12,14 @@ const int IN1 = 25, IN2 = 26, IN3 = 27, IN4 = 33;
 // سيرفو
 const int SERVO1_PIN = 32, SERVO2_PIN = 13, SERVO3_PIN = 14;
 Servo s1, s2, s3;
-const int POS_OFF = 10;
-const int POS_ON  = 90;
+const int POS3_OFF = 90;
+const int POS3_ON  = 10;
 
+const int POS1_OFF = 5;
+const int POS1_ON  = 40;
+
+const int POS2_OFF = 45;
+const int POS2_ON  = 0;
 // ----- إعدادات التتابع -----
 const unsigned long SERVO_DELAY_MS = 1000;  // المهلة بين السيرفو 1+2 والسيرفو 3
 const bool REVERSE_ON_OFF = true;           // true = في الإيقاف يبدأ بسيرفو 3
@@ -64,14 +69,14 @@ void drive(char cmd) {
 }
 
 void movePair(bool on) {
-  s1.write(on ? POS_ON : POS_OFF);
-  s2.write(on ? POS_ON : POS_OFF);
+  s1.write(on ? POS1_ON : POS1_OFF);
+  s2.write(on ? POS2_ON : POS2_OFF);
   Serial.print(">> Servo 1+2 -> ");
   Serial.println(on ? "ON (90 deg)" : "OFF (10 deg)");
 }
 
 void moveSingle(bool on) {
-  s3.write(on ? POS_ON : POS_OFF);
+  s3.write(on ? POS3_ON : POS3_OFF);
   Serial.print(">> Servo 3   -> ");
   Serial.println(on ? "ON (90 deg)" : "OFF (10 deg)");
 }
@@ -133,9 +138,9 @@ void setup() {
   s1.attach(SERVO1_PIN, 600, 2300);
   s2.attach(SERVO2_PIN, 600, 2300);
   s3.attach(SERVO3_PIN, 600, 2300);
-  s1.write(POS_OFF);
-  s2.write(POS_OFF);
-  s3.write(POS_OFF);
+  s1.write(POS1_OFF);
+  s2.write(POS2_OFF);
+  s3.write(POS3_OFF);
   Serial.println("Servos attached (32, 13, 14)");
 
   SerialBT.setPin("1234", 4);

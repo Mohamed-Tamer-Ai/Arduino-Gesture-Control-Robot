@@ -23,7 +23,7 @@
     <line x1="1120" y1="0" x2="1120" y2="420"/>
   </g>
 
-  <rect x="64" y="42" width="570" height="34" rx="17" fill="#132240" stroke="#00d2ff" stroke-width="1.2"/>
+  <rect x="64" y="42" width="575" height="34" rx="17" fill="#132240" stroke="#00d2ff" stroke-width="1.2"/>
   <circle cx="84" cy="59" r="5" fill="#10b981"/>
   <text x="100" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#cbd5e1" letter-spacing="1.1">BFCAI ROBOTICS • TEAM #5 ("TRANSFORMERS") • DUAL ARCHITECTURE</text>
 
@@ -35,7 +35,7 @@
   <rect x="64" y="238" width="350" height="132" rx="16" fill="#131f3b" stroke="#38bdf8" stroke-width="1.5"/>
   <text x="88" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#38bdf8" letter-spacing="1">01 · TRANSMITTER (WEARABLE GLOVE)</text>
   <text x="88" y="302" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Arduino Nano + MPU6050</text>
-  <text x="88" y="330" font-family="Consolas, monospace" font-size="13.5" fill="#cbd5e1">X/Y Tilt (LIMIT=5000) + Palm BTN (A2)</text>
+  <text x="88" y="330" font-family="Consolas, monospace" font-size="13.5" fill="#cbd5e1">X/Y Tilt (LIMIT=5500) + Palm BTN (A2)</text>
   <text x="88" y="352" font-family="Consolas, monospace" font-size="13" fill="#94a3b8">Packet: "F1\n" @ 100ms (RX=A1, TX=A0)</text>
 
   <path d="M 426 304 L 464 304" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6,4"/>
@@ -55,7 +55,7 @@
   <rect x="852" y="238" width="364" height="132" rx="16" fill="#131f3b" stroke="#f59e0b" stroke-width="1.5"/>
   <text x="876" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#fbbf24" letter-spacing="1">03 · RECEIVER (TRANSFORMING CAR)</text>
   <text x="876" y="302" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">UNO 4WD | ESP32 Transformer</text>
-  <text x="876" y="330" font-family="Consolas, monospace" font-size="13.5" fill="#cbd5e1">L298N + 3x Servos (32, 13, 14)</text>
+  <text x="876" y="330" font-family="Consolas, monospace" font-size="13" fill="#cbd5e1">Servos(32,13,14): 5↔40° | 45↔0° | 90↔10°</text>
   <text x="876" y="352" font-family="Consolas, monospace" font-size="13" fill="#94a3b8">1000ms Staged Seq • 3x18650 + Buck</text>
 
   <g transform="translate(1060, 42)">

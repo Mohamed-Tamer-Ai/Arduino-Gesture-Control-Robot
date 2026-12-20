@@ -4,7 +4,7 @@
 SoftwareSerial bt(A1, A0);      // RX = A1, TX = A0
 const int BTN = A2;             // الزرار الوحيد
 const int MPU = 0x68;
-const int LIMIT = 5000;         // حساسية الميل
+const int LIMIT = 5500;         // حساسية الميل
 
 bool servoState = false;
 bool lastBtn = false;
@@ -36,9 +36,9 @@ char readMotor() {
 
   if (abs(ax) > abs(ay)) {
     if (ax > LIMIT)  return 'F';
-    if (ax < -LIMIT) return 'B';
+    if (ax < -LIMIT) return 'R';
   } else {
-    if (ay > LIMIT)  return 'R';
+    if (ay > LIMIT)  return 'B';
     if (ay < -LIMIT) return 'L';
   }
   return 'S';
