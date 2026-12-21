@@ -390,7 +390,7 @@
       transition: transform 0.18s, border-color 0.18s;
     }
     .ov-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
-    .ov-card img { width: 100%; height: 155px; object-fit: cover; display: block; background: #060a14; }
+    .ov-card img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: contain; display: block; background: #060a14; }
     .ov-card div { padding: 8px 11px; font-size: 0.78rem; color: var(--muted); }
     .ov-card div b { color: var(--text); display: block; margin-bottom: 2px; }
     .video-card video {
@@ -434,12 +434,44 @@
       transform: translateY(-3px);
       border-color: var(--cyan);
     }
-    .photo-card img {
+    @media (min-width: 640px) {
+      .photo-card.wide {
+        grid-column: span 2;
+      }
+    }
+    .photo-thumb {
+      position: relative;
       width: 100%;
-      height: 165px;
-      object-fit: cover;
+      height: 195px;
+      overflow: hidden;
+      background: #060a15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .photo-card.wide .photo-thumb {
+        height: 255px;
+      }
+    }
+    .photo-thumb::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      background-image: var(--thumb-bg);
+      background-size: cover;
+      background-position: center;
+      filter: blur(14px) brightness(0.38) saturate(1.15);
+      transform: scale(1.06);
+      z-index: 0;
+    }
+    .photo-thumb img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       display: block;
-      background: #090e1c;
     }
     .photo-cap {
       padding: 10px 12px;
@@ -915,11 +947,11 @@
     ];
 
     const galleryData = [
-      { cat: "Discussion", file: "11-discussion-team-with-supervisors.jpg", title: "Official Project Discussion — Team #5 & Supervisors", desc: "With Dr. Mahmoud Abdelaal & Eng. Micheal Medhat holding \"Rocky\" at BFCAI" },
+      { cat: "Discussion", wide: true, file: "11-discussion-team-with-supervisors.jpg", title: "Official Project Discussion — Team #5 & Supervisors", desc: "With Dr. Mahmoud Abdelaal & Eng. Micheal Medhat holding \"Rocky\" at BFCAI" },
       { cat: "Discussion", file: "09-rocky-final-car-side-profile.jpg", title: "Final \"Rocky\" Car Mode Profile", desc: "Finalized Discussion-Day car posture with front wheel fork, side arm shields & caster" },
       { cat: "Discussion", file: "10-rocky-final-transforming-lift.jpg", title: "Final \"Rocky\" Staged Transforming Lift", desc: "Center lift servo raising upper torso & front fork with 3×18650 + Buck bay" },
       { cat: "Discussion", file: "12-team-corridor-rocky-and-glove.jpg", title: "Team #5 BFCAI Corridor Showcase", desc: "Team \"Transformers\" showcasing \"Rocky\" and the wireless Gesture Glove" },
-      { cat: "Discussion", file: "13-team-selfie-open-arm-rocky.jpg", title: "Team #5 Selfie with Open-Arm \"Rocky\"", desc: "Deployed side-arm Robot stance & wearable Gesture Glove in BFCAI corridor" },
+      { cat: "Discussion", wide: true, file: "13-team-selfie-open-arm-rocky.jpg", title: "Team #5 Selfie with Open-Arm \"Rocky\"", desc: "Deployed side-arm Robot stance & wearable Gesture Glove in BFCAI corridor" },
       { cat: "Discussion", file: "14-engineers-corridor-rocky-showcase.jpg", title: "Hardware & Software Team Showcase", desc: "Highlighting the wireless Gesture Glove and upright \"Rocky\" robot" },
       { cat: "Discussion", file: "15-discussion-with-dr-mahmoud.jpg", title: "Discussion Day with Dr. Mahmoud Abdelaal", desc: "Academic supervision & project defense at BFCAI Benha University" },
       { cat: "Discussion", file: "16-discussion-with-eng-micheal.jpg", title: "Discussion Day with Eng. Micheal Medhat", desc: "Practical evaluation & technical mentorship during Robotics discussion" },
@@ -1106,8 +1138,10 @@
       const items = galleryData.filter(p => currentGalFilter === "All" || p.cat === currentGalFilter);
       document.getElementById("galleryCount").textContent = `${items.length} photos`;
       document.getElementById("galleryGrid").innerHTML = items.map(p => `
-        <div class="photo-card" onclick="openLightbox('./assets/images/${p.file}', '${p.title.replace(/'/g, "\\'")}', '${p.desc.replace(/'/g, "\\'")}')">
-          <img src="./assets/images/${p.file}" alt="${p.title}" loading="lazy"/>
+        <div class="photo-card ${p.wide ? 'wide' : ''}" onclick="openLightbox('./assets/images/${p.file}', '${p.title.replace(/'/g, "\\'")}', '${p.desc.replace(/'/g, "\\'")}')">
+          <div class="photo-thumb" style="--thumb-bg: url('./assets/images/${p.file}')">
+            <img src="./assets/images/${p.file}" alt="${p.title}" loading="lazy"/>
+          </div>
           <div class="photo-cap">
             <b>${p.title}</b>
             <span>${p.desc}</span>
