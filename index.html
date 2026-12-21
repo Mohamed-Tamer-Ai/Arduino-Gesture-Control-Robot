@@ -509,7 +509,7 @@
   <header>
     <div class="brand">
       <span class="dot"></span>
-      <span>Arduino: Gesture Control Robot · BFCAI Team #5 ("Transformers")</span>
+      <span>Arduino: Gesture Control Robot ("Rocky") · BFCAI Team #5 ("Transformers")</span>
     </div>
     <div class="nav-controls">
       <button class="pill-btn active" id="trackBtnFinal" onclick="setTrack('final')">Track B: Final Physical ESP32</button>
@@ -521,7 +521,7 @@
 
   <div class="container">
     <section class="hero">
-      <h1>🤖 Arduino: Gesture Control Robot — Interactive Lab, Video Demos &amp; Build Showcase</h1>
+      <h1>🤖 Arduino: Gesture Control Robot ("Rocky") — Interactive Lab, Video Demos &amp; Build Showcase</h1>
       <div id="trackDesc" class="bilingual-sub"></div>
       <div class="update-strip">
         <div class="update-chip"><b>🧤 Glove Calibration (Arduino_Nano.ino):</b> Expanded <code>LIMIT = 5500</code> deadzone &amp; hardware-oriented <code>ax/ay</code> mapping (<code>+ax➔F</code>, <code>-ax➔R</code>, <code>+ay➔B</code>, <code>-ay➔L</code>).</div>
@@ -625,12 +625,13 @@
     <!-- Live Hardware & BFCAI Corridor Video Demonstrations -->
     <section class="panel">
       <h2>
-        <span>🎬 3. Live Lab &amp; BFCAI Corridor Video Demonstrations (5 Real Hardware Videos)</span>
-        <span class="tag Servo" id="videoCount">5 videos</span>
+        <span>🎬 3. Live Discussion, Lab &amp; BFCAI Corridor Video Demonstrations (7 Muted Videos)</span>
+        <span class="tag Servo" id="videoCount">7 videos</span>
       </h2>
-      <p class="sub">Real hardware validation videos from the BFCAI Robotics Lab and Faculty Corridor showing wireless gesture-glove driving, differential steering, and staged <code>1000ms</code> Car ↔ Upright Robot transformations (🔇 permanently muted / no audio).</p>
+      <p class="sub">Real hardware validation videos from the Official Project Discussion, BFCAI Faculty Corridor, and Robotics Lab showing wireless gesture-glove driving, differential steering, and staged <code>1000ms</code> Car ↔ Upright Robot transformations of <b>"Rocky"</b> (🔇 permanently muted / no audio).</p>
       <div class="btn-row">
-        <button class="pill-btn active" onclick="filterVideos('All', this)">All Videos (5)</button>
+        <button class="pill-btn active" onclick="filterVideos('All', this)">All Videos (7)</button>
+        <button class="pill-btn" onclick="filterVideos('Discussion', this)">Discussion Day Demos (2)</button>
         <button class="pill-btn" onclick="filterVideos('Corridor', this)">BFCAI Corridor Live Demos (3)</button>
         <button class="pill-btn" onclick="filterVideos('Lab', this)">Robotics Lab Bench/Floor Tests (2)</button>
       </div>
@@ -640,13 +641,14 @@
     <!-- Hardware Build Photo Gallery -->
     <section class="panel">
       <h2>
-        <span>📸 4. Real Hardware Build &amp; Prototyping Gallery (27 Unique Photos)</span>
-        <span class="tag Power" id="galleryCount">27 photos</span>
+        <span>📸 4. Final "Rocky", Official Discussion &amp; Hardware Build Gallery (33 Unique Photos)</span>
+        <span class="tag Power" id="galleryCount">33 photos</span>
       </h2>
-      <p class="sub">Click any photo to inspect full resolution. Covers the final upright robot &amp; folded car stances, wearable gesture glove &amp; IDE tethering, Fritzing schematics, full underside drivetrain &amp; front axle, caliper calibration, and workshop power setup.</p>
+      <p class="sub">Click any photo to inspect full resolution. Features the latest finalized <b>"Rocky"</b> robot car &amp; staged transforming lift mechanism, official project discussion with <b>Dr. Mahmoud Abdelaal</b> &amp; <b>Eng. Micheal Medhat</b>, wearable gesture glove, Fritzing schematics, full drivetrain, and workshop fabrication stages.</p>
       <div class="btn-row">
-        <button class="pill-btn active" onclick="filterGallery('All', this)">All (27)</button>
-        <button class="pill-btn" onclick="filterGallery('Final', this)">Final Robot &amp; Glove (9)</button>
+        <button class="pill-btn active" onclick="filterGallery('All', this)">All (33)</button>
+        <button class="pill-btn" onclick="filterGallery('Discussion', this)">Discussion &amp; Final "Rocky" (6)</button>
+        <button class="pill-btn" onclick="filterGallery('Final', this)">Robot &amp; Glove Build (9)</button>
         <button class="pill-btn" onclick="filterGallery('Proto', this)">Fabrication &amp; Assembly (11)</button>
         <button class="pill-btn" onclick="filterGallery('Schematics', this)">Schematics &amp; Tools (7)</button>
       </div>
@@ -714,15 +716,15 @@
       </p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>#</th><th>Arabic Name</th><th>English Name</th><th>Section</th><th>BN</th></tr></thead>
+          <thead><tr><th>#</th><th>Arabic Name</th><th>English Name</th><th>Engineering Role</th><th>Section</th><th>BN</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>محمد اكرم عبد المجيد محمد عبد الحميد</td><td>Mohamed Akram Abd El-Mageed</td><td>سكشن 3</td><td>5</td></tr>
-            <tr><td>2</td><td>محمد تامر محمد على الشيخ</td><td>Mohamed Tamer Mohamed Elsheikh</td><td>سكشن 3</td><td>6</td></tr>
-            <tr><td>3</td><td>محمد صبحى ابراهيم على عيد</td><td>Mohamed Sobhy Ibrahim Ali</td><td>سكشن 3</td><td>10</td></tr>
-            <tr><td>4</td><td>محمود محمد محمود محمد ابراهيم</td><td>Mahmoud Mohamed Mahmoud</td><td>سكشن 3</td><td>14</td></tr>
-            <tr><td>5</td><td>مريم محمد محمد لطفى صالح</td><td>Mariam Mohamed Mohamed Lotfy</td><td>سكشن 3</td><td>16</td></tr>
-            <tr><td>6</td><td>معاذ ابراهيم عطيه عبد السلام</td><td>Mooaz Ebrahiem Attia</td><td>سكشن 3</td><td>17</td></tr>
-            <tr><td>7</td><td>هبه الله محمد على فارس</td><td>Heba Allah Mohamed Ali Fares</td><td>سكشن 4</td><td>5</td></tr>
+            <tr><td>1</td><td>محمد اكرم عبد المجيد محمد عبد الحميد</td><td>Mohamed Akram Abd El-Mageed</td><td>Project Designing</td><td>سكشن 3</td><td>5</td></tr>
+            <tr><td>2</td><td>محمد تامر محمد على الشيخ</td><td>Mohamed Tamer Mohamed Elsheikh</td><td>Documentation &amp; Web Showcase</td><td>سكشن 3</td><td>6</td></tr>
+            <tr><td>3</td><td>محمد صبحى ابراهيم على عيد</td><td>Mohamed Sobhy Ibrahim Ali</td><td>Software Coding &amp; Hardware Implementation</td><td>سكشن 3</td><td>10</td></tr>
+            <tr><td>4</td><td>محمود محمد محمود محمد ابراهيم</td><td>Mahmoud Mohamed Mahmoud</td><td>Project Designing</td><td>سكشن 3</td><td>14</td></tr>
+            <tr><td>5</td><td>مريم محمد محمد لطفى صالح</td><td>Mariam Mohamed Mohamed Lotfy</td><td>Project Designing</td><td>سكشن 3</td><td>16</td></tr>
+            <tr><td>6</td><td>معاذ ابراهيم عطيه عبد السلام</td><td>Mooaz Ebrahiem Attia</td><td>Hardware Implementation &amp; Software Coding</td><td>سكشن 3</td><td>17</td></tr>
+            <tr><td>7</td><td>هبه الله محمد على فارس</td><td>Heba Allah Mohamed Ali Fares</td><td>Project Designing</td><td>سكشن 4</td><td>5</td></tr>
           </tbody>
         </table>
       </div>
@@ -787,6 +789,22 @@
 
     const videoData = [
       {
+        cat: "Discussion",
+        file: "./Project%20Documentation%20Images%20And%20Videos/41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4",
+        title: "Discussion Day: Live Gesture-Glove & \"Rocky\" Bench Demo",
+        dur: "5.0 s",
+        loc: "Discussion Hall",
+        desc: "Official project discussion bench setup demonstrating live wearable Gesture Glove wireless control of \"Rocky\"."
+      },
+      {
+        cat: "Discussion",
+        file: "./Project%20Documentation%20Images%20And%20Videos/42_Discussion-Table-Rocky-Close-Up-Demo.mp4",
+        title: "Discussion Day: Final \"Rocky\" Transforming Chassis Close-Up",
+        dur: "6.3 s",
+        loc: "Discussion Hall",
+        desc: "Close-up inspection of the finalized \"Rocky\" transforming chassis, front wheel fork, and side arm shields on discussion day."
+      },
+      {
         cat: "Corridor",
         file: "./Project%20Documentation%20Images%20And%20Videos/32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4",
         title: "BFCAI Corridor: Live Gesture-Glove Driving & Upright Transform",
@@ -829,6 +847,12 @@
     ];
 
     const galleryData = [
+      { cat: "Discussion", file: "11-discussion-team-with-supervisors.jpg", title: "Official Project Discussion — Team #5 & Supervisors", desc: "With Dr. Mahmoud Abdelaal & Eng. Micheal Medhat holding \"Rocky\" at BFCAI" },
+      { cat: "Discussion", file: "09-rocky-final-car-side-profile.jpg", title: "Final \"Rocky\" Car Mode Profile", desc: "Finalized Discussion-Day car posture with front wheel fork, side arm shields & caster" },
+      { cat: "Discussion", file: "10-rocky-final-transforming-lift.jpg", title: "Final \"Rocky\" Staged Transforming Lift", desc: "Center lift servo raising upper torso & front fork with 3×18650 + Buck bay" },
+      { cat: "Discussion", file: "12-team-corridor-rocky-and-glove.jpg", title: "Team #5 BFCAI Corridor Showcase", desc: "Team \"Transformers\" showcasing \"Rocky\" and the wireless Gesture Glove" },
+      { cat: "Discussion", file: "13-team-selfie-open-arm-rocky.jpg", title: "Team #5 Selfie with Open-Arm \"Rocky\"", desc: "Deployed side-arm Robot stance & wearable Gesture Glove in BFCAI corridor" },
+      { cat: "Discussion", file: "14-engineers-corridor-rocky-showcase.jpg", title: "Hardware & Software Team Showcase", desc: "Highlighting the wireless Gesture Glove and upright \"Rocky\" robot" },
       { cat: "Final", file: "01-final-robot-transformed-front.jpg", title: "Final Transformed Robot Mode", desc: "Standing upright (S1=40°, S2=0°, S3=10°) with 3×18650 & buck" },
       { cat: "Final", file: "02-final-car-side-transition.jpg", title: "Car / Transition Side Profile", desc: "TT gear drive wheels, caster & rear power switch" },
       { cat: "Final", file: "03-final-car-top-angled.jpg", title: "Assembled Outer Transforming Shell", desc: "Top-angled white chassis with hinged body panels" },
@@ -990,7 +1014,7 @@
           <video controls muted defaultMuted preload="metadata" playsinline onvolumechange="if(!this.muted)this.muted=true" src="${v.file}"></video>
           <div class="video-cap">
             <div class="video-meta">
-              <span class="tag ${v.cat === 'Corridor' ? 'Power' : 'Servo'}">${v.loc}</span>
+              <span class="tag ${v.cat === 'Discussion' ? 'Motor' : (v.cat === 'Corridor' ? 'Power' : 'Servo')}">${v.loc}</span>
               <span style="font-family:var(--mono);font-size:0.75rem;color:var(--muted)">🔇 Muted · ⏱️ ${v.dur}</span>
             </div>
             <b>${v.title}</b>
