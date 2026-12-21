@@ -5,9 +5,10 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="33%"><img src="../assets/images/schematic-receiver-fritzing.jpg" height="200"/><br/><sub><b>Fritzing Receiver Schematic</b></sub></td>
-    <td align="center" width="33%"><img src="../assets/images/proto-07-internal-servos-electronics.jpg" height="200"/><br/><sub><b>Internal Assembly (ESP32 + 3× Servos + 3×18650 + Buck)</b></sub></td>
-    <td align="center" width="33%"><img src="../assets/images/proto-10-full-underside-drivetrain-axle.jpg" height="200"/><br/><sub><b>Full Underside Drivetrain, Caster &amp; Front Axle</b></sub></td>
+    <td align="center" width="25%"><img src="../assets/images/18-upright-rocky-front-dual-servos.jpg" height="190"/><br/><sub><b>Upright "Rocky" Front Dual SG90s</b></sub></td>
+    <td align="center" width="25%"><img src="../assets/images/schematic-receiver-fritzing.jpg" height="190"/><br/><sub><b>Fritzing Receiver Schematic</b></sub></td>
+    <td align="center" width="25%"><img src="../assets/images/proto-07-internal-servos-electronics.jpg" height="190"/><br/><sub><b>Internal Servos, ESP32 &amp; Buck</b></sub></td>
+    <td align="center" width="25%"><img src="../assets/images/proto-10-full-underside-drivetrain-axle.jpg" height="190"/><br/><sub><b>Full Underside Drivetrain &amp; Axle</b></sub></td>
   </tr>
 </table>
 

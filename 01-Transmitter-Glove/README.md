@@ -5,10 +5,14 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="25%"><img src="../assets/images/04-gesture-glove-transmitter.jpg" height="190"/><br/><sub><b>Wearable Glove Electronics</b></sub></td>
-    <td align="center" width="25%"><img src="../assets/images/05-gesture-glove-palm-button.jpg" height="190"/><br/><sub><b>Palm Pull-Down Button (A2)</b></sub></td>
-    <td align="center" width="25%"><img src="../assets/images/07-gesture-glove-usb-powered-laptop.jpg" height="190"/><br/><sub><b>USB-Powered Bench Calibration</b></sub></td>
-    <td align="center" width="25%"><img src="../assets/images/schematic-transmitter-fritzing.jpg" height="190"/><br/><sub><b>Fritzing Transmitter Schematic</b></sub></td>
+    <td align="center" width="33%"><img src="../assets/images/04-gesture-glove-transmitter.jpg" height="185"/><br/><sub><b>1. Wearable Glove Electronics</b></sub></td>
+    <td align="center" width="33%"><img src="../assets/images/05-gesture-glove-palm-button.jpg" height="185"/><br/><sub><b>2. Palm Pull-Down Button (A2)</b></sub></td>
+    <td align="center" width="33%"><img src="../assets/images/20-handheld-nano-mpu6050-hc05.jpg" height="185"/><br/><sub><b>3. Hand-Held Nano + MPU6050 + HC-05</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="../assets/images/21-powered-transmitter-breadboard-leds.jpg" height="185"/><br/><sub><b>4. Powered Pairing &amp; Voltage Divider</b></sub></td>
+    <td align="center" width="33%"><img src="../assets/images/07-gesture-glove-usb-powered-laptop.jpg" height="185"/><br/><sub><b>5. USB-Powered Bench Calibration</b></sub></td>
+    <td align="center" width="33%"><img src="../assets/images/schematic-transmitter-fritzing.jpg" height="185"/><br/><sub><b>6. Fritzing Transmitter Schematic</b></sub></td>
   </tr>
 </table>
 

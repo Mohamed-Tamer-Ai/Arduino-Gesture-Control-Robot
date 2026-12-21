@@ -24,8 +24,8 @@
 - ✅ **Track A — Baseline 4WD Spec:** `Arduino Nano` (`MPU6050` + `HC-05` Master, `2 × 3.7V` LiPo) $\xrightarrow{\text{Bluetooth}}$ `Arduino UNO` (`HC-05` Slave @ `115200 baud` + `L298` + `4 DC Motors`, `3 × 3.7V` LiPo) — *Reference sketch in [`UNO_4WD_Baseline.ino`](./02-Receiver-Robot-Car/UNO_4WD_Baseline/UNO_4WD_Baseline.ino)*.
 - ✅ **Track B — Finalized Physical Build (ESP32 Transforming Robot):** `Arduino Nano` (`MPU6050` @ `LIMIT = 5500` + `HC-05` + Palm `BTN` on `A2`, `"F1\n"` @ `100ms`) $\xleftarrow{\text{BT Master}}$ `ESP32` (`L298N` + `2x TT Motors` + `Caster & Front Axle` + `3x Calibrated Servos` on `32, 13, 14` with `5°↔40°`, `45°↔0°`, `90°↔10°` & `1000ms` sequential staging) — *Production firmware in [`Arduino_Nano.ino`](./01-Transmitter-Glove/Arduino_Nano/Arduino_Nano.ino), [`ESP_32_car_code.ino`](./02-Receiver-Robot-Car/ESP_32_car_code/ESP_32_car_code.ino) & continuous BT scanner [`find_mac_module.ino`](./02-Receiver-Robot-Car/Utilities/find_mac_module/find_mac_module.ino)*.
 - ⚙️ **Track B2 — Experimental PWM / LED / Buzzer Draft:** Extended sketch with `ENA/ENB` PWM speed control, smooth $1^\circ$ servo sweeps, and LED/Buzzer pins (`GPIO 4, 15, 5`) preserved in [`ESP32_Transformer_Full.ino`](./02-Receiver-Robot-Car/ESP32_Transformer_Full/ESP32_Transformer_Full.ino).
-- ✅ **Hardware Schematics, CAD, Photos, Slides & Silent Videos:** `36` unique build & official discussion photos ([`assets/images/`](./assets/images/)), `46` ordered & titled documentation photos/videos including **`8` muted (no-sound) master showreel, discussion, lab & BFCAI corridor videos** ([`Project Documentation Images And Videos/`](./Project%20Documentation%20Images%20And%20Videos/)), presentation slides ([`Rocky_Project_Showcase_Presentation.pdf`](./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf)), Fritzing designs ([`03-Hardware-and-Schematics/`](./03-Hardware-and-Schematics/)), and Laser-Cut CAD ([`04-Mechanical-CAD/`](./04-Mechanical-CAD/)).
-- ✅ **Interactive Web Simulator & Video Showcase:** Built-in interactive dashboard at [`index.html`](./index.html) (simulates calibrated `MPU6050` `LIMIT = 5500` tilt & axis logic, live `"F1\n"` packet stream, per-servo `5°↔40° / 45°↔0° / 90°↔10°` `1000ms` staged transformation, `1000ms` safety watchdog, playable `8`-Video Showcase with action poster thumbnails, `36`-Photo Gallery, Pinout Explorer, and CAD zoom).
+- ✅ **Hardware Schematics, CAD, Photos, Slides & Silent Videos:** `42` unique build & official discussion photos ([`assets/images/`](./assets/images/)), `52` ordered & titled documentation photos/videos including **`8` muted (no-sound) master showreel, discussion, lab & BFCAI corridor videos** ([`Project Documentation Images And Videos/`](./Project%20Documentation%20Images%20And%20Videos/)), presentation slides ([`Rocky_Project_Showcase_Presentation.pdf`](./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf)), Fritzing designs ([`03-Hardware-and-Schematics/`](./03-Hardware-and-Schematics/)), and Laser-Cut CAD ([`04-Mechanical-CAD/`](./04-Mechanical-CAD/)).
+- ✅ **Interactive Web Simulator & Video Showcase:** Built-in interactive dashboard at [`index.html`](./index.html) (simulates calibrated `MPU6050` `LIMIT = 5500` tilt & axis logic, live `"F1\n"` packet stream, per-servo `5°↔40° / 45°↔0° / 90°↔10°` `1000ms` staged transformation, `1000ms` safety watchdog, playable `8`-Video Showcase with action poster thumbnails, `42`-Photo Gallery, Pinout Explorer, and CAD zoom).
 
 🔗 **Quick Project Links (روابط المشروع السريعة):**
 - 🎮 **Live Interactive Web Simulator & Video Showcase (المحاكي التفاعلي والفيديوهات أونلاين):** [Open Live GitHub Pages Simulator](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/) | [Local Source (`index.html`)](./index.html)
@@ -330,7 +330,7 @@ All **8 hardware & showcase videos** (led by the **45-second Master Highlight Sh
   </tr>
 </table>
 
-### 5.4 Mechanical Fabrication & Internal Assembly (`36` Unique Build & Discussion Photos)
+### 5.4 Mechanical Fabrication & Internal Assembly (`42` Unique Build & Discussion Photos)
 
 <table align="center">
   <tr>
@@ -350,9 +350,19 @@ All **8 hardware & showcase videos** (led by the **45-second Master Highlight Sh
 </table>
 
 <details>
-<summary><b>🖼️ Click to expand: Complete Discussion Moments, Prototyping, Glove Bench Testing &amp; Workshop Gallery (22 Additional Photos)</b></summary>
+<summary><b>🖼️ Click to expand: Complete Discussion Moments, Prototyping, Glove Bench Testing &amp; Workshop Gallery (28 Additional Photos)</b></summary>
 
 <table align="center">
+  <tr>
+    <td align="center" width="33%"><img src="./assets/images/18-upright-rocky-front-dual-servos.jpg" height="170"/><br/><sub><b>Upright "Rocky" Front Dual SG90s</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/19-rocky-car-mode-sunglasses.jpg" height="170"/><br/><sub><b>"Rocky" Car Mode (Sunglasses)</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/20-handheld-nano-mpu6050-hc05.jpg" height="170"/><br/><sub><b>Hand-Held Nano + MPU6050 + HC-05</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="./assets/images/21-powered-transmitter-breadboard-leds.jpg" height="170"/><br/><sub><b>Powered Transmitter &amp; HC-05 LEDs</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/22-transmitter-button-laptop-bench.jpg" height="170"/><br/><sub><b>Button Breadboard &amp; DXF Bench</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/23-cardboard-torso-linkage-mockup.jpg" height="170"/><br/><sub><b>Early Cardboard Torso Mockup</b></sub></td>
+  </tr>
   <tr>
     <td align="center" width="33%"><img src="./assets/images/15-discussion-with-dr-mahmoud.jpg" height="170"/><br/><sub><b>Discussion with Dr. Mahmoud Abdelaal</b></sub></td>
     <td align="center" width="33%"><img src="./assets/images/16-discussion-with-eng-micheal.jpg" height="170"/><br/><sub><b>Discussion with Eng. Micheal Medhat</b></sub></td>
@@ -412,7 +422,7 @@ The enclosure and transforming body panels were designed in CAD for laser cuttin
 Explore our standalone bilingual (**EN / AR**) interactive simulator at [Live GitHub Pages Demo](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/) ([`index.html`](./index.html)):
 - **🖐️ Virtual MPU6050 Tilt Pad (`LIMIT = 5500`):** Drag/tilt or press **WASD / Arrow keys** to test raw `ax` and `ay` against `LIMIT = 5500` (with Track B's exact hardware-calibrated axis mapping), click the **Palm `BTN (A2)`**, and watch live `"F1\n"` packets stream every `100 ms`.
 - **🤖 Per-Servo Calibrated Choreography & Arena Visualizer:** Watch the robot drive on a 2D canvas, see the **$1000\text{ ms}$ staged servo transformation** across all 3 calibrated angles (`S1: 5°↔40°`, `S2: 45°↔0°`, `S3: 90°↔10°`, reversed on OFF), and test the **$1000\text{ ms}$ Safety Stop** by cutting the signal.
-- **🎬 Master Showreel, 8 Muted Video Demos, 36-Photo Gallery, Pinout Explorer & CAD Zoom:** Watch the `45s` Master Highlight Showreel and all `7` individual discussion, lab & BFCAI corridor hardware test videos (with instant poster thumbnails), browse all `36` unique build & discussion photos with category filters & lightbox zoom, download the `PDF` presentation slides, switch between all 3 architecture tracks, and zoom the laser-cut CAD blueprint.
+- **🎬 Master Showreel, 8 Muted Video Demos, 42-Photo Gallery, Pinout Explorer & CAD Zoom:** Watch the `45s` Master Highlight Showreel and all `7` individual discussion, lab & BFCAI corridor hardware test videos (with instant poster thumbnails), browse all `42` unique build & discussion photos with category filters & lightbox zoom, download the `PDF` presentation slides, switch between all 3 architecture tracks, and zoom the laser-cut CAD blueprint.
 
 ### 6.2 Verification Test Matrix ($\text{Input} \rightarrow \text{Run} \rightarrow \text{Observe} \rightarrow \text{Compare} \rightarrow \text{Fix}$)
 
@@ -447,7 +457,7 @@ Arduino-Gesture-Control-Robot/
 ├── README.md                                          # Bilingual EN/AR Architecture, Schematics, Video & Photo Docs
 ├── LICENSE                                            # MIT License
 ├── .gitignore                                         # Build, IDE & local working-staging exclusions
-├── index.html                                         # Interactive GitHub Pages Simulator, 8-Video Showcase & 36-Photo Gallery
+├── index.html                                         # Interactive GitHub Pages Simulator, 8-Video Showcase & 42-Photo Gallery
 ├── .nojekyll                                          # Direct static asset serving on GitHub Pages
 ├── docs/
 │   └── index.html                                     # Redirects legacy /docs/ URL to root index.html
@@ -460,8 +470,8 @@ Arduino-Gesture-Control-Robot/
 │   ├── fritzing_schematics_card.jpg                   # Unified Dual Fritzing Schematics Card
 │   ├── team_roles_card.jpg                            # Team #5 Engineering Roles & Academic Supervision Card
 │   ├── video_posters/                                 # 8 Action Poster Thumbnails for Instant Video Preview
-│   └── images/                                        # 36 Unique Final "Rocky", Discussion, Prototype, Schematic & Workshop Photos
-├── Project Documentation Images And Videos/           # 46 Ordered & Titled Media Files (38 Photos + 8 Muted MP4 Videos & Showreel)
+│   └── images/                                        # 42 Unique Final "Rocky", Discussion, Prototype, Schematic & Workshop Photos
+├── Project Documentation Images And Videos/           # 52 Ordered & Titled Media Files (44 Photos + 8 Muted MP4 Videos & Showreel)
 ├── 01-Transmitter-Glove/
 │   ├── README.md                                      # Nano + MPU6050 (LIMIT=5500) + HC-05 + Palm BTN wiring & protocol
 │   └── Arduino_Nano/

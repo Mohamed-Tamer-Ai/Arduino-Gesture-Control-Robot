@@ -578,7 +578,7 @@
       <button class="pill-btn indigo" id="trackBtnDev" onclick="setTrack('dev')">Track B2: Dev PWM/LED Draft</button>
       <button class="pill-btn amber" id="trackBtnUno" onclick="setTrack('uno')">Track A: UNO 4WD Baseline</button>
       <a class="pill-btn" href="#videosSection" style="text-decoration:none">🎬 Videos (8)</a>
-      <a class="pill-btn" href="#gallerySection" style="text-decoration:none">📸 Gallery (36)</a>
+      <a class="pill-btn" href="#gallerySection" style="text-decoration:none">📸 Gallery (42)</a>
       <a class="pill-btn" href="./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf" target="_blank" style="text-decoration:none">📊 Slides PDF</a>
       <a class="pill-btn" href="https://github.com/Mohamed-Tamer-Ai/Arduino-Gesture-Control-Robot#readme" target="_blank" style="text-decoration:none">📄 GitHub Repo</a>
     </div>
@@ -721,15 +721,15 @@
     <!-- Hardware Build Photo Gallery -->
     <section class="panel" id="gallerySection">
       <h2>
-        <span>📸 4. Final "Rocky", Official Discussion &amp; Hardware Build Gallery (36 Unique Photos)</span>
-        <span class="tag Power" id="galleryCount">36 photos</span>
+        <span>📸 4. Final "Rocky", Official Discussion &amp; Hardware Build Gallery (42 Unique Photos)</span>
+        <span class="tag Power" id="galleryCount">42 photos</span>
       </h2>
-      <p class="sub">Click any photo to inspect full resolution. Features the latest finalized <b>"Rocky"</b> robot car &amp; staged transforming lift mechanism, official project discussion with <b>Dr. Mahmoud Abdelaal</b> &amp; <b>Eng. Micheal Medhat</b>, wearable gesture glove, Fritzing schematics, full drivetrain, and workshop fabrication stages.</p>
+      <p class="sub">Click any photo to inspect full resolution. Features the latest finalized <b>"Rocky"</b> robot car &amp; staged transforming lift mechanism, front dual-servo upright stance, official project discussion with <b>Dr. Mahmoud Abdelaal</b> &amp; <b>Eng. Micheal Medhat</b>, wearable gesture glove &amp; breadboard tests, early cardboard linkage mockups, Fritzing schematics, and workshop fabrication stages.</p>
       <div class="btn-row">
-        <button class="pill-btn active" onclick="filterGallery('All', this)">All (36)</button>
-        <button class="pill-btn" onclick="filterGallery('Discussion', this)">Discussion &amp; Final "Rocky" (9)</button>
-        <button class="pill-btn" onclick="filterGallery('Final', this)">Robot &amp; Glove Build (9)</button>
-        <button class="pill-btn" onclick="filterGallery('Proto', this)">Fabrication &amp; Assembly (11)</button>
+        <button class="pill-btn active" onclick="filterGallery('All', this)">All (42)</button>
+        <button class="pill-btn" onclick="filterGallery('Discussion', this)">Discussion &amp; Final "Rocky" (10)</button>
+        <button class="pill-btn" onclick="filterGallery('Final', this)">Robot &amp; Glove Build (12)</button>
+        <button class="pill-btn" onclick="filterGallery('Proto', this)">Fabrication &amp; Assembly (13)</button>
         <button class="pill-btn" onclick="filterGallery('Schematics', this)">Schematics &amp; Tools (7)</button>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
@@ -950,22 +950,28 @@
       { cat: "Discussion", wide: true, file: "11-discussion-team-with-supervisors.jpg", title: "Official Project Discussion — Team #5 & Supervisors", desc: "With Dr. Mahmoud Abdelaal & Eng. Micheal Medhat holding \"Rocky\" at BFCAI" },
       { cat: "Discussion", file: "09-rocky-final-car-side-profile.jpg", title: "Final \"Rocky\" Car Mode Profile", desc: "Finalized Discussion-Day car posture with front wheel fork, side arm shields & caster" },
       { cat: "Discussion", file: "10-rocky-final-transforming-lift.jpg", title: "Final \"Rocky\" Staged Transforming Lift", desc: "Center lift servo raising upper torso & front fork with 3×18650 + Buck bay" },
+      { cat: "Discussion", file: "19-rocky-car-mode-sunglasses.jpg", title: "\"Rocky\" Car Mode — Sunglasses Showcase", desc: "Our team mascot \"Rocky\" sporting sunglasses in folded Car Mode" },
       { cat: "Discussion", file: "12-team-corridor-rocky-and-glove.jpg", title: "Team #5 BFCAI Corridor Showcase", desc: "Team \"Transformers\" showcasing \"Rocky\" and the wireless Gesture Glove" },
       { cat: "Discussion", wide: true, file: "13-team-selfie-open-arm-rocky.jpg", title: "Team #5 Selfie with Open-Arm \"Rocky\"", desc: "Deployed side-arm Robot stance & wearable Gesture Glove in BFCAI corridor" },
       { cat: "Discussion", file: "14-engineers-corridor-rocky-showcase.jpg", title: "Hardware & Software Team Showcase", desc: "Highlighting the wireless Gesture Glove and upright \"Rocky\" robot" },
       { cat: "Discussion", file: "15-discussion-with-dr-mahmoud.jpg", title: "Discussion Day with Dr. Mahmoud Abdelaal", desc: "Academic supervision & project defense at BFCAI Benha University" },
       { cat: "Discussion", file: "16-discussion-with-eng-micheal.jpg", title: "Discussion Day with Eng. Micheal Medhat", desc: "Practical evaluation & technical mentorship during Robotics discussion" },
       { cat: "Discussion", file: "17-bfcai-discussion-day-peers.jpg", title: "BFCAI Robotics Discussion Day Showcase", desc: "Robotics course defense day alongside fellow BFCAI engineering teams" },
-      { cat: "Final", file: "01-final-robot-transformed-front.jpg", title: "Final Transformed Robot Mode", desc: "Standing upright (S1=40°, S2=0°, S3=10°) with 3×18650 & buck" },
+      { cat: "Final", file: "18-upright-rocky-front-dual-servos.jpg", title: "Upright \"Rocky\" Front Chest & Dual SG90 Servos", desc: "Front upright stance showing dual blue SG90 shoulder servos & lift struts" },
+      { cat: "Final", file: "01-final-robot-transformed-front.jpg", title: "Final Transformed Robot Mode (Rear Power Bay)", desc: "Standing upright (S1=40°, S2=0°, S3=10°) with 3×18650 & buck" },
       { cat: "Final", file: "02-final-car-side-transition.jpg", title: "Car / Transition Side Profile", desc: "TT gear drive wheels, caster & rear power switch" },
       { cat: "Final", file: "03-final-car-top-angled.jpg", title: "Assembled Outer Transforming Shell", desc: "Top-angled white chassis with hinged body panels" },
       { cat: "Final", file: "06-assembled-car-front-floor.jpg", title: "Folded Car Mode Front Floor View", desc: "Front profile (5°/45°/90°) showing front wheel & tucked SG90s" },
       { cat: "Final", file: "04-gesture-glove-transmitter.jpg", title: "Wearable Gesture Glove", desc: "Arduino Nano + MPU6050 (LIMIT=5500) + HC-05 on glove" },
+      { cat: "Final", file: "20-handheld-nano-mpu6050-hc05.jpg", title: "Hand-Held Transmitter Core (Nano + MPU6050 + HC-05)", desc: "Compact breadboard transmitter circuit prior to glove mounting" },
+      { cat: "Final", file: "21-powered-transmitter-breadboard-leds.jpg", title: "Powered Transmitter & HC-05 Pairing Test", desc: "Active Nano, MPU6050 & HC-05 indicator LEDs with RXD voltage divider" },
       { cat: "Final", file: "05-gesture-glove-palm-button.jpg", title: "Palm Push Button (BTN A2)", desc: "Pull-down trigger on palm for single-hand Car ↔ Robot toggle" },
       { cat: "Final", file: "07-gesture-glove-usb-powered-laptop.jpg", title: "Gesture Glove USB-Powered on Laptop", desc: "Active Nano & MPU6050 power LEDs during threshold tuning" },
       { cat: "Final", file: "08-gesture-glove-tethered-ide.jpg", title: "Glove Tethered to Laptop IDE", desc: "Live calibration session tethered to development laptop" },
       { cat: "Final", file: "bfcai-faculty-building.jpg", title: "BFCAI Campus Building", desc: "Faculty of Computers & AI — Benha University" },
+      { cat: "Proto", file: "23-cardboard-torso-linkage-mockup.jpg", title: "Stage 0: Hand-Cut Cardboard Torso & Strut Mockup", desc: "Initial hand-cut corrugated cardboard torso & leg linkage sizing concept" },
       { cat: "Proto", file: "proto-01-cardboard-body.jpg", title: "Stage 1: Cardboard Prototype", desc: "Early folding geometry validation before final cut" },
+      { cat: "Proto", file: "22-transmitter-button-laptop-bench.jpg", title: "Dual-Breadboard Button & DXF CAD Laptop Bench", desc: "Testing tactile trigger button + Nano/MPU6050/HC-05 alongside DXF CAD" },
       { cat: "Proto", file: "proto-02-dc-motors-wheels.jpg", title: "BO TT Gear Motors & Wheels", desc: "Dual yellow TT gear motors & rubber tires" },
       { cat: "Proto", file: "proto-03-chassis-underside-l298n.jpg", title: "Rear Drive Base & L298N Mount", desc: "Underside view with L298N, 2 TT motors & ball caster" },
       { cat: "Proto", file: "proto-10-full-underside-drivetrain-axle.jpg", title: "Full Underside Drivetrain & Front Axle", desc: "Complete underside: L298N, TT motors, caster, front wheel & SG90s" },
