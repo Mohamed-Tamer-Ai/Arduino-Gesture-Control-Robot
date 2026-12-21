@@ -24,11 +24,13 @@
 - ✅ **Track A — Baseline 4WD Spec:** `Arduino Nano` (`MPU6050` + `HC-05` Master, `2 × 3.7V` LiPo) $\xrightarrow{\text{Bluetooth}}$ `Arduino UNO` (`HC-05` Slave @ `115200 baud` + `L298` + `4 DC Motors`, `3 × 3.7V` LiPo) — *Reference sketch in [`UNO_4WD_Baseline.ino`](./02-Receiver-Robot-Car/UNO_4WD_Baseline/UNO_4WD_Baseline.ino)*.
 - ✅ **Track B — Finalized Physical Build (ESP32 Transforming Robot):** `Arduino Nano` (`MPU6050` @ `LIMIT = 5500` + `HC-05` + Palm `BTN` on `A2`, `"F1\n"` @ `100ms`) $\xleftarrow{\text{BT Master}}$ `ESP32` (`L298N` + `2x TT Motors` + `Caster & Front Axle` + `3x Calibrated Servos` on `32, 13, 14` with `5°↔40°`, `45°↔0°`, `90°↔10°` & `1000ms` sequential staging) — *Production firmware in [`Arduino_Nano.ino`](./01-Transmitter-Glove/Arduino_Nano/Arduino_Nano.ino), [`ESP_32_car_code.ino`](./02-Receiver-Robot-Car/ESP_32_car_code/ESP_32_car_code.ino) & continuous BT scanner [`find_mac_module.ino`](./02-Receiver-Robot-Car/Utilities/find_mac_module/find_mac_module.ino)*.
 - ⚙️ **Track B2 — Experimental PWM / LED / Buzzer Draft:** Extended sketch with `ENA/ENB` PWM speed control, smooth $1^\circ$ servo sweeps, and LED/Buzzer pins (`GPIO 4, 15, 5`) preserved in [`ESP32_Transformer_Full.ino`](./02-Receiver-Robot-Car/ESP32_Transformer_Full/ESP32_Transformer_Full.ino).
-- ✅ **Hardware Schematics, CAD, Photos & Silent Videos:** `33` unique build & official discussion photos ([`assets/images/`](./assets/images/)), `42` ordered & titled documentation photos/videos including **`7` muted (no-sound) discussion, lab & BFCAI corridor test videos** ([`Project Documentation Images And Videos/`](./Project%20Documentation%20Images%20And%20Videos/)), Fritzing designs ([`03-Hardware-and-Schematics/`](./03-Hardware-and-Schematics/)), and Laser-Cut CAD ([`04-Mechanical-CAD/`](./04-Mechanical-CAD/)).
-- ✅ **Interactive Web Simulator & Video Showcase:** Built-in interactive dashboard at [`index.html`](./index.html) (simulates calibrated `MPU6050` `LIMIT = 5500` tilt & axis logic, live `"F1\n"` packet stream, per-servo `5°↔40° / 45°↔0° / 90°↔10°` `1000ms` staged transformation, `1000ms` safety watchdog, playable `7`-Video Showcase, `33`-Photo Gallery, Pinout Explorer, and CAD zoom).
+- ✅ **Hardware Schematics, CAD, Photos, Slides & Silent Videos:** `36` unique build & official discussion photos ([`assets/images/`](./assets/images/)), `46` ordered & titled documentation photos/videos including **`8` muted (no-sound) master showreel, discussion, lab & BFCAI corridor videos** ([`Project Documentation Images And Videos/`](./Project%20Documentation%20Images%20And%20Videos/)), presentation slides ([`Rocky_Project_Showcase_Presentation.pdf`](./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf)), Fritzing designs ([`03-Hardware-and-Schematics/`](./03-Hardware-and-Schematics/)), and Laser-Cut CAD ([`04-Mechanical-CAD/`](./04-Mechanical-CAD/)).
+- ✅ **Interactive Web Simulator & Video Showcase:** Built-in interactive dashboard at [`index.html`](./index.html) (simulates calibrated `MPU6050` `LIMIT = 5500` tilt & axis logic, live `"F1\n"` packet stream, per-servo `5°↔40° / 45°↔0° / 90°↔10°` `1000ms` staged transformation, `1000ms` safety watchdog, playable `8`-Video Showcase with action poster thumbnails, `36`-Photo Gallery, Pinout Explorer, and CAD zoom).
 
 🔗 **Quick Project Links (روابط المشروع السريعة):**
 - 🎮 **Live Interactive Web Simulator & Video Showcase (المحاكي التفاعلي والفيديوهات أونلاين):** [Open Live GitHub Pages Simulator](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/) | [Local Source (`index.html`)](./index.html)
+- 🎬 **Master 45s Project & Discussion Showreel (فيديو العرض الشامل لـ Rocky — بدون صوت):** [`43_Rocky-Full-Project-And-Discussion-Showreel.mp4`](./Project%20Documentation%20Images%20And%20Videos/43_Rocky-Full-Project-And-Discussion-Showreel.mp4)
+- 📊 **Project Showcase Presentation Slides (ملف العرض التقديمي للمشروع والمناقشة PDF):** [`Rocky_Project_Showcase_Presentation.pdf`](./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf)
 - 🧤 **Final Transmitter Code (كود القفاز النهائي):** [`Arduino_Nano.ino`](./01-Transmitter-Glove/Arduino_Nano/Arduino_Nano.ino)
 - 🚗 **Final Receiver Code (كود العربية النهائي):** [`ESP_32_car_code.ino`](./02-Receiver-Robot-Car/ESP_32_car_code/ESP_32_car_code.ino)
 - 🔍 **Continuous Bluetooth MAC Scanner (ماسح عنوان البلوتوث المستمر):** [`find_mac_module.ino`](./02-Receiver-Robot-Car/Utilities/find_mac_module/find_mac_module.ino)
@@ -53,6 +55,8 @@
 ## 📌 1. Project Overview, Problem Statement & Objectives (نظرة عامة، المشكلة، والأهداف)
 
 <div align="center">
+  <img src="./assets/project_overview_card.jpg" alt="Arduino Gesture Control & Transforming Robot Rocky Overview Card" width="100%" />
+  <br/><br/>
   <b>Sense (MPU6050 Tilt [LIMIT=5500] + Palm Button) ➔ Think (Calibrated Axes &amp; Staged Servo State Machine) ➔ Communicate (Bluetooth SPP) ➔ Act (L298N Motors &amp; 3x Calibrated Servos)</b>
 </div>
 
@@ -292,21 +296,26 @@ From [`كشف بمكونات مشروع الروبوتيكس.xlsx`](./03-Hardwar
   </tr>
 </table>
 
-### 5.2 Live Discussion, Lab & BFCAI Corridor Video Demonstrations — Muted / No Sound (فيديوهات المناقشة والتجارب العملية — بدون صوت)
+### 5.2 Master Showreel, Discussion, Lab & BFCAI Corridor Video Demos — Muted / No Sound (فيديوهات العرض الشامل والمناقشة والتجارب — بدون صوت)
 
-All **7 real hardware test videos** are **permanently muted with no audio track (`🔇 Muted — No Sound / بدون صوت`)**, archived in [`Project Documentation Images And Videos/`](./Project%20Documentation%20Images%20And%20Videos/), and playable silently both inline below and in the [Live Interactive Web Showcase](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/):
+All **8 hardware & showcase videos** (led by the **45-second Master Highlight Showreel**) are **permanently muted with no audio track (`🔇 Muted — No Sound / بدون صوت`)**, equipped with action poster thumbnails, archived in [`Project Documentation Images And Videos/`](./Project%20Documentation%20Images%20And%20Videos/), and playable silently both inline below and in the [Live Interactive Web Showcase](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/):
 
 | # | Video File (Muted Preview & Link) | Audio | Duration | Location | Demonstration Highlights (EN / AR) |
 | :-: | :--- | :---: | :---: | :---: | :--- |
-| **1** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4" controls muted playsinline preload="metadata" width="260"></video></div>[`41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4) | 🔇 `Muted` | `5.0 s` | Discussion Hall | Official project discussion bench setup demonstrating live wearable **Gesture Glove** wireless control of **"Rocky"** (`تجربة القفاز والروبوت يوم المناقشة — بدون صوت`). |
-| **2** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/42_Discussion-Table-Rocky-Close-Up-Demo.mp4" controls muted playsinline preload="metadata" width="260"></video></div>[`42_Discussion-Table-Rocky-Close-Up-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/42_Discussion-Table-Rocky-Close-Up-Demo.mp4) | 🔇 `Muted` | `6.3 s` | Discussion Hall | Close-up inspection of finalized **"Rocky"** transforming chassis, front wheel fork, and side arm shields on discussion day (`الشكل النهائي لـ Rocky يوم المناقشة — بدون صوت`). |
-| **3** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/30_Lab-Floor-Car-Driving-Test.mp4" controls muted playsinline preload="metadata" width="260"></video></div>[`30_Lab-Floor-Car-Driving-Test.mp4`](./Project%20Documentation%20Images%20And%20Videos/30_Lab-Floor-Car-Driving-Test.mp4) | 🔇 `Muted` | `65.1 s` | Robotics Lab | Tethered lab-floor forward, reverse, and differential steering drivetrain validation (`اختبار الحركة والاتجاهات بالمعمل — بدون صوت`). |
-| **4** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/31_Lab-Floor-Car-To-Robot-Transformation-Test.mp4" controls muted playsinline preload="metadata" width="260"></video></div>[`31_Lab-Floor-Car-To-Robot-Transformation-Test.mp4`](./Project%20Documentation%20Images%20And%20Videos/31_Lab-Floor-Car-To-Robot-Transformation-Test.mp4) | 🔇 `Muted` | `60.9 s` | Robotics Lab | Repeated full **Car ↔ Upright Robot** transformation cycles verifying the `1000 ms` reversible 3-servo sequence (`اختبار التحول المتكرر بين العربية والروبوت — بدون صوت`). |
-| **5** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4" controls muted playsinline preload="metadata" width="260"></video></div>[`32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4) | 🔇 `Muted` | `32.9 s` | BFCAI Corridor | Live wireless **Gesture Glove** corridor driving followed by full upright **Robot Mode** transformation (`تجربة القيادة بالقفاز والتحول الكامل بطرقة الكلية — بدون صوت`). |
-| **6** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/33_Corridor-Steering-And-Sequential-Transform-Demo.mp4" controls muted playsinline preload="metadata" width="260"></video></div>[`33_Corridor-Steering-And-Sequential-Transform-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/33_Corridor-Steering-And-Sequential-Transform-Demo.mp4) | 🔇 `Muted` | `37.0 s` | BFCAI Corridor | Live left/right corridor steering maneuvers and staged arm-first (`40°/0°`) then torso-lift (`10°`) choreography (`اختبار الدوران والتتابع الزمني للتحول — بدون صوت`). |
-| **7** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/34_Corridor-Quick-Drive-And-Arm-Transform-Clip.mp4" controls muted playsinline preload="metadata" width="260"></video></div>[`34_Corridor-Quick-Drive-And-Arm-Transform-Clip.mp4`](./Project%20Documentation%20Images%20And%20Videos/34_Corridor-Quick-Drive-And-Arm-Transform-Clip.mp4) | 🔇 `Muted` | `6.3 s` | BFCAI Corridor | Short highlight clip of forward corridor motion and rapid side-arm deployment (`مقطع سريع للحركة وفتح الأذرع — بدون صوت`). |
+| **⭐ 1** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/43_Rocky-Full-Project-And-Discussion-Showreel.mp4" poster="./assets/video_posters/poster-43-showreel.jpg" controls muted playsinline preload="none" width="260"></video></div>[`43_Rocky-Full-Project-And-Discussion-Showreel.mp4`](./Project%20Documentation%20Images%20And%20Videos/43_Rocky-Full-Project-And-Discussion-Showreel.mp4) | 🔇 `Muted` | `44.9 s` | Featured Showreel | **Complete 4-Stage Master Showreel:** Discussion bench live glove demo + BFCAI corridor wireless driving & upright transformation + differential steering & `1000ms` staging + lab reversible cycle (`الفيديو الشامل المجمّع لتشغيل وتحول Rocky — بدون صوت`). |
+| **2** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4" poster="./assets/video_posters/poster-41-discussion-bench.jpg" controls muted playsinline preload="none" width="260"></video></div>[`41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4) | 🔇 `Muted` | `5.0 s` | Discussion Hall | Official project discussion bench setup demonstrating live wearable **Gesture Glove** wireless control of **"Rocky"** (`تجربة القفاز والروبوت يوم المناقشة — بدون صوت`). |
+| **3** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/42_Discussion-Table-Rocky-Close-Up-Demo.mp4" poster="./assets/video_posters/poster-42-discussion-closeup.jpg" controls muted playsinline preload="none" width="260"></video></div>[`42_Discussion-Table-Rocky-Close-Up-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/42_Discussion-Table-Rocky-Close-Up-Demo.mp4) | 🔇 `Muted` | `6.3 s` | Discussion Hall | Close-up inspection of finalized **"Rocky"** transforming chassis, front wheel fork, and side arm shields on discussion day (`الشكل النهائي لـ Rocky يوم المناقشة — بدون صوت`). |
+| **4** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4" poster="./assets/video_posters/poster-32-corridor-drive.jpg" controls muted playsinline preload="none" width="260"></video></div>[`32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4) | 🔇 `Muted` | `32.9 s` | BFCAI Corridor | Live wireless **Gesture Glove** corridor driving followed by full upright **Robot Mode** transformation (`تجربة القيادة بالقفاز والتحول الكامل بطرقة الكلية — بدون صوت`). |
+| **5** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/33_Corridor-Steering-And-Sequential-Transform-Demo.mp4" poster="./assets/video_posters/poster-33-corridor-steering.jpg" controls muted playsinline preload="none" width="260"></video></div>[`33_Corridor-Steering-And-Sequential-Transform-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/33_Corridor-Steering-And-Sequential-Transform-Demo.mp4) | 🔇 `Muted` | `37.0 s` | BFCAI Corridor | Live left/right corridor steering maneuvers and staged arm-first (`40°/0°`) then torso-lift (`10°`) choreography (`اختبار الدوران والتتابع الزمني للتحول — بدون صوت`). |
+| **6** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/34_Corridor-Quick-Drive-And-Arm-Transform-Clip.mp4" poster="./assets/video_posters/poster-34-corridor-quick.jpg" controls muted playsinline preload="none" width="260"></video></div>[`34_Corridor-Quick-Drive-And-Arm-Transform-Clip.mp4`](./Project%20Documentation%20Images%20And%20Videos/34_Corridor-Quick-Drive-And-Arm-Transform-Clip.mp4) | 🔇 `Muted` | `6.3 s` | BFCAI Corridor | Short highlight clip of forward corridor motion and rapid side-arm deployment (`مقطع سريع للحركة وفتح الأذرع — بدون صوت`). |
+| **7** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/30_Lab-Floor-Car-Driving-Test.mp4" poster="./assets/video_posters/poster-30-lab-driving.jpg" controls muted playsinline preload="none" width="260"></video></div>[`30_Lab-Floor-Car-Driving-Test.mp4`](./Project%20Documentation%20Images%20And%20Videos/30_Lab-Floor-Car-Driving-Test.mp4) | 🔇 `Muted` | `65.1 s` | Robotics Lab | Tethered lab-floor forward, reverse, and differential steering drivetrain validation (`اختبار الحركة والاتجاهات بالمعمل — بدون صوت`). |
+| **8** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/31_Lab-Floor-Car-To-Robot-Transformation-Test.mp4" poster="./assets/video_posters/poster-31-lab-transform.jpg" controls muted playsinline preload="none" width="260"></video></div>[`31_Lab-Floor-Car-To-Robot-Transformation-Test.mp4`](./Project%20Documentation%20Images%20And%20Videos/31_Lab-Floor-Car-To-Robot-Transformation-Test.mp4) | 🔇 `Muted` | `60.9 s` | Robotics Lab | Repeated full **Car ↔ Upright Robot** transformation cycles verifying the `1000 ms` reversible 3-servo sequence (`اختبار التحول المتكرر بين العربية والروبوت — بدون صوت`). |
 
 ### 5.3 Fritzing Circuit Schematics (مخططات الدوائر الإلكترونية)
+
+<div align="center">
+  <img src="./assets/fritzing_schematics_card.jpg" alt="Complete Transmitter & Receiver Fritzing Circuit Schematics Card" width="100%" />
+</div>
 
 <table align="center">
   <tr>
@@ -321,7 +330,7 @@ All **7 real hardware test videos** are **permanently muted with no audio track 
   </tr>
 </table>
 
-### 5.4 Mechanical Fabrication & Internal Assembly (`33` Unique Build & Discussion Photos)
+### 5.4 Mechanical Fabrication & Internal Assembly (`36` Unique Build & Discussion Photos)
 
 <table align="center">
   <tr>
@@ -341,9 +350,14 @@ All **7 real hardware test videos** are **permanently muted with no audio track 
 </table>
 
 <details>
-<summary><b>🖼️ Click to expand: Complete Prototyping, Glove Bench Testing, Caliper Alignment &amp; Workshop Gallery (19 Additional Photos)</b></summary>
+<summary><b>🖼️ Click to expand: Complete Discussion Moments, Prototyping, Glove Bench Testing &amp; Workshop Gallery (22 Additional Photos)</b></summary>
 
 <table align="center">
+  <tr>
+    <td align="center" width="33%"><img src="./assets/images/15-discussion-with-dr-mahmoud.jpg" height="170"/><br/><sub><b>Discussion with Dr. Mahmoud Abdelaal</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/16-discussion-with-eng-micheal.jpg" height="170"/><br/><sub><b>Discussion with Eng. Micheal Medhat</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/17-bfcai-discussion-day-peers.jpg" height="170"/><br/><sub><b>BFCAI Robotics Discussion Day</b></sub></td>
+  </tr>
   <tr>
     <td align="center" width="33%"><img src="./assets/images/14-engineers-corridor-rocky-showcase.jpg" height="170"/><br/><sub><b>Software &amp; Hardware Team Showcase</b></sub></td>
     <td align="center" width="33%"><img src="./assets/images/02-final-car-side-transition.jpg" height="170"/><br/><sub><b>Earlier Car Transition Side Profile</b></sub></td>
@@ -398,7 +412,7 @@ The enclosure and transforming body panels were designed in CAD for laser cuttin
 Explore our standalone bilingual (**EN / AR**) interactive simulator at [Live GitHub Pages Demo](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/) ([`index.html`](./index.html)):
 - **🖐️ Virtual MPU6050 Tilt Pad (`LIMIT = 5500`):** Drag/tilt or press **WASD / Arrow keys** to test raw `ax` and `ay` against `LIMIT = 5500` (with Track B's exact hardware-calibrated axis mapping), click the **Palm `BTN (A2)`**, and watch live `"F1\n"` packets stream every `100 ms`.
 - **🤖 Per-Servo Calibrated Choreography & Arena Visualizer:** Watch the robot drive on a 2D canvas, see the **$1000\text{ ms}$ staged servo transformation** across all 3 calibrated angles (`S1: 5°↔40°`, `S2: 45°↔0°`, `S3: 90°↔10°`, reversed on OFF), and test the **$1000\text{ ms}$ Safety Stop** by cutting the signal.
-- **🎬 Embedded Muted Video Demos, 33-Photo Gallery, Pinout Explorer & CAD Zoom:** Watch all `7` muted (no-sound) discussion, lab & BFCAI corridor hardware test videos right in the browser, browse all `33` unique build & discussion photos with category filters & lightbox zoom, switch between all 3 architecture tracks, and zoom the laser-cut CAD blueprint.
+- **🎬 Master Showreel, 8 Muted Video Demos, 36-Photo Gallery, Pinout Explorer & CAD Zoom:** Watch the `45s` Master Highlight Showreel and all `7` individual discussion, lab & BFCAI corridor hardware test videos (with instant poster thumbnails), browse all `36` unique build & discussion photos with category filters & lightbox zoom, download the `PDF` presentation slides, switch between all 3 architecture tracks, and zoom the laser-cut CAD blueprint.
 
 ### 6.2 Verification Test Matrix ($\text{Input} \rightarrow \text{Run} \rightarrow \text{Observe} \rightarrow \text{Compare} \rightarrow \text{Fix}$)
 
@@ -433,7 +447,7 @@ Arduino-Gesture-Control-Robot/
 ├── README.md                                          # Bilingual EN/AR Architecture, Schematics, Video & Photo Docs
 ├── LICENSE                                            # MIT License
 ├── .gitignore                                         # Build, IDE & local working-staging exclusions
-├── index.html                                         # Interactive GitHub Pages Simulator, 7-Video Showcase & 33-Photo Gallery
+├── index.html                                         # Interactive GitHub Pages Simulator, 8-Video Showcase & 36-Photo Gallery
 ├── .nojekyll                                          # Direct static asset serving on GitHub Pages
 ├── docs/
 │   └── index.html                                     # Redirects legacy /docs/ URL to root index.html
@@ -442,8 +456,12 @@ Arduino-Gesture-Control-Robot/
 │   ├── servo_choreography.png                         # Calibrated Sequential 1000ms Servo Transformation Diagram
 │   ├── chassis_cad_preview.png                        # Laser-Cut CAD Blueprint Preview (from FlatCad)
 │   ├── chassis_cad_preview.svg                        # Scalable Vector CAD Blueprint
-│   └── images/                                        # 33 Unique Final "Rocky", Discussion, Prototype, Schematic & Workshop Photos
-├── Project Documentation Images And Videos/           # 42 Ordered & Titled Media Files (01..29, 35..40 Photos + 30..34, 41..42 Muted MP4s)
+│   ├── project_overview_card.jpg                      # Visual Project Overview Banner (Glove + Car + Rocky Lift)
+│   ├── fritzing_schematics_card.jpg                   # Unified Dual Fritzing Schematics Card
+│   ├── team_roles_card.jpg                            # Team #5 Engineering Roles & Academic Supervision Card
+│   ├── video_posters/                                 # 8 Action Poster Thumbnails for Instant Video Preview
+│   └── images/                                        # 36 Unique Final "Rocky", Discussion, Prototype, Schematic & Workshop Photos
+├── Project Documentation Images And Videos/           # 46 Ordered & Titled Media Files (38 Photos + 8 Muted MP4 Videos & Showreel)
 ├── 01-Transmitter-Glove/
 │   ├── README.md                                      # Nano + MPU6050 (LIMIT=5500) + HC-05 + Palm BTN wiring & protocol
 │   └── Arduino_Nano/
@@ -468,8 +486,9 @@ Arduino-Gesture-Control-Robot/
 ├── 04-Mechanical-CAD/
 │   ├── drawing.dxf                                    # AutoCAD DXF laser-cut chassis file (cm, Cut layer)
 │   └── drawing_after_effect.flatcad                   # Updated FlatCad 302-primitive laser-cut geometry
-└── 05-References-and-Tutorials/
-    ├── Robotics_Teams_Responses.xlsx                  # Official BFCAI Robotics Teams Registry ("transformers")
+├── 05-References-and-Tutorials/
+│   ├── Rocky_Project_Showcase_Presentation.pdf        # 10-Slide Project & Official Discussion Presentation Deck
+│   ├── Robotics_Teams_Responses.xlsx                  # Official BFCAI Robotics Teams Registry ("transformers")
     ├── فيديوهات شرح المشروع.txt                       # Curated YouTube tutorials (Servo, Button/LED, Gesture Robot)
     └── Testing_and_Troubleshooting.md                 # Verification test cases (TC-01..TC-08) & hardware fixes
 ```
@@ -492,6 +511,10 @@ All embedded control principles (`Sense → Think → Act`, IMU sensing, PWM mot
 
 **Faculty of Computers and Artificial Intelligence — Benha University (BFCAI)**  
 *Third Year • Artificial Intelligence Department (الفرقة الثالثة — قسم الذكاء الاصطناعي) • Registered Project: **`transformers` ("Rocky")***
+
+<div align="center">
+  <img src="./assets/team_roles_card.jpg" alt="Team #5 Transformers Engineering Roles and Supervision Card" width="100%" />
+</div>
 
 | # | Team Member Name (الاسم بالكامل) | English Name | Engineering Role (الدور في المشروع) | Section (السكشن) | Sec. BN (الرقم) |
 | :-: | :--- | :--- | :--- | :-: | :-: |

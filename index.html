@@ -363,6 +363,36 @@
       transition: border-color 0.2s;
     }
     .video-card:hover { border-color: var(--cyan); }
+    .video-card.featured {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: linear-gradient(160deg, rgba(16, 30, 56, 0.95), rgba(15, 23, 42, 0.95));
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.1);
+    }
+    @media (min-width: 720px) {
+      .video-card.featured { grid-column: span 2; }
+      .video-card.featured video { height: 310px; }
+    }
+    .overview-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 860px) {
+      .overview-cards { grid-template-columns: 1fr; }
+    }
+    .ov-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .ov-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .ov-card img { width: 100%; height: 155px; object-fit: cover; display: block; background: #060a14; }
+    .ov-card div { padding: 8px 11px; font-size: 0.78rem; color: var(--muted); }
+    .ov-card div b { color: var(--text); display: block; margin-bottom: 2px; }
     .video-card video {
       width: 100%;
       height: 230px;
@@ -515,7 +545,10 @@
       <button class="pill-btn active" id="trackBtnFinal" onclick="setTrack('final')">Track B: Final Physical ESP32</button>
       <button class="pill-btn indigo" id="trackBtnDev" onclick="setTrack('dev')">Track B2: Dev PWM/LED Draft</button>
       <button class="pill-btn amber" id="trackBtnUno" onclick="setTrack('uno')">Track A: UNO 4WD Baseline</button>
-      <a class="pill-btn" href="https://github.com/Mohamed-Tamer-Ai/Arduino-Gesture-Control-Robot#readme" style="text-decoration:none">📄 README Docs</a>
+      <a class="pill-btn" href="#videosSection" style="text-decoration:none">🎬 Videos (8)</a>
+      <a class="pill-btn" href="#gallerySection" style="text-decoration:none">📸 Gallery (36)</a>
+      <a class="pill-btn" href="./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf" target="_blank" style="text-decoration:none">📊 Slides PDF</a>
+      <a class="pill-btn" href="https://github.com/Mohamed-Tamer-Ai/Arduino-Gesture-Control-Robot#readme" target="_blank" style="text-decoration:none">📄 GitHub Repo</a>
     </div>
   </header>
 
@@ -527,6 +560,20 @@
         <div class="update-chip"><b>🧤 Glove Calibration (Arduino_Nano.ino):</b> Expanded <code>LIMIT = 5500</code> deadzone &amp; hardware-oriented <code>ax/ay</code> mapping (<code>+ax➔F</code>, <code>-ax➔R</code>, <code>+ay➔B</code>, <code>-ay➔L</code>).</div>
         <div class="update-chip"><b>🦾 Per-Servo Endpoints (ESP_32_car_code.ino):</b> Independent calibrated travel — <code>S1(32): 5°↔40°</code>, <code>S2(13): 45°↔0°</code> (mirrored), <code>S3(14): 90°↔10°</code> (torso lift).</div>
         <div class="update-chip"><b>🔍 Continuous BT Scanner (find_mac_module.ino):</b> Auto-repeating <code>ESP32_Scanner</code> Master loop (<code>10s</code> scan + <code>3s</code> pause) with <code>(no name)</code> handling.</div>
+      </div>
+      <div class="overview-cards">
+        <div class="ov-card" onclick="openLightbox('./assets/project_overview_card.jpg', 'Arduino: Gesture Control & Transforming Robot — Rocky', 'End-to-end overview: Smart Gesture Glove + Finalized Rocky Car Mode + 1000ms Staged Robot Transformation')">
+          <img src="./assets/project_overview_card.jpg" alt="Project Overview Banner" />
+          <div><b>🌟 Project Overview Banner ("Rocky")</b>Click to zoom full-resolution architecture summary</div>
+        </div>
+        <div class="ov-card" onclick="openLightbox('./assets/fritzing_schematics_card.jpg', 'Hardware Circuit Schematics (Fritzing EDA)', 'Complete Wearable Gesture Transmitter (controll.fzz) & Transforming Robot Receiver (first_product_car.fzz)')">
+          <img src="./assets/fritzing_schematics_card.jpg" alt="Dual Fritzing Circuit Schematics" />
+          <div><b>🔌 Dual Fritzing Circuit Schematics</b>Click to inspect Transmitter &amp; Receiver EDA wiring</div>
+        </div>
+        <div class="ov-card" onclick="openLightbox('./assets/team_roles_card.jpg', 'Team #5 (Transformers) — Engineering Roles & Supervision', 'Under supervision of Dr. Mahmoud Abdelaal & Eng. Micheal Medhat — BFCAI Benha University')">
+          <img src="./assets/team_roles_card.jpg" alt="Team 5 Engineering Roles Card" />
+          <div><b>👥 Team #5 Roles &amp; Supervision Card</b>Click to inspect full engineering team breakdown</div>
+        </div>
       </div>
     </section>
 
@@ -623,14 +670,15 @@
     </div>
 
     <!-- Live Hardware & BFCAI Corridor Video Demonstrations -->
-    <section class="panel">
+    <section class="panel" id="videosSection">
       <h2>
-        <span>🎬 3. Live Discussion, Lab &amp; BFCAI Corridor Video Demonstrations (7 Muted Videos)</span>
-        <span class="tag Servo" id="videoCount">7 videos</span>
+        <span>🎬 3. Master Showreel, Discussion, Lab &amp; Corridor Video Demos (8 Muted Videos)</span>
+        <span class="tag Servo" id="videoCount">8 videos</span>
       </h2>
-      <p class="sub">Real hardware validation videos from the Official Project Discussion, BFCAI Faculty Corridor, and Robotics Lab showing wireless gesture-glove driving, differential steering, and staged <code>1000ms</code> Car ↔ Upright Robot transformations of <b>"Rocky"</b> (🔇 permanently muted / no audio).</p>
+      <p class="sub">Watch the full <b>45-second Master Project &amp; Discussion Showreel</b> alongside all 7 individual hardware test videos from the Official Discussion Hall, BFCAI Corridor, and Robotics Lab — complete with instant action thumbnails (🔇 permanently muted / no audio).</p>
       <div class="btn-row">
-        <button class="pill-btn active" onclick="filterVideos('All', this)">All Videos (7)</button>
+        <button class="pill-btn active" onclick="filterVideos('All', this)">All Videos (8)</button>
+        <button class="pill-btn amber" onclick="filterVideos('Showreel', this)">⭐ Master Showreel (1)</button>
         <button class="pill-btn" onclick="filterVideos('Discussion', this)">Discussion Day Demos (2)</button>
         <button class="pill-btn" onclick="filterVideos('Corridor', this)">BFCAI Corridor Live Demos (3)</button>
         <button class="pill-btn" onclick="filterVideos('Lab', this)">Robotics Lab Bench/Floor Tests (2)</button>
@@ -639,15 +687,15 @@
     </section>
 
     <!-- Hardware Build Photo Gallery -->
-    <section class="panel">
+    <section class="panel" id="gallerySection">
       <h2>
-        <span>📸 4. Final "Rocky", Official Discussion &amp; Hardware Build Gallery (33 Unique Photos)</span>
-        <span class="tag Power" id="galleryCount">33 photos</span>
+        <span>📸 4. Final "Rocky", Official Discussion &amp; Hardware Build Gallery (36 Unique Photos)</span>
+        <span class="tag Power" id="galleryCount">36 photos</span>
       </h2>
       <p class="sub">Click any photo to inspect full resolution. Features the latest finalized <b>"Rocky"</b> robot car &amp; staged transforming lift mechanism, official project discussion with <b>Dr. Mahmoud Abdelaal</b> &amp; <b>Eng. Micheal Medhat</b>, wearable gesture glove, Fritzing schematics, full drivetrain, and workshop fabrication stages.</p>
       <div class="btn-row">
-        <button class="pill-btn active" onclick="filterGallery('All', this)">All (33)</button>
-        <button class="pill-btn" onclick="filterGallery('Discussion', this)">Discussion &amp; Final "Rocky" (6)</button>
+        <button class="pill-btn active" onclick="filterGallery('All', this)">All (36)</button>
+        <button class="pill-btn" onclick="filterGallery('Discussion', this)">Discussion &amp; Final "Rocky" (9)</button>
         <button class="pill-btn" onclick="filterGallery('Final', this)">Robot &amp; Glove Build (9)</button>
         <button class="pill-btn" onclick="filterGallery('Proto', this)">Fabrication &amp; Assembly (11)</button>
         <button class="pill-btn" onclick="filterGallery('Schematics', this)">Schematics &amp; Tools (7)</button>
@@ -714,6 +762,9 @@
       <p class="sub">
         <b>Supervision:</b> 👨‍🏫 <b>Dr. Mahmoud Abdelaal (د. محمود عبد العال)</b> &nbsp;|&nbsp; 👨‍💻 <b>Eng. Micheal Medhat (م. مايكل مدحت)</b> — Faculty of Computers &amp; AI, Benha University (Third Year, AI Dept.)
       </p>
+      <div style="margin: 12px 0 16px; cursor: pointer;" onclick="openLightbox('./assets/team_roles_card.jpg', 'Team #5 (Transformers) — Engineering Roles & Academic Supervision', 'Software Coding, Hardware Implementation, Project Designing, and Technical Documentation & Web Showcase')">
+        <img src="./assets/team_roles_card.jpg" alt="Team 5 Engineering Roles Banner" style="width:100%;max-height:360px;object-fit:contain;border-radius:14px;border:1px solid var(--border);background:#060a14;" />
+      </div>
       <div class="table-wrap">
         <table>
           <thead><tr><th>#</th><th>Arabic Name</th><th>English Name</th><th>Engineering Role</th><th>Section</th><th>BN</th></tr></thead>
@@ -789,7 +840,18 @@
 
     const videoData = [
       {
+        cat: "Showreel",
+        featured: true,
+        poster: "./assets/video_posters/poster-43-showreel.jpg",
+        file: "./Project%20Documentation%20Images%20And%20Videos/43_Rocky-Full-Project-And-Discussion-Showreel.mp4",
+        title: "⭐ Master Highlight Showreel: \"Rocky\" Live Discussion, Corridor Driving & Transformation",
+        dur: "44.9 s",
+        loc: "Featured Showreel",
+        desc: "All-in-one 4-stage showcase: [00:00] Discussion Day Live Glove Bench Demo • [00:05] BFCAI Corridor Wireless Gesture Driving & Upright Transform • [00:21] Differential Steering & 1000ms Staged Sequence • [00:35] Lab Reversible Cycle."
+      },
+      {
         cat: "Discussion",
+        poster: "./assets/video_posters/poster-41-discussion-bench.jpg",
         file: "./Project%20Documentation%20Images%20And%20Videos/41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4",
         title: "Discussion Day: Live Gesture-Glove & \"Rocky\" Bench Demo",
         dur: "5.0 s",
@@ -798,6 +860,7 @@
       },
       {
         cat: "Discussion",
+        poster: "./assets/video_posters/poster-42-discussion-closeup.jpg",
         file: "./Project%20Documentation%20Images%20And%20Videos/42_Discussion-Table-Rocky-Close-Up-Demo.mp4",
         title: "Discussion Day: Final \"Rocky\" Transforming Chassis Close-Up",
         dur: "6.3 s",
@@ -806,6 +869,7 @@
       },
       {
         cat: "Corridor",
+        poster: "./assets/video_posters/poster-32-corridor-drive.jpg",
         file: "./Project%20Documentation%20Images%20And%20Videos/32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4",
         title: "BFCAI Corridor: Live Gesture-Glove Driving & Upright Transform",
         dur: "32.9 s",
@@ -814,6 +878,7 @@
       },
       {
         cat: "Corridor",
+        poster: "./assets/video_posters/poster-33-corridor-steering.jpg",
         file: "./Project%20Documentation%20Images%20And%20Videos/33_Corridor-Steering-And-Sequential-Transform-Demo.mp4",
         title: "BFCAI Corridor: Steering & Sequential 1000ms Servo Staging",
         dur: "37.0 s",
@@ -822,6 +887,7 @@
       },
       {
         cat: "Corridor",
+        poster: "./assets/video_posters/poster-34-corridor-quick.jpg",
         file: "./Project%20Documentation%20Images%20And%20Videos/34_Corridor-Quick-Drive-And-Arm-Transform-Clip.mp4",
         title: "BFCAI Corridor: Quick Forward Drive & Arm Deployment Clip",
         dur: "6.3 s",
@@ -830,6 +896,7 @@
       },
       {
         cat: "Lab",
+        poster: "./assets/video_posters/poster-30-lab-driving.jpg",
         file: "./Project%20Documentation%20Images%20And%20Videos/30_Lab-Floor-Car-Driving-Test.mp4",
         title: "Robotics Lab: Floor Drivetrain & Steering Validation",
         dur: "65.1 s",
@@ -838,6 +905,7 @@
       },
       {
         cat: "Lab",
+        poster: "./assets/video_posters/poster-31-lab-transform.jpg",
         file: "./Project%20Documentation%20Images%20And%20Videos/31_Lab-Floor-Car-To-Robot-Transformation-Test.mp4",
         title: "Robotics Lab: Repeated Car ↔ Upright Robot Transformation Cycles",
         dur: "60.9 s",
@@ -853,6 +921,9 @@
       { cat: "Discussion", file: "12-team-corridor-rocky-and-glove.jpg", title: "Team #5 BFCAI Corridor Showcase", desc: "Team \"Transformers\" showcasing \"Rocky\" and the wireless Gesture Glove" },
       { cat: "Discussion", file: "13-team-selfie-open-arm-rocky.jpg", title: "Team #5 Selfie with Open-Arm \"Rocky\"", desc: "Deployed side-arm Robot stance & wearable Gesture Glove in BFCAI corridor" },
       { cat: "Discussion", file: "14-engineers-corridor-rocky-showcase.jpg", title: "Hardware & Software Team Showcase", desc: "Highlighting the wireless Gesture Glove and upright \"Rocky\" robot" },
+      { cat: "Discussion", file: "15-discussion-with-dr-mahmoud.jpg", title: "Discussion Day with Dr. Mahmoud Abdelaal", desc: "Academic supervision & project defense at BFCAI Benha University" },
+      { cat: "Discussion", file: "16-discussion-with-eng-micheal.jpg", title: "Discussion Day with Eng. Micheal Medhat", desc: "Practical evaluation & technical mentorship during Robotics discussion" },
+      { cat: "Discussion", file: "17-bfcai-discussion-day-peers.jpg", title: "BFCAI Robotics Discussion Day Showcase", desc: "Robotics course defense day alongside fellow BFCAI engineering teams" },
       { cat: "Final", file: "01-final-robot-transformed-front.jpg", title: "Final Transformed Robot Mode", desc: "Standing upright (S1=40°, S2=0°, S3=10°) with 3×18650 & buck" },
       { cat: "Final", file: "02-final-car-side-transition.jpg", title: "Car / Transition Side Profile", desc: "TT gear drive wheels, caster & rear power switch" },
       { cat: "Final", file: "03-final-car-top-angled.jpg", title: "Assembled Outer Transforming Shell", desc: "Top-angled white chassis with hinged body panels" },
@@ -1010,12 +1081,12 @@
       const items = videoData.filter(v => currentVidFilter === "All" || v.cat === currentVidFilter);
       document.getElementById("videoCount").textContent = `${items.length} videos`;
       document.getElementById("videoGrid").innerHTML = items.map(v => `
-        <div class="video-card">
-          <video controls muted defaultMuted preload="metadata" playsinline onvolumechange="if(!this.muted)this.muted=true" src="${v.file}"></video>
+        <div class="video-card ${v.featured ? 'featured' : ''}">
+          <video controls muted defaultMuted preload="none" poster="${v.poster}" playsinline onvolumechange="if(!this.muted)this.muted=true" src="${v.file}"></video>
           <div class="video-cap">
             <div class="video-meta">
-              <span class="tag ${v.cat === 'Discussion' ? 'Motor' : (v.cat === 'Corridor' ? 'Power' : 'Servo')}">${v.loc}</span>
-              <span style="font-family:var(--mono);font-size:0.75rem;color:var(--muted)">🔇 Muted · ⏱️ ${v.dur}</span>
+              <span class="tag ${v.cat === 'Showreel' ? 'Transmitter' : (v.cat === 'Discussion' ? 'Motor' : (v.cat === 'Corridor' ? 'Power' : 'Servo'))}">${v.loc}</span>
+              <span style="font-family:var(--mono);font-size:0.75rem;color:var(--muted)">🔇 Muted · ⏱️ ${v.dur} · <a href="${v.file}" target="_blank" style="color:var(--cyan);text-decoration:none">MP4 ↗</a></span>
             </div>
             <b>${v.title}</b>
             <span style="color:var(--muted);font-size:0.77rem">${v.desc}</span>
