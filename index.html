@@ -579,7 +579,7 @@
       <button class="pill-btn amber" id="trackBtnUno" onclick="setTrack('uno')">Track A: UNO 4WD Baseline</button>
       <a class="pill-btn" href="#videosSection" style="text-decoration:none">🎬 Videos (11)</a>
       <a class="pill-btn" href="#gallerySection" style="text-decoration:none">📸 Gallery (43)</a>
-      <a class="pill-btn" href="./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf" target="_blank" style="text-decoration:none">📊 Slides PDF</a>
+      <a class="pill-btn" href="./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf?v=20261222b" target="_blank" style="text-decoration:none">📊 Slides PDF</a>
       <a class="pill-btn" href="https://github.com/Mohamed-Tamer-Ai/Arduino-Gesture-Control-Robot#readme" target="_blank" style="text-decoration:none">📄 GitHub Repo</a>
     </div>
   </header>
@@ -594,16 +594,16 @@
         <div class="update-chip"><b>🔍 Continuous BT Scanner (find_mac_module.ino):</b> Auto-repeating <code>ESP32_Scanner</code> Master loop (<code>10s</code> scan + <code>3s</code> pause) with <code>(no name)</code> handling.</div>
       </div>
       <div class="overview-cards">
-        <div class="ov-card" onclick="openLightbox('./assets/project_overview_card.jpg', 'Arduino: Gesture Control & Transforming Robot — Rocky', 'End-to-end overview: Smart Gesture Glove + Finalized Rocky Car Mode + 1000ms Staged Robot Transformation')">
-          <img src="./assets/project_overview_card.jpg" alt="Project Overview Banner" />
+        <div class="ov-card" onclick="openLightbox('./assets/project_overview_card.jpg?v=20261222b', 'Arduino: Gesture Control & Transforming Robot — Rocky', 'End-to-end overview: Smart Gesture Glove + Finalized Rocky Car Mode + 1000ms Staged Robot Transformation')">
+          <img src="./assets/project_overview_card.jpg?v=20261222b" alt="Project Overview Banner" />
           <div><b>🌟 Project Overview Banner ("Rocky")</b>Click to zoom full-resolution architecture summary</div>
         </div>
-        <div class="ov-card" onclick="openLightbox('./assets/fritzing_schematics_card.jpg', 'Hardware Circuit Schematics (Fritzing EDA)', 'Complete Wearable Gesture Transmitter (controll.fzz) & Transforming Robot Receiver (first_product_car.fzz)')">
-          <img src="./assets/fritzing_schematics_card.jpg" alt="Dual Fritzing Circuit Schematics" />
+        <div class="ov-card" onclick="openLightbox('./assets/fritzing_schematics_card.jpg?v=20261222b', 'Hardware Circuit Schematics (Fritzing EDA)', 'Complete Wearable Gesture Transmitter (controll.fzz) & Transforming Robot Receiver (first_product_car.fzz)')">
+          <img src="./assets/fritzing_schematics_card.jpg?v=20261222b" alt="Dual Fritzing Circuit Schematics" />
           <div><b>🔌 Dual Fritzing Circuit Schematics</b>Click to inspect Transmitter &amp; Receiver EDA wiring</div>
         </div>
-        <div class="ov-card" onclick="openLightbox('./assets/team_roles_card.jpg', 'Team #5 (Transformers) — Engineering Roles & Supervision', 'Under supervision of Dr. Mahmoud Abdelaal & Eng. Micheal Medhat — BFCAI Benha University')">
-          <img src="./assets/team_roles_card.jpg" alt="Team 5 Engineering Roles Card" />
+        <div class="ov-card" onclick="openLightbox('./assets/team_roles_card.jpg?v=20261222b', 'Team #5 (Transformers) — Engineering Roles & Supervision', 'Under supervision of Dr. Mahmoud Abdelaal & Eng. Micheal Medhat — BFCAI Benha University')">
+          <img src="./assets/team_roles_card.jpg?v=20261222b" alt="Team 5 Engineering Roles Card" />
           <div><b>👥 Team #5 Roles &amp; Supervision Card</b>Click to inspect full engineering team breakdown</div>
         </div>
       </div>
@@ -1144,16 +1144,18 @@
       renderVideos();
     }
 
+    const ASSET_VER = "v=20261222b";
+
     function renderVideos() {
       const items = videoData.filter(v => currentVidFilter === "All" || v.cat === currentVidFilter);
       document.getElementById("videoCount").textContent = `${items.length} videos`;
       document.getElementById("videoGrid").innerHTML = items.map(v => `
         <div class="video-card ${v.featured ? 'featured' : ''}">
-          <video controls muted defaultMuted preload="none" poster="${v.poster}" playsinline onvolumechange="if(!this.muted)this.muted=true" src="${v.file}"></video>
+          <video controls muted defaultMuted preload="none" poster="${v.poster}?${ASSET_VER}" playsinline onvolumechange="if(!this.muted)this.muted=true" src="${v.file}?${ASSET_VER}"></video>
           <div class="video-cap">
             <div class="video-meta">
               <span class="tag ${v.cat === 'Showreel' ? 'Transmitter' : (v.cat === 'Discussion' ? 'Motor' : (v.cat === 'Corridor' ? 'Power' : (v.cat === 'Proto' ? 'Utility' : 'Servo')))}">${v.loc}</span>
-              <span style="font-family:var(--mono);font-size:0.75rem;color:var(--muted)">🔇 Muted · ⏱️ ${v.dur} · <a href="${v.file}" target="_blank" style="color:var(--cyan);text-decoration:none">MP4 ↗</a></span>
+              <span style="font-family:var(--mono);font-size:0.75rem;color:var(--muted)">🔇 Muted · ⏱️ ${v.dur} · <a href="${v.file}?${ASSET_VER}" target="_blank" style="color:var(--cyan);text-decoration:none">MP4 ↗</a></span>
             </div>
             <b>${v.title}</b>
             <span style="color:var(--muted);font-size:0.77rem">${v.desc}</span>
@@ -1173,9 +1175,9 @@
       const items = galleryData.filter(p => currentGalFilter === "All" || p.cat === currentGalFilter);
       document.getElementById("galleryCount").textContent = `${items.length} photos`;
       document.getElementById("galleryGrid").innerHTML = items.map(p => `
-        <div class="photo-card ${p.wide ? 'wide' : ''}" onclick="openLightbox('./assets/images/${p.file}', '${p.title.replace(/'/g, "\\'")}', '${p.desc.replace(/'/g, "\\'")}')">
-          <div class="photo-thumb" style="--thumb-bg: url('./assets/images/${p.file}')">
-            <img src="./assets/images/${p.file}" alt="${p.title}" loading="lazy"/>
+        <div class="photo-card ${p.wide ? 'wide' : ''}" onclick="openLightbox('./assets/images/${p.file}?${ASSET_VER}', '${p.title.replace(/'/g, "\\'")}', '${p.desc.replace(/'/g, "\\'")}')">
+          <div class="photo-thumb" style="--thumb-bg: url('./assets/images/${p.file}?${ASSET_VER}')">
+            <img src="./assets/images/${p.file}?${ASSET_VER}" alt="${p.title}" loading="lazy"/>
           </div>
           <div class="photo-cap">
             <b>${p.title}</b>
