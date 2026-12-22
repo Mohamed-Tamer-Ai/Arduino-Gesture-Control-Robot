@@ -577,8 +577,8 @@
       <button class="pill-btn active" id="trackBtnFinal" onclick="setTrack('final')">Track B: Final Physical ESP32</button>
       <button class="pill-btn indigo" id="trackBtnDev" onclick="setTrack('dev')">Track B2: Dev PWM/LED Draft</button>
       <button class="pill-btn amber" id="trackBtnUno" onclick="setTrack('uno')">Track A: UNO 4WD Baseline</button>
-      <a class="pill-btn" href="#videosSection" style="text-decoration:none">🎬 Videos (8)</a>
-      <a class="pill-btn" href="#gallerySection" style="text-decoration:none">📸 Gallery (42)</a>
+      <a class="pill-btn" href="#videosSection" style="text-decoration:none">🎬 Videos (11)</a>
+      <a class="pill-btn" href="#gallerySection" style="text-decoration:none">📸 Gallery (43)</a>
       <a class="pill-btn" href="./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf" target="_blank" style="text-decoration:none">📊 Slides PDF</a>
       <a class="pill-btn" href="https://github.com/Mohamed-Tamer-Ai/Arduino-Gesture-Control-Robot#readme" target="_blank" style="text-decoration:none">📄 GitHub Repo</a>
     </div>
@@ -704,16 +704,17 @@
     <!-- Live Hardware & BFCAI Corridor Video Demonstrations -->
     <section class="panel" id="videosSection">
       <h2>
-        <span>🎬 3. Master Showreel, Discussion, Lab &amp; Corridor Video Demos (8 Muted Videos)</span>
-        <span class="tag Servo" id="videoCount">8 videos</span>
+        <span>🎬 3. Complete Video Documentation Showreel &amp; Live Hardware Demos (11 Muted Videos)</span>
+        <span class="tag Servo" id="videoCount">11 videos</span>
       </h2>
-      <p class="sub">Watch the full <b>45-second Master Project &amp; Discussion Showreel</b> alongside all 7 individual hardware test videos from the Official Discussion Hall, BFCAI Corridor, and Robotics Lab — complete with instant action thumbnails (🔇 permanently muted / no audio).</p>
+      <p class="sub">Watch the full <b>6-Stage Video Documentation Showreel</b> (combining animated photo transitions &amp; live clips from early cardboard concept to discussion day) alongside all 10 individual hardware test videos (🔇 permanently muted / no audio).</p>
       <div class="btn-row">
-        <button class="pill-btn active" onclick="filterVideos('All', this)">All Videos (8)</button>
-        <button class="pill-btn amber" onclick="filterVideos('Showreel', this)">⭐ Master Showreel (1)</button>
-        <button class="pill-btn" onclick="filterVideos('Discussion', this)">Discussion Day Demos (2)</button>
-        <button class="pill-btn" onclick="filterVideos('Corridor', this)">BFCAI Corridor Live Demos (3)</button>
-        <button class="pill-btn" onclick="filterVideos('Lab', this)">Robotics Lab Bench/Floor Tests (2)</button>
+        <button class="pill-btn active" onclick="filterVideos('All', this)">All Videos (11)</button>
+        <button class="pill-btn amber" onclick="filterVideos('Showreel', this)">⭐ Video Documentation (1)</button>
+        <button class="pill-btn" onclick="filterVideos('Discussion', this)">Discussion Day (2)</button>
+        <button class="pill-btn" onclick="filterVideos('Corridor', this)">BFCAI Corridor (3)</button>
+        <button class="pill-btn" onclick="filterVideos('Lab', this)">Robotics Lab (2)</button>
+        <button class="pill-btn indigo" onclick="filterVideos('Proto', this)">Prototype &amp; Bench (3)</button>
       </div>
       <div class="video-grid" id="videoGrid"></div>
     </section>
@@ -721,15 +722,15 @@
     <!-- Hardware Build Photo Gallery -->
     <section class="panel" id="gallerySection">
       <h2>
-        <span>📸 4. Final "Rocky", Official Discussion &amp; Hardware Build Gallery (42 Unique Photos)</span>
-        <span class="tag Power" id="galleryCount">42 photos</span>
+        <span>📸 4. Final "Rocky", Official Discussion &amp; Hardware Build Gallery (43 Unique Photos)</span>
+        <span class="tag Power" id="galleryCount">43 photos</span>
       </h2>
-      <p class="sub">Click any photo to inspect full resolution. Features the latest finalized <b>"Rocky"</b> robot car &amp; staged transforming lift mechanism, front dual-servo upright stance, official project discussion with <b>Dr. Mahmoud Abdelaal</b> &amp; <b>Eng. Micheal Medhat</b>, wearable gesture glove &amp; breadboard tests, early cardboard linkage mockups, Fritzing schematics, and workshop fabrication stages.</p>
+      <p class="sub">Click any photo to inspect full resolution. Features the latest finalized <b>"Rocky"</b> robot car &amp; staged transforming lift mechanism, front dual-servo upright stance, official project discussion with <b>Dr. Mahmoud Abdelaal</b> &amp; <b>Eng. Micheal Medhat</b>, wearable gesture glove &amp; 9V/USB breadboard tests, early cardboard linkage mockups, Fritzing schematics, ESP32 GPIO pinout, and workshop fabrication stages.</p>
       <div class="btn-row">
-        <button class="pill-btn active" onclick="filterGallery('All', this)">All (42)</button>
+        <button class="pill-btn active" onclick="filterGallery('All', this)">All (43)</button>
         <button class="pill-btn" onclick="filterGallery('Discussion', this)">Discussion &amp; Final "Rocky" (10)</button>
         <button class="pill-btn" onclick="filterGallery('Final', this)">Robot &amp; Glove Build (12)</button>
-        <button class="pill-btn" onclick="filterGallery('Proto', this)">Fabrication &amp; Assembly (13)</button>
+        <button class="pill-btn" onclick="filterGallery('Proto', this)">Fabrication &amp; Assembly (14)</button>
         <button class="pill-btn" onclick="filterGallery('Schematics', this)">Schematics &amp; Tools (7)</button>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
@@ -875,16 +876,16 @@
         cat: "Showreel",
         featured: true,
         poster: "./assets/video_posters/poster-43-showreel.jpg",
-        file: "./Project%20Documentation%20Images%20And%20Videos/43_Rocky-Full-Project-And-Discussion-Showreel.mp4",
-        title: "⭐ Master Highlight Showreel: \"Rocky\" Live Discussion, Corridor Driving & Transformation",
-        dur: "44.9 s",
-        loc: "Featured Showreel",
-        desc: "All-in-one 4-stage showcase: [00:00] Discussion Day Live Glove Bench Demo • [00:05] BFCAI Corridor Wireless Gesture Driving & Upright Transform • [00:21] Differential Steering & 1000ms Staged Sequence • [00:35] Lab Reversible Cycle."
+        file: "./Project%20Documentation%20Images%20And%20Videos/00_Rocky-Complete-Project-And-Discussion-Video-Documentation.mp4",
+        title: "⭐ Complete 6-Stage Video Documentation: \"Rocky\" From Cardboard Concept to Official Discussion",
+        dur: "65.0 s",
+        loc: "Video Documentation",
+        desc: "Full documentary edit with animated photo transitions & live hardware clips: [Stage 1] Cardboard Concept & Live Servo Lift • [Stage 2] Fritzing EDA, ESP32 Pinout, HC-05 Pairing & Live IDE Calibration • [Stage 3] Bench Breadboard & Wearable Glove • [Stage 4] Robotics Lab Cycles • [Stage 5] BFCAI Corridor Wireless Driving & Staged Transform • [Stage 6] Finalized \"Rocky\" & Official Discussion."
       },
       {
         cat: "Discussion",
         poster: "./assets/video_posters/poster-41-discussion-bench.jpg",
-        file: "./Project%20Documentation%20Images%20And%20Videos/41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4",
+        file: "./Project%20Documentation%20Images%20And%20Videos/56_Official-Discussion-Table-Live-Gesture-Glove-And-Rocky-Demo.mp4",
         title: "Discussion Day: Live Gesture-Glove & \"Rocky\" Bench Demo",
         dur: "5.0 s",
         loc: "Discussion Hall",
@@ -893,7 +894,7 @@
       {
         cat: "Discussion",
         poster: "./assets/video_posters/poster-42-discussion-closeup.jpg",
-        file: "./Project%20Documentation%20Images%20And%20Videos/42_Discussion-Table-Rocky-Close-Up-Demo.mp4",
+        file: "./Project%20Documentation%20Images%20And%20Videos/57_Official-Discussion-Table-Final-Rocky-Chassis-Close-Up.mp4",
         title: "Discussion Day: Final \"Rocky\" Transforming Chassis Close-Up",
         dur: "6.3 s",
         loc: "Discussion Hall",
@@ -902,7 +903,7 @@
       {
         cat: "Corridor",
         poster: "./assets/video_posters/poster-32-corridor-drive.jpg",
-        file: "./Project%20Documentation%20Images%20And%20Videos/32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4",
+        file: "./Project%20Documentation%20Images%20And%20Videos/53_BFCAI-Corridor-Wireless-Gesture-Drive-And-Upright-Transform.mp4",
         title: "BFCAI Corridor: Live Gesture-Glove Driving & Upright Transform",
         dur: "32.9 s",
         loc: "BFCAI Corridor",
@@ -911,7 +912,7 @@
       {
         cat: "Corridor",
         poster: "./assets/video_posters/poster-33-corridor-steering.jpg",
-        file: "./Project%20Documentation%20Images%20And%20Videos/33_Corridor-Steering-And-Sequential-Transform-Demo.mp4",
+        file: "./Project%20Documentation%20Images%20And%20Videos/54_BFCAI-Corridor-Differential-Steering-And-1000ms-Staging.mp4",
         title: "BFCAI Corridor: Steering & Sequential 1000ms Servo Staging",
         dur: "37.0 s",
         loc: "BFCAI Corridor",
@@ -920,7 +921,7 @@
       {
         cat: "Corridor",
         poster: "./assets/video_posters/poster-34-corridor-quick.jpg",
-        file: "./Project%20Documentation%20Images%20And%20Videos/34_Corridor-Quick-Drive-And-Arm-Transform-Clip.mp4",
+        file: "./Project%20Documentation%20Images%20And%20Videos/55_BFCAI-Corridor-Quick-Forward-Drive-And-Arm-Deploy-Clip.mp4",
         title: "BFCAI Corridor: Quick Forward Drive & Arm Deployment Clip",
         dur: "6.3 s",
         loc: "BFCAI Corridor",
@@ -929,7 +930,7 @@
       {
         cat: "Lab",
         poster: "./assets/video_posters/poster-30-lab-driving.jpg",
-        file: "./Project%20Documentation%20Images%20And%20Videos/30_Lab-Floor-Car-Driving-Test.mp4",
+        file: "./Project%20Documentation%20Images%20And%20Videos/51_Robotics-Lab-Floor-Drivetrain-And-Steering-Validation.mp4",
         title: "Robotics Lab: Floor Drivetrain & Steering Validation",
         dur: "65.1 s",
         loc: "Robotics Lab",
@@ -938,11 +939,38 @@
       {
         cat: "Lab",
         poster: "./assets/video_posters/poster-31-lab-transform.jpg",
-        file: "./Project%20Documentation%20Images%20And%20Videos/31_Lab-Floor-Car-To-Robot-Transformation-Test.mp4",
+        file: "./Project%20Documentation%20Images%20And%20Videos/52_Robotics-Lab-Repeated-Car-To-Robot-Transformation-Cycles.mp4",
         title: "Robotics Lab: Repeated Car ↔ Upright Robot Transformation Cycles",
         dur: "60.9 s",
         loc: "Robotics Lab",
         desc: "Repeated full folding and upright lifting cycles verifying calibrated endpoints and reversible 1000ms staging."
+      },
+      {
+        cat: "Proto",
+        poster: "./assets/video_posters/poster-50-bench-breadboard.jpg",
+        file: "./Project%20Documentation%20Images%20And%20Videos/48_Early-Bench-Breadboard-ESP32-L298N-And-Servo-Test.mp4",
+        title: "Early Bench Test: ESP32 + L298N + Dual TT Motors & Servo",
+        dur: "9.7 s",
+        loc: "Electronics Bench",
+        desc: "Pre-chassis breadboard integration verifying ESP32 GPIO control of L298N H-bridge, TT motors, servo linkage & buck rail."
+      },
+      {
+        cat: "Proto",
+        poster: "./assets/video_posters/poster-51-cardboard-transform.jpg",
+        file: "./Project%20Documentation%20Images%20And%20Videos/49_Stage1-Cardboard-Prototype-Live-Servo-Transformation-Test.mp4",
+        title: "Stage 1 Cardboard Prototype: Live Servo Torso-Lifting Test",
+        dur: "12.5 s",
+        loc: "Prototype Bench",
+        desc: "First live actuated transformation test on the corrugated cardboard mockup powered by 3×18650 cells before laser cutting."
+      },
+      {
+        cat: "Proto",
+        poster: "./assets/video_posters/poster-52-cardboard-chassis.jpg",
+        file: "./Project%20Documentation%20Images%20And%20Videos/50_Stage1-Cardboard-Prototype-Wheeled-Chassis-Folding-Test.mp4",
+        title: "Stage 1 Cardboard Prototype: Wheeled Chassis Folding Inspection",
+        dur: "11.8 s",
+        loc: "Prototype Bench",
+        desc: "Validating wheel clearance, hinged panel folding geometry, and chassis proportions on the early cardboard vehicle."
       }
     ];
 
@@ -963,8 +991,8 @@
       { cat: "Final", file: "03-final-car-top-angled.jpg", title: "Assembled Outer Transforming Shell", desc: "Top-angled white chassis with hinged body panels" },
       { cat: "Final", file: "06-assembled-car-front-floor.jpg", title: "Folded Car Mode Front Floor View", desc: "Front profile (5°/45°/90°) showing front wheel & tucked SG90s" },
       { cat: "Final", file: "04-gesture-glove-transmitter.jpg", title: "Wearable Gesture Glove", desc: "Arduino Nano + MPU6050 (LIMIT=5500) + HC-05 on glove" },
-      { cat: "Final", file: "20-handheld-nano-mpu6050-hc05.jpg", title: "Hand-Held Transmitter Core (Nano + MPU6050 + HC-05)", desc: "Compact breadboard transmitter circuit prior to glove mounting" },
       { cat: "Final", file: "21-powered-transmitter-breadboard-leds.jpg", title: "Powered Transmitter & HC-05 Pairing Test", desc: "Active Nano, MPU6050 & HC-05 indicator LEDs with RXD voltage divider" },
+      { cat: "Final", file: "24-glove-9v-battery-standalone-test.jpg", title: "Gesture Glove 9V Battery Standalone Test", desc: "Untethered 9V battery power verification on the wearable gesture glove" },
       { cat: "Final", file: "05-gesture-glove-palm-button.jpg", title: "Palm Push Button (BTN A2)", desc: "Pull-down trigger on palm for single-hand Car ↔ Robot toggle" },
       { cat: "Final", file: "07-gesture-glove-usb-powered-laptop.jpg", title: "Gesture Glove USB-Powered on Laptop", desc: "Active Nano & MPU6050 power LEDs during threshold tuning" },
       { cat: "Final", file: "08-gesture-glove-tethered-ide.jpg", title: "Glove Tethered to Laptop IDE", desc: "Live calibration session tethered to development laptop" },
@@ -973,6 +1001,7 @@
       { cat: "Proto", file: "proto-01-cardboard-body.jpg", title: "Stage 1: Cardboard Prototype", desc: "Early folding geometry validation before final cut" },
       { cat: "Proto", file: "22-transmitter-button-laptop-bench.jpg", title: "Dual-Breadboard Button & DXF CAD Laptop Bench", desc: "Testing tactile trigger button + Nano/MPU6050/HC-05 alongside DXF CAD" },
       { cat: "Proto", file: "proto-02-dc-motors-wheels.jpg", title: "BO TT Gear Motors & Wheels", desc: "Dual yellow TT gear motors & rubber tires" },
+      { cat: "Proto", file: "26-underside-l298n-motors-caster-mount.jpg", title: "Longitudinal L298N, TT Motors & Caster Mount", desc: "Rear underside drivetrain & metal ball caster alignment prior to wheel fit" },
       { cat: "Proto", file: "proto-03-chassis-underside-l298n.jpg", title: "Rear Drive Base & L298N Mount", desc: "Underside view with L298N, 2 TT motors & ball caster" },
       { cat: "Proto", file: "proto-10-full-underside-drivetrain-axle.jpg", title: "Full Underside Drivetrain & Front Axle", desc: "Complete underside: L298N, TT motors, caster, front wheel & SG90s" },
       { cat: "Proto", file: "proto-11-full-underside-drivetrain-alt.jpg", title: "Full Underside Opposite Angle", desc: "180° opposite underside inspection of drivetrain & servos" },
@@ -984,10 +1013,10 @@
       { cat: "Proto", file: "proto-09-caliper-servos-top.jpg", title: "Top Servo Linkage Calibration", desc: "Calibrating mirrored arm & torso servo travel limits" },
       { cat: "Schematics", file: "schematic-transmitter-fritzing.jpg", title: "Fritzing Transmitter Schematic", desc: "Arduino Nano + MPU6050 + HC-05 + 2× LiPo (controll.fzz)" },
       { cat: "Schematics", file: "schematic-receiver-fritzing.jpg", title: "Fritzing Receiver Schematic", desc: "ESP32 + L298N + Motors + 3x Servos + LEDs/Buzzer" },
+      { cat: "Schematics", file: "25-esp32-wroom32-gpio-pinout-diagram.jpg", title: "ESP32-WROOM-32 30-Pin GPIO Reference Pinout", desc: "Pinout chart used to select safe PWM & servo pins (GPIO 32, 13, 14, 25..33)" },
       { cat: "Schematics", file: "workshop-01-assembly-tools.jpg", title: "Fabrication Workshop Tools", desc: "Hot glue gun, wire strippers, cutters & screwdrivers" },
       { cat: "Schematics", file: "workshop-02-usb-hub-flashing.jpg", title: "4-Port USB Hub Flashing", desc: "Dual-board firmware upload & Serial Monitor setup" },
       { cat: "Schematics", file: "workshop-03-atx-bench-psu.jpg", title: "ATX Bench Power Supply", desc: "High-current bench rail for servo load verification" },
-      { cat: "Schematics", file: "workshop-04-atx-bench-psu-full.jpg", title: "ATX PSU Full Alligator Leads View", desc: "Uncropped bench supply setup showing output harness clips" },
       { cat: "Schematics", file: "workshop-05-power-strip-chargers.jpg", title: "Lab Bench Power Strip & Chargers", desc: "Multi-socket workshop power distribution station" }
     ];
 
@@ -1123,7 +1152,7 @@
           <video controls muted defaultMuted preload="none" poster="${v.poster}" playsinline onvolumechange="if(!this.muted)this.muted=true" src="${v.file}"></video>
           <div class="video-cap">
             <div class="video-meta">
-              <span class="tag ${v.cat === 'Showreel' ? 'Transmitter' : (v.cat === 'Discussion' ? 'Motor' : (v.cat === 'Corridor' ? 'Power' : 'Servo'))}">${v.loc}</span>
+              <span class="tag ${v.cat === 'Showreel' ? 'Transmitter' : (v.cat === 'Discussion' ? 'Motor' : (v.cat === 'Corridor' ? 'Power' : (v.cat === 'Proto' ? 'Utility' : 'Servo')))}">${v.loc}</span>
               <span style="font-family:var(--mono);font-size:0.75rem;color:var(--muted)">🔇 Muted · ⏱️ ${v.dur} · <a href="${v.file}" target="_blank" style="color:var(--cyan);text-decoration:none">MP4 ↗</a></span>
             </div>
             <b>${v.title}</b>

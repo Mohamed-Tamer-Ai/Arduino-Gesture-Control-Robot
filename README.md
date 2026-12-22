@@ -24,12 +24,12 @@
 - ✅ **Track A — Baseline 4WD Spec:** `Arduino Nano` (`MPU6050` + `HC-05` Master, `2 × 3.7V` LiPo) $\xrightarrow{\text{Bluetooth}}$ `Arduino UNO` (`HC-05` Slave @ `115200 baud` + `L298` + `4 DC Motors`, `3 × 3.7V` LiPo) — *Reference sketch in [`UNO_4WD_Baseline.ino`](./02-Receiver-Robot-Car/UNO_4WD_Baseline/UNO_4WD_Baseline.ino)*.
 - ✅ **Track B — Finalized Physical Build (ESP32 Transforming Robot):** `Arduino Nano` (`MPU6050` @ `LIMIT = 5500` + `HC-05` + Palm `BTN` on `A2`, `"F1\n"` @ `100ms`) $\xleftarrow{\text{BT Master}}$ `ESP32` (`L298N` + `2x TT Motors` + `Caster & Front Axle` + `3x Calibrated Servos` on `32, 13, 14` with `5°↔40°`, `45°↔0°`, `90°↔10°` & `1000ms` sequential staging) — *Production firmware in [`Arduino_Nano.ino`](./01-Transmitter-Glove/Arduino_Nano/Arduino_Nano.ino), [`ESP_32_car_code.ino`](./02-Receiver-Robot-Car/ESP_32_car_code/ESP_32_car_code.ino) & continuous BT scanner [`find_mac_module.ino`](./02-Receiver-Robot-Car/Utilities/find_mac_module/find_mac_module.ino)*.
 - ⚙️ **Track B2 — Experimental PWM / LED / Buzzer Draft:** Extended sketch with `ENA/ENB` PWM speed control, smooth $1^\circ$ servo sweeps, and LED/Buzzer pins (`GPIO 4, 15, 5`) preserved in [`ESP32_Transformer_Full.ino`](./02-Receiver-Robot-Car/ESP32_Transformer_Full/ESP32_Transformer_Full.ino).
-- ✅ **Hardware Schematics, CAD, Photos, Slides & Silent Videos:** `42` unique build & official discussion photos ([`assets/images/`](./assets/images/)), `52` ordered & titled documentation photos/videos including **`8` muted (no-sound) master showreel, discussion, lab & BFCAI corridor videos** ([`Project Documentation Images And Videos/`](./Project%20Documentation%20Images%20And%20Videos/)), presentation slides ([`Rocky_Project_Showcase_Presentation.pdf`](./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf)), Fritzing designs ([`03-Hardware-and-Schematics/`](./03-Hardware-and-Schematics/)), and Laser-Cut CAD ([`04-Mechanical-CAD/`](./04-Mechanical-CAD/)).
-- ✅ **Interactive Web Simulator & Video Showcase:** Built-in interactive dashboard at [`index.html`](./index.html) (simulates calibrated `MPU6050` `LIMIT = 5500` tilt & axis logic, live `"F1\n"` packet stream, per-servo `5°↔40° / 45°↔0° / 90°↔10°` `1000ms` staged transformation, `1000ms` safety watchdog, playable `8`-Video Showcase with action poster thumbnails, `42`-Photo Gallery, Pinout Explorer, and CAD zoom).
+- ✅ **Hardware Schematics, CAD, Photos, Slides & Silent Videos:** `43` unique build & official discussion photos ([`assets/images/`](./assets/images/)), `58` ordered & indexed documentation media files (`00`–`57`) including **`11` muted (no-sound) video documentation showreel, prototype, lab, corridor & discussion videos** ([`Project Documentation Images And Videos/`](./Project%20Documentation%20Images%20And%20Videos/)), presentation slides ([`Rocky_Project_Showcase_Presentation.pdf`](./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf)), Fritzing designs ([`03-Hardware-and-Schematics/`](./03-Hardware-and-Schematics/)), and Laser-Cut CAD ([`04-Mechanical-CAD/`](./04-Mechanical-CAD/)).
+- ✅ **Interactive Web Simulator & Video Showcase:** Built-in interactive dashboard at [`index.html`](./index.html) (simulates calibrated `MPU6050` `LIMIT = 5500` tilt & axis logic, live `"F1\n"` packet stream, per-servo `5°↔40° / 45°↔0° / 90°↔10°` `1000ms` staged transformation, `1000ms` safety watchdog, playable `11`-Video Showcase with action poster thumbnails, `43`-Photo Gallery, Pinout Explorer, and CAD zoom).
 
 🔗 **Quick Project Links (روابط المشروع السريعة):**
 - 🎮 **Live Interactive Web Simulator & Video Showcase (المحاكي التفاعلي والفيديوهات أونلاين):** [Open Live GitHub Pages Simulator](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/) | [Local Source (`index.html`)](./index.html)
-- 🎬 **Master 45s Project & Discussion Showreel (فيديو العرض الشامل لـ Rocky — بدون صوت):** [`43_Rocky-Full-Project-And-Discussion-Showreel.mp4`](./Project%20Documentation%20Images%20And%20Videos/43_Rocky-Full-Project-And-Discussion-Showreel.mp4)
+- 🎬 **Complete 6-Stage Video Documentation Showreel (فيديو التوثيق الشامل لـ Rocky — بدون صوت):** [`00_Rocky-Complete-Project-And-Discussion-Video-Documentation.mp4`](./Project%20Documentation%20Images%20And%20Videos/00_Rocky-Complete-Project-And-Discussion-Video-Documentation.mp4)
 - 📊 **Project Showcase Presentation Slides (ملف العرض التقديمي للمشروع والمناقشة PDF):** [`Rocky_Project_Showcase_Presentation.pdf`](./05-References-and-Tutorials/Rocky_Project_Showcase_Presentation.pdf)
 - 🧤 **Final Transmitter Code (كود القفاز النهائي):** [`Arduino_Nano.ino`](./01-Transmitter-Glove/Arduino_Nano/Arduino_Nano.ino)
 - 🚗 **Final Receiver Code (كود العربية النهائي):** [`ESP_32_car_code.ino`](./02-Receiver-Robot-Car/ESP_32_car_code/ESP_32_car_code.ino)
@@ -296,20 +296,23 @@ From [`كشف بمكونات مشروع الروبوتيكس.xlsx`](./03-Hardwar
   </tr>
 </table>
 
-### 5.2 Master Showreel, Discussion, Lab & BFCAI Corridor Video Demos — Muted / No Sound (فيديوهات العرض الشامل والمناقشة والتجارب — بدون صوت)
+### 5.2 Complete Video Documentation Showreel & Live Hardware Demos — Muted / No Sound (فيديو التوثيق الشامل والتجارب العملية — بدون صوت)
 
-All **8 hardware & showcase videos** (led by the **45-second Master Highlight Showreel**) are **permanently muted with no audio track (`🔇 Muted — No Sound / بدون صوت`)**, equipped with action poster thumbnails, archived in [`Project Documentation Images And Videos/`](./Project%20Documentation%20Images%20And%20Videos/), and playable silently both inline below and in the [Live Interactive Web Showcase](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/):
+All **11 hardware & showcase videos** (led by `#00` **Complete 6-Stage Video Documentation Showreel** combining animated photo transitions & live video chapters) are **permanently muted with no audio track (`🔇 Muted — No Sound / بدون صوت`)**, indexed in [`Project Documentation Images And Videos/`](./Project%20Documentation%20Images%20And%20Videos/), and playable silently both inline below and in the [Live Interactive Web Showcase](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/):
 
-| # | Video File (Muted Preview & Link) | Audio | Duration | Location | Demonstration Highlights (EN / AR) |
+| # | Video File (Muted Preview & Link) | Audio | Duration | Stage / Location | Demonstration Highlights (EN / AR) |
 | :-: | :--- | :---: | :---: | :---: | :--- |
-| **⭐ 1** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/43_Rocky-Full-Project-And-Discussion-Showreel.mp4" poster="./assets/video_posters/poster-43-showreel.jpg" controls muted playsinline preload="none" width="260"></video></div>[`43_Rocky-Full-Project-And-Discussion-Showreel.mp4`](./Project%20Documentation%20Images%20And%20Videos/43_Rocky-Full-Project-And-Discussion-Showreel.mp4) | 🔇 `Muted` | `44.9 s` | Featured Showreel | **Complete 4-Stage Master Showreel:** Discussion bench live glove demo + BFCAI corridor wireless driving & upright transformation + differential steering & `1000ms` staging + lab reversible cycle (`الفيديو الشامل المجمّع لتشغيل وتحول Rocky — بدون صوت`). |
-| **2** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4" poster="./assets/video_posters/poster-41-discussion-bench.jpg" controls muted playsinline preload="none" width="260"></video></div>[`41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/41_Discussion-Table-Live-Glove-And-Rocky-Demo.mp4) | 🔇 `Muted` | `5.0 s` | Discussion Hall | Official project discussion bench setup demonstrating live wearable **Gesture Glove** wireless control of **"Rocky"** (`تجربة القفاز والروبوت يوم المناقشة — بدون صوت`). |
-| **3** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/42_Discussion-Table-Rocky-Close-Up-Demo.mp4" poster="./assets/video_posters/poster-42-discussion-closeup.jpg" controls muted playsinline preload="none" width="260"></video></div>[`42_Discussion-Table-Rocky-Close-Up-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/42_Discussion-Table-Rocky-Close-Up-Demo.mp4) | 🔇 `Muted` | `6.3 s` | Discussion Hall | Close-up inspection of finalized **"Rocky"** transforming chassis, front wheel fork, and side arm shields on discussion day (`الشكل النهائي لـ Rocky يوم المناقشة — بدون صوت`). |
-| **4** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4" poster="./assets/video_posters/poster-32-corridor-drive.jpg" controls muted playsinline preload="none" width="260"></video></div>[`32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/32_Corridor-Gesture-Glove-Drive-And-Transform-Demo.mp4) | 🔇 `Muted` | `32.9 s` | BFCAI Corridor | Live wireless **Gesture Glove** corridor driving followed by full upright **Robot Mode** transformation (`تجربة القيادة بالقفاز والتحول الكامل بطرقة الكلية — بدون صوت`). |
-| **5** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/33_Corridor-Steering-And-Sequential-Transform-Demo.mp4" poster="./assets/video_posters/poster-33-corridor-steering.jpg" controls muted playsinline preload="none" width="260"></video></div>[`33_Corridor-Steering-And-Sequential-Transform-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/33_Corridor-Steering-And-Sequential-Transform-Demo.mp4) | 🔇 `Muted` | `37.0 s` | BFCAI Corridor | Live left/right corridor steering maneuvers and staged arm-first (`40°/0°`) then torso-lift (`10°`) choreography (`اختبار الدوران والتتابع الزمني للتحول — بدون صوت`). |
-| **6** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/34_Corridor-Quick-Drive-And-Arm-Transform-Clip.mp4" poster="./assets/video_posters/poster-34-corridor-quick.jpg" controls muted playsinline preload="none" width="260"></video></div>[`34_Corridor-Quick-Drive-And-Arm-Transform-Clip.mp4`](./Project%20Documentation%20Images%20And%20Videos/34_Corridor-Quick-Drive-And-Arm-Transform-Clip.mp4) | 🔇 `Muted` | `6.3 s` | BFCAI Corridor | Short highlight clip of forward corridor motion and rapid side-arm deployment (`مقطع سريع للحركة وفتح الأذرع — بدون صوت`). |
-| **7** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/30_Lab-Floor-Car-Driving-Test.mp4" poster="./assets/video_posters/poster-30-lab-driving.jpg" controls muted playsinline preload="none" width="260"></video></div>[`30_Lab-Floor-Car-Driving-Test.mp4`](./Project%20Documentation%20Images%20And%20Videos/30_Lab-Floor-Car-Driving-Test.mp4) | 🔇 `Muted` | `65.1 s` | Robotics Lab | Tethered lab-floor forward, reverse, and differential steering drivetrain validation (`اختبار الحركة والاتجاهات بالمعمل — بدون صوت`). |
-| **8** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/31_Lab-Floor-Car-To-Robot-Transformation-Test.mp4" poster="./assets/video_posters/poster-31-lab-transform.jpg" controls muted playsinline preload="none" width="260"></video></div>[`31_Lab-Floor-Car-To-Robot-Transformation-Test.mp4`](./Project%20Documentation%20Images%20And%20Videos/31_Lab-Floor-Car-To-Robot-Transformation-Test.mp4) | 🔇 `Muted` | `60.9 s` | Robotics Lab | Repeated full **Car ↔ Upright Robot** transformation cycles verifying the `1000 ms` reversible 3-servo sequence (`اختبار التحول المتكرر بين العربية والروبوت — بدون صوت`). |
+| **⭐ 00** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/00_Rocky-Complete-Project-And-Discussion-Video-Documentation.mp4" poster="./assets/video_posters/poster-43-showreel.jpg" controls muted playsinline preload="none" width="260"></video></div>[`00_Rocky-Complete-Project-And-Discussion-Video-Documentation.mp4`](./Project%20Documentation%20Images%20And%20Videos/00_Rocky-Complete-Project-And-Discussion-Video-Documentation.mp4) | 🔇 `Muted` | `65.0 s` | Video Documentation | **Complete 6-Stage Documentary Edit:** Animated photo-flip chapters + live clips from Stage 0 cardboard mockup & bench electronics to lab cycles, BFCAI corridor wireless driving & official discussion (`فيديو التوثيق الشامل للمشروع والمناقشة — بدون صوت`). |
+| **1** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/56_Official-Discussion-Table-Live-Gesture-Glove-And-Rocky-Demo.mp4" poster="./assets/video_posters/poster-41-discussion-bench.jpg" controls muted playsinline preload="none" width="260"></video></div>[`56_Official-Discussion-Table-Live-Gesture-Glove-And-Rocky-Demo.mp4`](./Project%20Documentation%20Images%20And%20Videos/56_Official-Discussion-Table-Live-Gesture-Glove-And-Rocky-Demo.mp4) | 🔇 `Muted` | `5.0 s` | Discussion Hall | Official project discussion bench setup demonstrating live wearable **Gesture Glove** wireless control of **"Rocky"** (`تجربة القفاز والروبوت يوم المناقشة — بدون صوت`). |
+| **2** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/57_Official-Discussion-Table-Final-Rocky-Chassis-Close-Up.mp4" poster="./assets/video_posters/poster-42-discussion-closeup.jpg" controls muted playsinline preload="none" width="260"></video></div>[`57_Official-Discussion-Table-Final-Rocky-Chassis-Close-Up.mp4`](./Project%20Documentation%20Images%20And%20Videos/57_Official-Discussion-Table-Final-Rocky-Chassis-Close-Up.mp4) | 🔇 `Muted` | `6.3 s` | Discussion Hall | Close-up inspection of finalized **"Rocky"** transforming chassis, front wheel fork, and side arm shields on discussion day (`الشكل النهائي لـ Rocky يوم المناقشة — بدون صوت`). |
+| **3** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/53_BFCAI-Corridor-Wireless-Gesture-Drive-And-Upright-Transform.mp4" poster="./assets/video_posters/poster-32-corridor-drive.jpg" controls muted playsinline preload="none" width="260"></video></div>[`53_BFCAI-Corridor-Wireless-Gesture-Drive-And-Upright-Transform.mp4`](./Project%20Documentation%20Images%20And%20Videos/53_BFCAI-Corridor-Wireless-Gesture-Drive-And-Upright-Transform.mp4) | 🔇 `Muted` | `32.9 s` | BFCAI Corridor | Live wireless **Gesture Glove** corridor driving followed by full upright **Robot Mode** transformation (`تجربة القيادة بالقفاز والتحول الكامل بطرقة الكلية — بدون صوت`). |
+| **4** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/54_BFCAI-Corridor-Differential-Steering-And-1000ms-Staging.mp4" poster="./assets/video_posters/poster-33-corridor-steering.jpg" controls muted playsinline preload="none" width="260"></video></div>[`54_BFCAI-Corridor-Differential-Steering-And-1000ms-Staging.mp4`](./Project%20Documentation%20Images%20And%20Videos/54_BFCAI-Corridor-Differential-Steering-And-1000ms-Staging.mp4) | 🔇 `Muted` | `37.0 s` | BFCAI Corridor | Live left/right corridor steering maneuvers and staged arm-first (`40°/0°`) then torso-lift (`10°`) choreography (`اختبار الدوران والتتابع الزمني للتحول — بدون صوت`). |
+| **5** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/55_BFCAI-Corridor-Quick-Forward-Drive-And-Arm-Deploy-Clip.mp4" poster="./assets/video_posters/poster-34-corridor-quick.jpg" controls muted playsinline preload="none" width="260"></video></div>[`55_BFCAI-Corridor-Quick-Forward-Drive-And-Arm-Deploy-Clip.mp4`](./Project%20Documentation%20Images%20And%20Videos/55_BFCAI-Corridor-Quick-Forward-Drive-And-Arm-Deploy-Clip.mp4) | 🔇 `Muted` | `6.3 s` | BFCAI Corridor | Short highlight clip of forward corridor motion and rapid side-arm deployment (`مقطع سريع للحركة وفتح الأذرع — بدون صوت`). |
+| **6** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/51_Robotics-Lab-Floor-Drivetrain-And-Steering-Validation.mp4" poster="./assets/video_posters/poster-30-lab-driving.jpg" controls muted playsinline preload="none" width="260"></video></div>[`51_Robotics-Lab-Floor-Drivetrain-And-Steering-Validation.mp4`](./Project%20Documentation%20Images%20And%20Videos/51_Robotics-Lab-Floor-Drivetrain-And-Steering-Validation.mp4) | 🔇 `Muted` | `65.1 s` | Robotics Lab | Tethered lab-floor forward, reverse, and differential steering drivetrain validation (`اختبار الحركة والاتجاهات بالمعمل — بدون صوت`). |
+| **7** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/52_Robotics-Lab-Repeated-Car-To-Robot-Transformation-Cycles.mp4" poster="./assets/video_posters/poster-31-lab-transform.jpg" controls muted playsinline preload="none" width="260"></video></div>[`52_Robotics-Lab-Repeated-Car-To-Robot-Transformation-Cycles.mp4`](./Project%20Documentation%20Images%20And%20Videos/52_Robotics-Lab-Repeated-Car-To-Robot-Transformation-Cycles.mp4) | 🔇 `Muted` | `60.9 s` | Robotics Lab | Repeated full **Car ↔ Upright Robot** transformation cycles verifying the `1000 ms` reversible 3-servo sequence (`اختبار التحول المتكرر بين العربية والروبوت — بدون صوت`). |
+| **8** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/48_Early-Bench-Breadboard-ESP32-L298N-And-Servo-Test.mp4" poster="./assets/video_posters/poster-50-bench-breadboard.jpg" controls muted playsinline preload="none" width="260"></video></div>[`48_Early-Bench-Breadboard-ESP32-L298N-And-Servo-Test.mp4`](./Project%20Documentation%20Images%20And%20Videos/48_Early-Bench-Breadboard-ESP32-L298N-And-Servo-Test.mp4) | 🔇 `Muted` | `9.7 s` | Electronics Bench | Pre-chassis breadboard integration verifying `ESP32` control of `L298N`, TT motors, servo & buck rail (`اختبار التوصيلات الأولية على الـ Breadboard — بدون صوت`). |
+| **9** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/49_Stage1-Cardboard-Prototype-Live-Servo-Transformation-Test.mp4" poster="./assets/video_posters/poster-51-cardboard-transform.jpg" controls muted playsinline preload="none" width="260"></video></div>[`49_Stage1-Cardboard-Prototype-Live-Servo-Transformation-Test.mp4`](./Project%20Documentation%20Images%20And%20Videos/49_Stage1-Cardboard-Prototype-Live-Servo-Transformation-Test.mp4) | 🔇 `Muted` | `12.5 s` | Prototype Bench | First live servo-actuated torso-lifting transformation test on the corrugated cardboard mockup (`اختبار التحول الحي على النموذج الكرتوني الأولي — بدون صوت`). |
+| **10** | <div><video src="./Project%20Documentation%20Images%20And%20Videos/50_Stage1-Cardboard-Prototype-Wheeled-Chassis-Folding-Test.mp4" poster="./assets/video_posters/poster-52-cardboard-chassis.jpg" controls muted playsinline preload="none" width="260"></video></div>[`50_Stage1-Cardboard-Prototype-Wheeled-Chassis-Folding-Test.mp4`](./Project%20Documentation%20Images%20And%20Videos/50_Stage1-Cardboard-Prototype-Wheeled-Chassis-Folding-Test.mp4) | 🔇 `Muted` | `11.8 s` | Prototype Bench | Validating wheel clearance and hinged folding proportions on the wheeled cardboard vehicle (`فحص أبعاد وطيّ الهيكل الكرتوني على العجل — بدون صوت`). |
 
 ### 5.3 Fritzing Circuit Schematics (مخططات الدوائر الإلكترونية)
 
@@ -330,7 +333,7 @@ All **8 hardware & showcase videos** (led by the **45-second Master Highlight Sh
   </tr>
 </table>
 
-### 5.4 Mechanical Fabrication & Internal Assembly (`42` Unique Build & Discussion Photos)
+### 5.4 Mechanical Fabrication & Internal Assembly (`43` Unique Build & Discussion Photos)
 
 <table align="center">
   <tr>
@@ -350,54 +353,57 @@ All **8 hardware & showcase videos** (led by the **45-second Master Highlight Sh
 </table>
 
 <details>
-<summary><b>🖼️ Click to expand: Complete Discussion Moments, Prototyping, Glove Bench Testing &amp; Workshop Gallery (28 Additional Photos)</b></summary>
+<summary><b>🖼️ Click to expand: Complete Discussion Moments, Prototyping, Glove Bench Testing &amp; Workshop Gallery (29 Additional Photos)</b></summary>
 
 <table align="center">
   <tr>
+    <td align="center" width="33%"><img src="./assets/images/24-glove-9v-battery-standalone-test.jpg" height="170"/><br/><sub><b>Glove 9V Standalone Power Test</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/25-esp32-wroom32-gpio-pinout-diagram.jpg" height="170"/><br/><sub><b>ESP32-WROOM-32 30-Pin GPIO Chart</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/26-underside-l298n-motors-caster-mount.jpg" height="170"/><br/><sub><b>Longitudinal L298N &amp; Caster Mount</b></sub></td>
+  </tr>
+  <tr>
     <td align="center" width="33%"><img src="./assets/images/18-upright-rocky-front-dual-servos.jpg" height="170"/><br/><sub><b>Upright "Rocky" Front Dual SG90s</b></sub></td>
     <td align="center" width="33%"><img src="./assets/images/19-rocky-car-mode-sunglasses.jpg" height="170"/><br/><sub><b>"Rocky" Car Mode (Sunglasses)</b></sub></td>
-    <td align="center" width="33%"><img src="./assets/images/20-handheld-nano-mpu6050-hc05.jpg" height="170"/><br/><sub><b>Hand-Held Nano + MPU6050 + HC-05</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/21-powered-transmitter-breadboard-leds.jpg" height="170"/><br/><sub><b>Powered Transmitter &amp; HC-05 LEDs</b></sub></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="./assets/images/21-powered-transmitter-breadboard-leds.jpg" height="170"/><br/><sub><b>Powered Transmitter &amp; HC-05 LEDs</b></sub></td>
     <td align="center" width="33%"><img src="./assets/images/22-transmitter-button-laptop-bench.jpg" height="170"/><br/><sub><b>Button Breadboard &amp; DXF Bench</b></sub></td>
     <td align="center" width="33%"><img src="./assets/images/23-cardboard-torso-linkage-mockup.jpg" height="170"/><br/><sub><b>Early Cardboard Torso Mockup</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/15-discussion-with-dr-mahmoud.jpg" height="170"/><br/><sub><b>Discussion with Dr. Mahmoud Abdelaal</b></sub></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="./assets/images/15-discussion-with-dr-mahmoud.jpg" height="170"/><br/><sub><b>Discussion with Dr. Mahmoud Abdelaal</b></sub></td>
     <td align="center" width="33%"><img src="./assets/images/16-discussion-with-eng-micheal.jpg" height="170"/><br/><sub><b>Discussion with Eng. Micheal Medhat</b></sub></td>
     <td align="center" width="33%"><img src="./assets/images/17-bfcai-discussion-day-peers.jpg" height="170"/><br/><sub><b>BFCAI Robotics Discussion Day</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/14-engineers-corridor-rocky-showcase.jpg" height="170"/><br/><sub><b>Software &amp; Hardware Team Showcase</b></sub></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="./assets/images/14-engineers-corridor-rocky-showcase.jpg" height="170"/><br/><sub><b>Software &amp; Hardware Team Showcase</b></sub></td>
     <td align="center" width="33%"><img src="./assets/images/02-final-car-side-transition.jpg" height="170"/><br/><sub><b>Earlier Car Transition Side Profile</b></sub></td>
     <td align="center" width="33%"><img src="./assets/images/06-assembled-car-front-floor.jpg" height="170"/><br/><sub><b>Folded Car Mode Front View</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/03-final-car-top-angled.jpg" height="170"/><br/><sub><b>Assembled Upper Shell</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="./assets/images/07-gesture-glove-usb-powered-laptop.jpg" height="170"/><br/><sub><b>USB-Powered Glove on Laptop</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/08-gesture-glove-tethered-ide.jpg" height="170"/><br/><sub><b>Glove Tethered to Laptop IDE</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/proto-02-dc-motors-wheels.jpg" height="170"/><br/><sub><b>DC TT Gear Motors &amp; Wheels</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="./assets/images/proto-03-chassis-underside-l298n.jpg" height="170"/><br/><sub><b>Rear Drive Base &amp; L298N</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/proto-11-full-underside-drivetrain-alt.jpg" height="170"/><br/><sub><b>Full Underside Opposite Angle</b></sub></td>
+    <td align="center" width="33%"><img src="./assets/images/proto-04-white-shell-wheel-fit.jpg" height="170"/><br/><sub><b>White Chassis Wheel Fit</b></sub></td>
   </tr>
 </table>
 
 <table align="center">
   <tr>
-    <td align="center" width="25%"><img src="./assets/images/03-final-car-top-angled.jpg" height="170"/><br/><sub><b>Assembled Upper Shell</b></sub></td>
-    <td align="center" width="25%"><img src="./assets/images/07-gesture-glove-usb-powered-laptop.jpg" height="170"/><br/><sub><b>USB-Powered Glove on Laptop</b></sub></td>
-    <td align="center" width="25%"><img src="./assets/images/08-gesture-glove-tethered-ide.jpg" height="170"/><br/><sub><b>Glove Tethered to Laptop IDE</b></sub></td>
-    <td align="center" width="25%"><img src="./assets/images/proto-02-dc-motors-wheels.jpg" height="170"/><br/><sub><b>DC TT Gear Motors &amp; Wheels</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="25%"><img src="./assets/images/proto-03-chassis-underside-l298n.jpg" height="170"/><br/><sub><b>Rear Drive Base &amp; L298N</b></sub></td>
-    <td align="center" width="25%"><img src="./assets/images/proto-11-full-underside-drivetrain-alt.jpg" height="170"/><br/><sub><b>Full Underside Opposite Angle</b></sub></td>
-    <td align="center" width="25%"><img src="./assets/images/proto-04-white-shell-wheel-fit.jpg" height="170"/><br/><sub><b>White Chassis Wheel Fit</b></sub></td>
     <td align="center" width="25%"><img src="./assets/images/proto-05-esp32-pin-wiring.jpg" height="170"/><br/><sub><b>ESP32 GPIO Pin Wiring</b></sub></td>
-  </tr>
-  <tr>
     <td align="center" width="25%"><img src="./assets/images/proto-06-bench-breadboard-test.jpg" height="170"/><br/><sub><b>Breadboard &amp; L298N Bench Test</b></sub></td>
     <td align="center" width="25%"><img src="./assets/images/proto-08-caliper-assembly-side.jpg" height="170"/><br/><sub><b>Vernier Caliper Side Alignment</b></sub></td>
     <td align="center" width="25%"><img src="./assets/images/proto-09-caliper-servos-top.jpg" height="170"/><br/><sub><b>Top Servo Linkage Calibration</b></sub></td>
-    <td align="center" width="25%"><img src="./assets/images/workshop-01-assembly-tools.jpg" height="170"/><br/><sub><b>Fabrication Assembly Tools</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="25%"><img src="./assets/images/workshop-01-assembly-tools.jpg" height="170"/><br/><sub><b>Fabrication Assembly Tools</b></sub></td>
     <td align="center" width="25%"><img src="./assets/images/workshop-02-usb-hub-flashing.jpg" height="170"/><br/><sub><b>4-Port USB Hub Flashing</b></sub></td>
     <td align="center" width="25%"><img src="./assets/images/workshop-03-atx-bench-psu.jpg" height="170"/><br/><sub><b>ATX Bench Power Supply</b></sub></td>
-    <td align="center" width="25%"><img src="./assets/images/workshop-04-atx-bench-psu-full.jpg" height="170"/><br/><sub><b>ATX PSU Full Leads View</b></sub></td>
     <td align="center" width="25%"><img src="./assets/images/workshop-05-power-strip-chargers.jpg" height="170"/><br/><sub><b>Lab Bench Power Strip</b></sub></td>
   </tr>
 </table>
@@ -422,7 +428,7 @@ The enclosure and transforming body panels were designed in CAD for laser cuttin
 Explore our standalone bilingual (**EN / AR**) interactive simulator at [Live GitHub Pages Demo](https://mohamed-tamer-ai.github.io/Arduino-Gesture-Control-Robot/) ([`index.html`](./index.html)):
 - **🖐️ Virtual MPU6050 Tilt Pad (`LIMIT = 5500`):** Drag/tilt or press **WASD / Arrow keys** to test raw `ax` and `ay` against `LIMIT = 5500` (with Track B's exact hardware-calibrated axis mapping), click the **Palm `BTN (A2)`**, and watch live `"F1\n"` packets stream every `100 ms`.
 - **🤖 Per-Servo Calibrated Choreography & Arena Visualizer:** Watch the robot drive on a 2D canvas, see the **$1000\text{ ms}$ staged servo transformation** across all 3 calibrated angles (`S1: 5°↔40°`, `S2: 45°↔0°`, `S3: 90°↔10°`, reversed on OFF), and test the **$1000\text{ ms}$ Safety Stop** by cutting the signal.
-- **🎬 Master Showreel, 8 Muted Video Demos, 42-Photo Gallery, Pinout Explorer & CAD Zoom:** Watch the `45s` Master Highlight Showreel and all `7` individual discussion, lab & BFCAI corridor hardware test videos (with instant poster thumbnails), browse all `42` unique build & discussion photos with category filters & lightbox zoom, download the `PDF` presentation slides, switch between all 3 architecture tracks, and zoom the laser-cut CAD blueprint.
+- **🎬 6-Stage Video Documentation Showreel, 11 Muted Videos, 43-Photo Gallery, Pinout Explorer & CAD Zoom:** Watch the `65s` Complete Video Documentation Showreel and all `10` individual prototype, lab, corridor & discussion hardware videos (with instant poster thumbnails), browse all `43` unique build & discussion photos with uncropped ambient-blur framing & lightbox zoom, download the `PDF` presentation slides, switch between all 3 architecture tracks, and zoom the laser-cut CAD blueprint.
 
 ### 6.2 Verification Test Matrix ($\text{Input} \rightarrow \text{Run} \rightarrow \text{Observe} \rightarrow \text{Compare} \rightarrow \text{Fix}$)
 
@@ -457,7 +463,7 @@ Arduino-Gesture-Control-Robot/
 ├── README.md                                          # Bilingual EN/AR Architecture, Schematics, Video & Photo Docs
 ├── LICENSE                                            # MIT License
 ├── .gitignore                                         # Build, IDE & local working-staging exclusions
-├── index.html                                         # Interactive GitHub Pages Simulator, 8-Video Showcase & 42-Photo Gallery
+├── index.html                                         # Interactive GitHub Pages Simulator, 11-Video Showcase & 43-Photo Gallery
 ├── .nojekyll                                          # Direct static asset serving on GitHub Pages
 ├── docs/
 │   └── index.html                                     # Redirects legacy /docs/ URL to root index.html
@@ -469,9 +475,9 @@ Arduino-Gesture-Control-Robot/
 │   ├── project_overview_card.jpg                      # Visual Project Overview Banner (Glove + Car + Rocky Lift)
 │   ├── fritzing_schematics_card.jpg                   # Unified Dual Fritzing Schematics Card
 │   ├── team_roles_card.jpg                            # Team #5 Engineering Roles & Academic Supervision Card
-│   ├── video_posters/                                 # 8 Action Poster Thumbnails for Instant Video Preview
-│   └── images/                                        # 42 Unique Final "Rocky", Discussion, Prototype, Schematic & Workshop Photos
-├── Project Documentation Images And Videos/           # 52 Ordered & Titled Media Files (44 Photos + 8 Muted MP4 Videos & Showreel)
+│   ├── video_posters/                                 # 11 Action Poster Thumbnails for Instant Video Preview
+│   └── images/                                        # 43 Unique Final "Rocky", Discussion, Prototype, Schematic & Workshop Photos
+├── Project Documentation Images And Videos/           # 58 Formatted & Indexed Media Files (00..57: Showreel + 47 Photos + 10 Muted MP4s + README)
 ├── 01-Transmitter-Glove/
 │   ├── README.md                                      # Nano + MPU6050 (LIMIT=5500) + HC-05 + Palm BTN wiring & protocol
 │   └── Arduino_Nano/
